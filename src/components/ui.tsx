@@ -56,7 +56,7 @@ export function Notice({ children, action }: { children: ReactNode; action?: Rea
 export function PageTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
   return (
     <header className="mb-8">
-      <h1 className="text-4xl font-bold tracking-tight">{children}</h1>
+      <h1 className="font-head text-4xl font-bold tracking-tight">{children}</h1>
       {sub && <p className="mt-2 text-muted">{sub}</p>}
     </header>
   )
@@ -73,7 +73,7 @@ export function StagePicker({ value, onChange }: { value: StageId | null; onChan
             value === s.id ? 'border-ink bg-hover' : 'border-line hover:bg-hover'
           }`}
         >
-          <div className="text-sm font-bold">{s.label}</div>
+          <div className="font-head text-sm font-bold">{s.label}</div>
           <div className="text-xs text-muted">{s.blurb}</div>
         </button>
       ))}

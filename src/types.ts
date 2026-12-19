@@ -16,18 +16,43 @@ export interface Subject {
 
 export interface Topic {
   id: string
+  slug: string
   subjectId: string
   stage: StageId
   title: string
 }
 
-export type ProviderId = 'anthropic' | 'openai' | 'gemini'
+/* ---------- preferences ---------- */
+
+export type ThemeId = 'paper' | 'night' | 'sepia'
+export type FontId = 'karla' | 'fira' | 'karla-inconsolata' | 'serif' | 'atkinson'
+
+export interface Prefs {
+  theme: ThemeId
+  font: FontId
+  textSize: 'sm' | 'md' | 'lg'
+  width: 'narrow' | 'wide'
+  focusMin: number
+  breakMin: number
+  /** Topics per day; 0 turns the goal off. */
+  dailyGoal: number
+}
+
+/* ---------- optional AI tutor (device-only, never synced) ---------- */
+
+export type ProviderId = 'anthropic' | 'openai' | 'gemini' | 'ollama'
 
 export interface AISettings {
+  enabled: boolean
+  promptDismissed: boolean
   provider: ProviderId
   model: string
   apiKey: string
+  /** Only used by local models (Ollama). */
+  baseUrl: string
 }
+
+/* ---------- progress ---------- */
 
 export interface TopicProgress {
   status: 'learning' | 'done'
@@ -47,6 +72,19 @@ export interface Streak {
   lastDay: string
 }
 
+/** Leitner-style review state for one flashcard. */
+export interface CardState {
+  box: number
+  due: string
+  at: number
+}
+
+export interface Daily {
+  day: string
+  topics: number
+  minutes: number
+}
+
 export interface Profile {
   name: string
   createdAt: number
@@ -54,15 +92,19 @@ export interface Profile {
 
 export interface AppState {
   profile: Profile | null
-  theme: 'light' | 'dark'
+  prefs: Prefs
   ai: AISettings
   subjects: Record<string, SubjectProgress>
   streak: Streak
+  cards: Record<string, CardState>
+  daily: Daily
   updatedAt: number
 }
 
-/** Everything that is allowed to leave the device. The API key never does. */
+/** Everything that is allowed to leave the device. Notes, the AI key and lesson text never do. */
 export type SyncData = Omit<AppState, 'ai'>
+
+/* ---------- bundled content ---------- */
 
 export interface QuizMcq {
   question: string
@@ -71,10 +113,20 @@ export interface QuizMcq {
   explanation: string
 }
 
-export interface Quiz {
-  mcq: QuizMcq[]
-  short: { question: string; rubric: string }
+export interface Flashcard {
+  front: string
+  back: string
 }
+
+export interface TopicContent {
+  lesson: string
+  keyPoints: string[]
+  quiz: QuizMcq[]
+  cards: Flashcard[]
+}
+
+/** One JSON file per subject and stage, keyed by topic slug. */
+export type StageContent = Record<string, TopicContent>
 
 export interface PlacementQuestion extends QuizMcq {
   stage: StageId
@@ -90,4 +142,6 @@ export type View =
   | { name: 'subject'; id: string }
   | { name: 'topic'; subjectId: string; topicId: string }
   | { name: 'placement'; subjectId: string }
+  | { name: 'review' }
+  | { name: 'notes' }
   | { name: 'settings' }

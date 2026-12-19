@@ -1,0 +1,422 @@
+{
+ "essay-structure": {
+  "lesson": "An essay is an argument made in an organized way. A clear structure lets the reader follow your thinking from the first line to the last.\n\n## Key ideas\n\n- The **introduction** has three jobs: a **hook** that grabs attention, **context** that orients the reader, and a **thesis** that states your central claim.\n- A strong **thesis** is specific and arguable. \"School is important\" is a statement everyone accepts. \"Schools should start later because teenagers learn better with more sleep\" takes a position that needs support.\n- Each **body paragraph** covers one point: a topic sentence, evidence (a fact, quotation or example), and **analysis**, which explains how the evidence supports your point.\n- **Transitions** connect paragraphs so the essay reads as one line of thought.\n- The **conclusion** restates the thesis in fresh words, pulls the points together and shows why the topic matters. It does not introduce new evidence.\n\n## Example\n\nThesis: \"Cities should invest in cycling lanes because they reduce traffic, improve health and cost less than new roads.\"\n\nThat thesis promises three body paragraphs: traffic, health and cost. Each paragraph then gives evidence and explains it.\n\n## Watch out for\n\nEvidence does not speak for itself. If a paragraph is only quotations and facts, add the analysis: \"This shows that...\" Also avoid announcing your essay (\"In this essay I will...\") and prefer simply making the argument.\n\n## Remember\n\nHook, context, thesis; then one point per paragraph with evidence and analysis; then a conclusion that answers \"so what?\".",
+  "keyPoints": [
+   "Introduction: hook, context, thesis.",
+   "Thesis: specific and arguable, usually at the end of the introduction.",
+   "Body paragraph: topic sentence, evidence, analysis.",
+   "Conclusion: restate the thesis in new words and show why it matters."
+  ],
+  "quiz": [
+   {
+    "question": "Which is the strongest thesis statement?",
+    "options": [
+     "Social media is a topic many people discuss.",
+     "Schools should start later because teenagers learn better with more sleep.",
+     "I am going to write about school start times.",
+     "School is important."
+    ],
+    "answer": 1,
+    "explanation": "It takes a clear position and gives a reason that the essay can defend."
+   },
+   {
+    "question": "Where does a thesis usually go?",
+    "options": [
+     "At the end of the conclusion only",
+     "At the end of the introduction",
+     "In the middle of a body paragraph",
+     "Before the title"
+    ],
+    "answer": 1,
+    "explanation": "Placing it at the end of the introduction tells the reader what the essay will argue."
+   },
+   {
+    "question": "In a body paragraph, what does \"analysis\" mean?",
+    "options": [
+     "Repeating the evidence",
+     "Explaining how the evidence supports your point",
+     "Adding a new topic",
+     "Summarizing the whole essay"
+    ],
+    "answer": 1,
+    "explanation": "Analysis connects evidence to your claim."
+   },
+   {
+    "question": "What should a conclusion do?",
+    "options": [
+     "Introduce new evidence",
+     "Restate the thesis in fresh words and show why it matters",
+     "Apologize for any gaps",
+     "Copy the introduction"
+    ],
+    "answer": 1,
+    "explanation": "The conclusion brings the argument together without adding new material."
+   },
+   {
+    "question": "What is a \"hook\"?",
+    "options": [
+     "The thesis",
+     "An opening line that grabs the reader's attention",
+     "A citation",
+     "The conclusion"
+    ],
+    "answer": 1,
+    "explanation": "A hook can be a question, a striking fact, or a short story."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Thesis",
+    "back": "A specific, arguable claim that the whole essay defends"
+   },
+   {
+    "front": "Hook",
+    "back": "An opening line designed to grab the reader's attention"
+   },
+   {
+    "front": "Analysis",
+    "back": "Explaining how your evidence supports your point"
+   },
+   {
+    "front": "Conclusion",
+    "back": "Restates the thesis in new words and shows why the argument matters"
+   }
+  ]
+ },
+ "grammar-and-punctuation": {
+  "lesson": "Grammar and punctuation are the traffic signals of writing. They tell the reader where to pause, stop and turn, so your meaning arrives intact.\n\n## Key ideas\n\n- **Commas** separate items in a list, follow an introductory phrase (\"After the storm passed, we went outside\"), and sit before a conjunction that joins two complete sentences (\"I was tired, so I went to bed\").\n- A **comma splice** wrongly joins two complete sentences with only a comma. Fix it with a period, a semicolon, or a comma plus a conjunction.\n- A **semicolon** joins two closely related complete sentences: \"I was tired; I went to bed.\"\n- A **colon** introduces a list or explanation after a complete sentence.\n- **Apostrophes** show possession (Maria's book) or contraction (it's means it is). Its, without an apostrophe, is the possessive: \"The dog wagged its tail.\"\n- **Subject-verb agreement:** a singular subject takes a singular verb, a plural subject takes a plural one. Ignore words between them: \"The list of items is long.\"\n\n## Example\n\nWrong: \"The committee reviewed the budget, it approved the plan.\" (comma splice)\n\nRight: \"The committee reviewed the budget, and it approved the plan.\" or \"The committee reviewed the budget; it approved the plan.\"\n\n## Watch out for\n\nDo not add a comma just because you pause when speaking. Pauses and grammar rules do not always match. When in doubt, find the complete sentences and decide how to join them.\n\n## Remember\n\nIdentify the complete sentences first. Punctuation mostly decides how they connect.",
+  "keyPoints": [
+   "Fix comma splices with a period, semicolon, or comma plus conjunction.",
+   "It's = it is; its = belonging to it.",
+   "A comma follows an introductory clause or phrase.",
+   "The verb agrees with the subject, not the nearest noun."
+  ],
+  "quiz": [
+   {
+    "question": "Which sentence is correct?",
+    "options": [
+     "Its a nice day.",
+     "It's a nice day.",
+     "Its' a nice day.",
+     "It is' a nice day."
+    ],
+    "answer": 1,
+    "explanation": "It's is a contraction of it is."
+   },
+   {
+    "question": "Which is a comma splice?",
+    "options": [
+     "I was tired, I went to bed.",
+     "I was tired, so I went to bed.",
+     "I was tired; I went to bed.",
+     "I was tired. I went to bed."
+    ],
+    "answer": 0,
+    "explanation": "Two complete sentences are joined by only a comma."
+   },
+   {
+    "question": "Which sentence has correct subject-verb agreement?",
+    "options": [
+     "The dogs barks loudly.",
+     "She don't like it.",
+     "The list of items is long.",
+     "They was late."
+    ],
+    "answer": 2,
+    "explanation": "The subject is list, which is singular, so it takes is."
+   },
+   {
+    "question": "A semicolon can join...",
+    "options": [
+     "Two closely related complete sentences",
+     "A verb and a noun",
+     "Any two words",
+     "A list item to nothing"
+    ],
+    "answer": 0,
+    "explanation": "Semicolons link independent clauses that are closely connected."
+   },
+   {
+    "question": "Where does the comma belong? \"After the storm passed we went outside.\"",
+    "options": [
+     "After \"storm\"",
+     "After \"passed\"",
+     "After \"we\"",
+     "No comma is needed"
+    ],
+    "answer": 1,
+    "explanation": "A comma follows the introductory clause: After the storm passed, we went outside."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Comma splice",
+    "back": "Two complete sentences wrongly joined by only a comma"
+   },
+   {
+    "front": "Semicolon",
+    "back": "Joins two closely related complete sentences"
+   },
+   {
+    "front": "It's vs its",
+    "back": "It's means it is; its shows possession"
+   },
+   {
+    "front": "Subject-verb agreement",
+    "back": "A singular subject takes a singular verb; a plural subject takes a plural verb"
+   }
+  ]
+ },
+ "analyzing-literature": {
+  "lesson": "Analyzing literature means going beyond \"what happens\" to ask \"how does this work, and what does it mean?\" You are looking for patterns and explaining the choices an author makes.\n\n## Key ideas\n\n- **Plot** is the sequence of events. **Theme** is a central idea or message about life that the story explores, such as \"ambition can destroy.\" A theme is a full idea, not a single word like \"love\".\n- **Characterization** is how an author shows who a character is. **Direct** characterization states it (\"She was brave\"). **Indirect** characterization shows it through the character's actions, words, thoughts and how others react.\n- A **symbol** is an object, person or place that stands for a larger idea, like a caged bird representing lost freedom.\n- **Point of view** is who tells the story: first person (\"I\"), third person limited (one character's thoughts), or third person omniscient (many minds).\n- **Tone** is the author's attitude, and **mood** is the feeling a reader gets.\n- **Close reading** means choosing a short passage, noticing specific words, and explaining what they suggest.\n\n## Example\n\n\"She counted the coins twice, then folded the note and hid it under the mattress.\"\n\nYou could argue that this indirectly shows she is anxious about money and secretive. The evidence is the repeated counting and the hiding. Notice the pattern: observation, quotation, interpretation.\n\n## Watch out for\n\nSummarizing is not analyzing. If your paragraph only retells events, ask, \"So what does this show?\" Also use short quotations as evidence, and always explain them.\n\n## Remember\n\nClaim, quote, explain. A good interpretation can be defended with the text.",
+  "keyPoints": [
+   "Theme is a central idea, not just a topic word.",
+   "Indirect characterization uses actions, words and thoughts.",
+   "A symbol stands for a larger idea.",
+   "Support interpretations with short quotes and explain them."
+  ],
+  "quiz": [
+   {
+    "question": "What is a theme?",
+    "options": [
+     "The plot summary",
+     "A central message or idea about life that the work explores",
+     "The setting",
+     "A character's name"
+    ],
+    "answer": 1,
+    "explanation": "The theme is what the work suggests about life or people."
+   },
+   {
+    "question": "Indirect characterization reveals a character through...",
+    "options": [
+     "A direct statement from the narrator",
+     "The character's actions, words and thoughts",
+     "The book's cover",
+     "The author's biography"
+    ],
+    "answer": 1,
+    "explanation": "The reader infers traits from what a character does, says and thinks."
+   },
+   {
+    "question": "What is a symbol?",
+    "options": [
+     "An object, person or place that stands for a larger idea",
+     "A rhyming word",
+     "The narrator",
+     "A type of ending"
+    ],
+    "answer": 0,
+    "explanation": "Symbols carry meaning beyond their literal sense."
+   },
+   {
+    "question": "\"I walked home, certain no one had seen me.\" What point of view is this?",
+    "options": [
+     "First person",
+     "Second person",
+     "Third person omniscient",
+     "Third person limited"
+    ],
+    "answer": 0,
+    "explanation": "The narrator says I, so it is first person."
+   },
+   {
+    "question": "How should quotations be used in literary analysis?",
+    "options": [
+     "Pasted in long blocks without comment",
+     "As short evidence followed by an explanation of what they show",
+     "They should be avoided",
+     "Only to summarize the plot"
+    ],
+    "answer": 1,
+    "explanation": "Quotes are evidence; the explanation is the analysis."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Theme",
+    "back": "A central idea or message about life that a work explores"
+   },
+   {
+    "front": "Indirect characterization",
+    "back": "Showing a character through actions, words, thoughts and reactions"
+   },
+   {
+    "front": "Symbol",
+    "back": "Something that stands for a larger idea"
+   },
+   {
+    "front": "Close reading",
+    "back": "Studying specific words in a short passage to explain what they suggest"
+   }
+  ]
+ },
+ "persuasive-writing": {
+  "lesson": "Persuasive writing tries to change what readers think or do. Good persuasion is not just forceful; it is fair, organized and backed by evidence.\n\n## Key ideas\n\n- Start with a clear **claim**, a position someone could disagree with.\n- Aristotle described three **appeals**. **Ethos** builds trust and credibility (\"As a nurse with ten years of experience...\"). **Pathos** speaks to emotion, often through a story or vivid example. **Logos** uses logic, facts and statistics.\n- The strongest evidence is specific and checkable, such as a statistic from a named, reliable study, rather than \"everyone knows\" or \"people say\".\n- A **counterargument** is a reasonable opposing view. A **rebuttal** responds to it, showing why your position still holds. Addressing the other side makes you more convincing, not less.\n- End with a **call to action** or a clear statement of what the reader should think or do next.\n- Keep the **tone** respectful. Insults and exaggeration weaken your credibility.\n\n## Example\n\nClaim: \"Our town should add a bus line to the hospital.\"\n\nLogos: the hospital is 8 km from the nearest stop and 20% of residents have no car. Pathos: a story about a patient who missed an appointment. Counterargument: \"Buses are too expensive.\" Rebuttal: the cost per rider is lower than the taxi vouchers the town now pays.\n\n## Watch out for\n\nEmotion without evidence feels manipulative, and evidence without any human touch can feel cold. Balance the appeals and be honest about the limits of your evidence.\n\n## Remember\n\nClaim, evidence, fair treatment of the other side, and a clear ask.",
+  "keyPoints": [
+   "Ethos = credibility, pathos = emotion, logos = logic and evidence.",
+   "Use specific, checkable evidence.",
+   "Answer the strongest counterargument with a rebuttal.",
+   "Stay respectful and end with a clear call to action."
+  ],
+  "quiz": [
+   {
+    "question": "Ethos appeals to...",
+    "options": [
+     "Emotion",
+     "The writer's credibility and trustworthiness",
+     "Logic",
+     "Humor"
+    ],
+    "answer": 1,
+    "explanation": "Ethos is about trust: why the audience should believe you."
+   },
+   {
+    "question": "A writer shares a moving personal story to make readers feel concern. Which appeal is this?",
+    "options": [
+     "Ethos",
+     "Pathos",
+     "Logos",
+     "Syntax"
+    ],
+    "answer": 1,
+    "explanation": "Appeals to emotion are pathos."
+   },
+   {
+    "question": "What is a counterargument?",
+    "options": [
+     "An opposing view that you address",
+     "Your main claim",
+     "A type of evidence",
+     "The conclusion"
+    ],
+    "answer": 0,
+    "explanation": "It is a reasonable point the other side would make."
+   },
+   {
+    "question": "Which is the strongest evidence?",
+    "options": [
+     "Everyone knows it's true",
+     "A statistic from a named, reliable study",
+     "My cousin said so",
+     "It just feels right"
+    ],
+    "answer": 1,
+    "explanation": "Specific, sourced evidence can be checked."
+   },
+   {
+    "question": "Why include a rebuttal?",
+    "options": [
+     "To show you considered other views and explain why your position still holds",
+     "To make the essay longer",
+     "To end the debate by force",
+     "To avoid giving evidence"
+    ],
+    "answer": 0,
+    "explanation": "A rebuttal shows fairness and strengthens your case."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Ethos",
+    "back": "Persuading by showing credibility and trustworthiness"
+   },
+   {
+    "front": "Pathos",
+    "back": "Persuading by appealing to emotion"
+   },
+   {
+    "front": "Logos",
+    "back": "Persuading with logic, facts and statistics"
+   },
+   {
+    "front": "Rebuttal",
+    "back": "Your reply to a counterargument, showing why your position still holds"
+   }
+  ]
+ },
+ "citing-sources": {
+  "lesson": "Citing sources tells your reader where your information came from. It gives credit to the people who did the work and lets readers check your evidence.\n\n## Key ideas\n\n- You must cite **quotations**, **paraphrases** and **summaries** of someone else's ideas, plus data, images and anything not **common knowledge**. Changing the wording does not remove the need to cite.\n- **Common knowledge** is information most people know and that is widely documented, such as \"Manila is the capital of the Philippines\". If you would have to look it up, or it is a specific statistic or opinion, cite it.\n- A citation has two parts: a short **in-text citation** where you use the source, and a full entry in a **reference list** (or works cited) at the end.\n- Common styles include **APA**, **MLA** and **Chicago**. Each has its own format. Your teacher, school or publication tells you which to use.\n- In APA, an in-text citation looks like (Santos, 2021). In MLA, it looks like (Santos 45), with a page number.\n- Reference tools can format entries for you, but always check them against the style guide.\n\n## Example\n\nParaphrase: \"Sleep needs change with age, and teenagers need more than adults (Santos, 2021).\"\n\nReference list entry (APA-like): Santos, R. (2021). *Teen sleep and learning*. University Press.\n\n## Watch out for\n\nDo not cite only direct quotes. Paraphrased ideas still belong to the original author. Also, keep your notes organized as you research, because it is hard to find a source again later.\n\n## Remember\n\nIf the idea or data is not yours and not common knowledge, cite it in the text and list it at the end.",
+  "keyPoints": [
+   "Cite quotations, paraphrases, summaries and data.",
+   "Common knowledge does not need a citation.",
+   "In-text citation plus a reference list.",
+   "Follow the required style: APA, MLA or Chicago."
+  ],
+  "quiz": [
+   {
+    "question": "Which usually needs a citation?",
+    "options": [
+     "Water boils at 100 degrees Celsius at sea level",
+     "A statistic from a 2023 report",
+     "Your own opinion",
+     "The sky is blue"
+    ],
+    "answer": 1,
+    "explanation": "Specific data from a source must be credited. The others are common knowledge or your own view."
+   },
+   {
+    "question": "You paraphrase an idea from a book. What should you do?",
+    "options": [
+     "Nothing, since it is not a quotation",
+     "Cite it, because the idea belongs to the author",
+     "Add quotation marks only",
+     "Skip the citation if you changed every word"
+    ],
+    "answer": 1,
+    "explanation": "Paraphrased ideas still need credit."
+   },
+   {
+    "question": "Which pair are common citation styles?",
+    "options": [
+     "APA and MLA",
+     "HTML and CSS",
+     "ABC and XYZ",
+     "DNA and RNA"
+    ],
+    "answer": 0,
+    "explanation": "APA, MLA and Chicago are widely used citation styles."
+   },
+   {
+    "question": "What does a reference list (works cited) contain?",
+    "options": [
+     "Full details of every source you cited",
+     "Sources you did not use",
+     "A replacement for in-text citations",
+     "Only the titles of books you like"
+    ],
+    "answer": 0,
+    "explanation": "It lets readers find each source."
+   },
+   {
+    "question": "Why do writers cite sources?",
+    "options": [
+     "To give credit and let readers verify the evidence",
+     "Only to get a better grade",
+     "To make the text longer",
+     "Because of a law that applies to all essays"
+    ],
+    "answer": 0,
+    "explanation": "Credit and verifiability are the core reasons."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Common knowledge",
+    "back": "Widely known, easily documented information that needs no citation"
+   },
+   {
+    "front": "In-text citation",
+    "back": "A short note, like (Santos, 2021), where you use a source"
+   },
+   {
+    "front": "Reference list",
+    "back": "The list at the end with full details of every cited source"
+   },
+   {
+    "front": "Citation styles",
+    "back": "APA, MLA and Chicago: rules for formatting citations"
+   }
+  ]
+ }
+}

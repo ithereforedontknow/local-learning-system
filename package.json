@@ -10,6 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/inconsolata": "^5.3.1",
+    "@fontsource-variable/karla": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/fira-sans": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",

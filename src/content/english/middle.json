@@ -1,0 +1,422 @@
+{
+ "main-idea-and-details": {
+  "lesson": "Every good piece of writing is about something, and says something about it. Finding the main idea lets you understand and remember what you read.\n\n## Key ideas\n\n- The **topic** is what the text is about, in a word or short phrase, such as \"honeybees\".\n- The **main idea** is the most important point the writer makes about the topic, such as \"honeybees are important for our food supply\".\n- **Supporting details** are facts, examples and reasons that prove or explain the main idea.\n- To find the main idea, check the title, the first and last sentences of each paragraph, and ideas that are repeated.\n- A **summary** states the main idea and a few key details briefly, in your own words.\n\n## Example\n\n\"Honeybees do more than make honey. They pollinate crops that supply a third of our food. Without them, many fruits and vegetables would be scarce.\"\n\nThe topic is honeybees. The main idea is that honeybees are important to our food supply. The detail that they pollinate crops supplying a third of our food supports it.\n\n## Watch out for\n\nThe main idea is not always the first sentence. Sometimes it comes at the end, or it is only suggested. Also, do not confuse an interesting detail with the main idea. A detail explains the main idea; it does not cover the whole text.\n\n## Remember\n\nAsk, \"What is this mostly about, and what is the writer's point about it?\" Then check that the details support your answer.",
+  "keyPoints": [
+   "The topic is the subject; the main idea is the point about the subject.",
+   "Supporting details give proof, examples and reasons.",
+   "Check titles, first and last sentences, and repeated ideas.",
+   "A summary gives the main idea and key details in your own words."
+  ],
+  "quiz": [
+   {
+    "question": "What is the difference between a topic and a main idea?",
+    "options": [
+     "They are the same thing",
+     "The topic is the subject in a few words; the main idea is the point made about it",
+     "The main idea is always the first sentence",
+     "The topic is longer than the main idea"
+    ],
+    "answer": 1,
+    "explanation": "A topic names the subject. The main idea says what the writer wants you to understand about it."
+   },
+   {
+    "question": "\"Honeybees do more than make honey. They pollinate crops that supply a third of our food. Without them, many fruits and vegetables would be scarce.\" What is the main idea?",
+    "options": [
+     "Honeybees make honey",
+     "Honeybees are important for our food supply because they pollinate crops",
+     "Fruit is expensive",
+     "Bees can sting"
+    ],
+    "answer": 1,
+    "explanation": "Every sentence supports the idea that honeybees matter for our food."
+   },
+   {
+    "question": "Which sentence is a supporting detail for that main idea?",
+    "options": [
+     "Honeybees are important to people.",
+     "Honeybees pollinate crops that supply a third of our food.",
+     "Bees are amazing.",
+     "Read more about honeybees."
+    ],
+    "answer": 1,
+    "explanation": "It is a specific fact that backs up the main idea. The others only repeat it or give an opinion."
+   },
+   {
+    "question": "Where is the main idea found?",
+    "options": [
+     "Always in the first sentence",
+     "Always in the last sentence",
+     "Anywhere; check the title, the opening and closing sentences, and repeated ideas",
+     "Only in the title"
+    ],
+    "answer": 2,
+    "explanation": "Writers place the main idea in different spots, so use several clues."
+   },
+   {
+    "question": "A good summary should...",
+    "options": [
+     "Copy every detail",
+     "State the main idea and key details briefly in your own words",
+     "Add your own opinion",
+     "Be longer than the original"
+    ],
+    "answer": 1,
+    "explanation": "A summary is short and uses your own words."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Topic",
+    "back": "What a text is about, in a word or short phrase"
+   },
+   {
+    "front": "Main idea",
+    "back": "The most important point a writer makes about the topic"
+   },
+   {
+    "front": "Supporting detail",
+    "back": "A fact, example or reason that backs up the main idea"
+   },
+   {
+    "front": "Summary",
+    "back": "A short retelling of the main idea and key details in your own words"
+   }
+  ]
+ },
+ "parts-of-speech-in-depth": {
+  "lesson": "English has eight parts of speech. Knowing them helps you write clearly and talk about how sentences work.\n\n## Key ideas\n\n- **Noun**: names a person, place, thing or idea (teacher, city, courage).\n- **Pronoun**: replaces a noun (she, they, it, ours).\n- **Verb**: shows action or being (write, is, seemed).\n- **Adjective**: describes a noun (heavy, three, blue).\n- **Adverb**: describes a verb, an adjective or another adverb. It often tells how, when, where or how much (quickly, very, tomorrow). Many end in -ly, but not all.\n- **Preposition**: shows a relationship, often of place or time, between a noun and another word (in, on, under, during, after).\n- **Conjunction**: joins words or clauses (and, but, or, because).\n- **Interjection**: a word of strong feeling, often with an exclamation mark (Wow! Ouch!).\n\n## Example\n\n\"Wow! She quickly ran under the bridge, but he walked slowly.\"\n\nWow is an interjection. She is a pronoun. Quickly and slowly are adverbs. Ran and walked are verbs. Under is a preposition. Bridge is a noun. But is a conjunction.\n\n## Watch out for\n\nA word's part of speech depends on its job in the sentence. \"Light\" is a noun in \"the light is on\", an adjective in \"a light bag\", and a verb in \"light the candle\".\n\n## Remember\n\nDo not memorize words by label. Ask what the word is doing in this sentence.",
+  "keyPoints": [
+   "Eight parts: noun, pronoun, verb, adjective, adverb, preposition, conjunction, interjection.",
+   "Adverbs describe verbs, adjectives or other adverbs.",
+   "Prepositions show relationships; conjunctions join.",
+   "The same word can be different parts of speech in different sentences."
+  ],
+  "quiz": [
+   {
+    "question": "Which word is an adverb?",
+    "options": [
+     "happy",
+     "quickly",
+     "table",
+     "under"
+    ],
+    "answer": 1,
+    "explanation": "Quickly tells how something is done."
+   },
+   {
+    "question": "What does a preposition show?",
+    "options": [
+     "An action",
+     "A relationship, such as place or time, between words",
+     "A strong feeling",
+     "A person"
+    ],
+    "answer": 1,
+    "explanation": "Words like in, on, under and during link a noun to the rest of the sentence."
+   },
+   {
+    "question": "In \"Tom wanted pizza, but it was gone\", what is \"but\"?",
+    "options": [
+     "A preposition",
+     "A conjunction",
+     "A pronoun",
+     "An interjection"
+    ],
+    "answer": 1,
+    "explanation": "But joins two clauses, so it is a conjunction."
+   },
+   {
+    "question": "Which sentence uses \"light\" as a verb?",
+    "options": [
+     "The light is bright.",
+     "Please light the candle.",
+     "This bag is light.",
+     "A light rain fell."
+    ],
+    "answer": 1,
+    "explanation": "In \"light the candle\", light is an action."
+   },
+   {
+    "question": "Which word is a pronoun in \"Maria said that she was tired\"?",
+    "options": [
+     "Maria",
+     "said",
+     "she",
+     "tired"
+    ],
+    "answer": 2,
+    "explanation": "She replaces the noun Maria."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Adverb",
+    "back": "A word that describes a verb, an adjective or another adverb (quickly, very)"
+   },
+   {
+    "front": "Preposition",
+    "back": "A word that shows a relationship of place or time (in, under, after)"
+   },
+   {
+    "front": "Conjunction",
+    "back": "A word that joins words or clauses (and, but, because)"
+   },
+   {
+    "front": "Pronoun",
+    "back": "A word that takes the place of a noun (she, they, it)"
+   }
+  ]
+ },
+ "writing-paragraphs": {
+  "lesson": "A paragraph is a small package of writing built around one idea. Clear paragraphs make long writing easy to follow.\n\n## Key ideas\n\n- A strong paragraph has three parts: a **topic sentence**, **supporting sentences** and a **concluding sentence**.\n- The **topic sentence** states the main idea of the paragraph. It usually comes first.\n- **Supporting sentences** give evidence: facts, examples, reasons and explanations. Each one should connect back to the topic sentence.\n- The **concluding sentence** wraps up the idea or links to the next paragraph.\n- **Transitions** such as first, for example, however and finally guide the reader from one thought to the next.\n- Start a **new paragraph** whenever you move to a new main idea.\n\n## Example\n\n\"Regular exercise helps both body and mind. For example, a daily walk strengthens the heart and muscles. It also reduces stress and improves sleep. In short, even a small amount of movement each day pays off.\"\n\nThe first sentence is the topic sentence. The two middle sentences give support. The last sentence concludes.\n\n## Watch out for\n\nA paragraph that wanders to several ideas loses the reader. If a sentence does not support the topic sentence, cut it or move it to its own paragraph.\n\n## Remember\n\nOne paragraph, one main idea: say it, prove it, wrap it up.",
+  "keyPoints": [
+   "Topic sentence, supporting sentences, concluding sentence.",
+   "Every supporting sentence must connect to the topic sentence.",
+   "Transitions guide the reader between ideas.",
+   "New main idea means new paragraph."
+  ],
+  "quiz": [
+   {
+    "question": "A topic sentence...",
+    "options": [
+     "Ends the paragraph",
+     "States the main idea of the paragraph",
+     "Lists every detail",
+     "Must be a question"
+    ],
+    "answer": 1,
+    "explanation": "The topic sentence tells the reader what the paragraph is about."
+   },
+   {
+    "question": "Which phrase introduces an example?",
+    "options": [
+     "However",
+     "For example",
+     "Finally",
+     "Therefore"
+    ],
+    "answer": 1,
+    "explanation": "For example signals that a specific illustration follows."
+   },
+   {
+    "question": "A well-built paragraph has...",
+    "options": [
+     "Many unrelated ideas",
+     "One main idea",
+     "No ending",
+     "Only questions"
+    ],
+    "answer": 1,
+    "explanation": "Unity, meaning one central idea, is the mark of a good paragraph."
+   },
+   {
+    "question": "When should you start a new paragraph?",
+    "options": [
+     "Every three sentences",
+     "When you move to a new main idea",
+     "When you run out of space",
+     "Never"
+    ],
+    "answer": 1,
+    "explanation": "A new idea deserves a new paragraph."
+   },
+   {
+    "question": "Which is the best concluding sentence for a paragraph about the benefits of exercise?",
+    "options": [
+     "In short, regular exercise helps both body and mind.",
+     "I like pizza.",
+     "First, you should stretch.",
+     "Exercise is a verb."
+    ],
+    "answer": 0,
+    "explanation": "It wraps up the paragraph's idea. The others are off-topic or belong at the beginning."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Topic sentence",
+    "back": "The sentence that states the main idea of a paragraph"
+   },
+   {
+    "front": "Supporting sentences",
+    "back": "Sentences with evidence, examples and reasons for the main idea"
+   },
+   {
+    "front": "Transition",
+    "back": "A word or phrase that links ideas, like however or for example"
+   },
+   {
+    "front": "Paragraph unity",
+    "back": "Every sentence in the paragraph supports one main idea"
+   }
+  ]
+ },
+ "figurative-language": {
+  "lesson": "Figurative language says something in a way that is not meant to be taken word for word. Writers use it to create pictures, feelings and emphasis.\n\n## Key ideas\n\n- **Literal** language means exactly what it says. **Figurative** language means something more than the words alone.\n- A **simile** compares two things using like or as: \"Her smile was as bright as the sun.\"\n- A **metaphor** says one thing is another: \"Time is a thief.\"\n- **Personification** gives human actions to something that is not human: \"The wind whispered through the trees.\"\n- **Hyperbole** is deliberate exaggeration: \"I've told you a million times.\"\n- An **idiom** is a phrase whose meaning is different from its words: \"It's raining cats and dogs\" means it is raining hard.\n- **Alliteration** repeats the beginning sound of nearby words: \"Peter picked a peck of pickled peppers.\"\n\n## Example\n\n\"The classroom was a zoo.\" This is a metaphor. The room was not really a zoo, but the comparison tells you it was loud and chaotic. A simile would say, \"The classroom was like a zoo.\"\n\n## Watch out for\n\nIdioms confuse new learners of English because the words do not add up to the meaning. When a phrase makes no literal sense, think \"idiom\".\n\n## Remember\n\nAsk, \"Is this meant literally?\" If not, name the technique and explain the effect it creates.",
+  "keyPoints": [
+   "Simile uses like or as; metaphor says one thing is another.",
+   "Personification gives human traits to non-human things.",
+   "Hyperbole is exaggeration; an idiom has a non-literal meaning.",
+   "Name the technique and explain its effect."
+  ],
+  "quiz": [
+   {
+    "question": "\"Her smile was as bright as the sun.\" What is this?",
+    "options": [
+     "Metaphor",
+     "Simile",
+     "Hyperbole",
+     "Idiom"
+    ],
+    "answer": 1,
+    "explanation": "It compares using the word as, so it is a simile."
+   },
+   {
+    "question": "\"The wind whispered through the trees.\" What is this?",
+    "options": [
+     "Personification",
+     "Simile",
+     "Idiom",
+     "Hyperbole"
+    ],
+    "answer": 0,
+    "explanation": "Wind cannot whisper; whispering is a human action."
+   },
+   {
+    "question": "\"I've told you a million times!\" What is this?",
+    "options": [
+     "Simile",
+     "Personification",
+     "Hyperbole",
+     "Alliteration"
+    ],
+    "answer": 2,
+    "explanation": "It is a deliberate exaggeration."
+   },
+   {
+    "question": "\"Time is a thief.\" What is this?",
+    "options": [
+     "Simile",
+     "Metaphor",
+     "Idiom",
+     "Alliteration"
+    ],
+    "answer": 1,
+    "explanation": "It says time is a thief without using like or as."
+   },
+   {
+    "question": "\"It's raining cats and dogs\" is an example of...",
+    "options": [
+     "an idiom",
+     "a simile",
+     "alliteration",
+     "a literal statement"
+    ],
+    "answer": 0,
+    "explanation": "The phrase's meaning, heavy rain, is different from its words."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Simile",
+    "back": "A comparison using like or as"
+   },
+   {
+    "front": "Metaphor",
+    "back": "A comparison that says one thing is another"
+   },
+   {
+    "front": "Personification",
+    "back": "Giving human actions or feelings to something non-human"
+   },
+   {
+    "front": "Idiom",
+    "back": "A phrase whose meaning is different from the meaning of its words"
+   }
+  ]
+ },
+ "research-and-summarizing": {
+  "lesson": "Research is finding answers you can trust. Summarizing is how you turn what you found into your own, shorter, honest account of it.\n\n## Key ideas\n\n- Start with a clear **question**. It keeps you from drifting.\n- Judge **sources**. Who wrote it, and are they an expert? When was it written? What is its purpose: to inform, to sell, or to persuade? Does it show evidence?\n- Prefer reliable sources, such as government sites, universities, respected news organizations and published books.\n- Use **more than one source** to confirm facts and to spot mistakes and bias.\n- Take notes in **your own words** and write down where each idea came from.\n- **Paraphrasing** restates an idea in your own words; it still needs credit. A **quotation** uses the exact words in quotation marks, with credit.\n- **Plagiarism** is using someone else's words or ideas as if they were your own.\n- A **summary** gives the main idea and key points in a short form.\n\n## Example\n\nYou read a long article on sleep and teenagers. A good summary might be: \"The article explains that teenagers need about eight to ten hours of sleep and that early school start times can reduce it, which affects mood and learning. (Source: author, title, date.)\"\n\n## Watch out for\n\nChanging a few words of a sentence is not paraphrasing. Close the source, say the idea from memory, then check that you got it right.\n\n## Remember\n\nAsk a question, check your sources, write in your own words, and always give credit.",
+  "keyPoints": [
+   "Judge sources by author, date, purpose and evidence.",
+   "Use more than one source to confirm facts.",
+   "Paraphrase and quote with credit; do not plagiarize.",
+   "A summary is the main idea plus key points, in your own words."
+  ],
+  "quiz": [
+   {
+    "question": "Which source is usually most reliable for health facts?",
+    "options": [
+     "An anonymous social media post",
+     "A hospital or government health website",
+     "A product advertisement",
+     "A friend's rumor"
+    ],
+    "answer": 1,
+    "explanation": "Official health organizations review their information and are accountable for it."
+   },
+   {
+    "question": "What does paraphrasing mean?",
+    "options": [
+     "Copying exactly",
+     "Restating an idea in your own words and still giving credit",
+     "Leaving out the source",
+     "Making the text longer"
+    ],
+    "answer": 1,
+    "explanation": "The wording is yours, but the idea still belongs to the source."
+   },
+   {
+    "question": "What is plagiarism?",
+    "options": [
+     "Using someone else's words or ideas as if they were your own",
+     "Quoting with credit",
+     "Taking notes",
+     "Summarizing with a citation"
+    ],
+    "answer": 0,
+    "explanation": "Credit is what separates research from plagiarism."
+   },
+   {
+    "question": "A good summary is...",
+    "options": [
+     "Longer than the source",
+     "A short account of the main idea and key points",
+     "A list of your opinions",
+     "A word-for-word copy"
+    ],
+    "answer": 1,
+    "explanation": "It condenses the text without copying it."
+   },
+   {
+    "question": "Why should you check more than one source?",
+    "options": [
+     "To confirm facts and spot mistakes or bias",
+     "To make a paper longer",
+     "Because one source is never allowed",
+     "To avoid taking notes"
+    ],
+    "answer": 0,
+    "explanation": "Agreement between reliable sources builds confidence."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Reliable source",
+    "back": "One with a named expert author, a recent date, a clear purpose and evidence"
+   },
+   {
+    "front": "Paraphrase",
+    "back": "Restating an idea in your own words, with credit"
+   },
+   {
+    "front": "Plagiarism",
+    "back": "Using someone else's words or ideas as your own"
+   },
+   {
+    "front": "Summary",
+    "back": "A short account of the main idea and key points"
+   }
+  ]
+ }
+}

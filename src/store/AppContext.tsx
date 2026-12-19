@@ -1,8 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { PROVIDERS } from '../lib/ai'
+import { applyFont } from '../lib/fonts'
+import { dayKey } from '../lib/progress'
 import { discordAdapter, mergeData, UnauthorizedError } from '../lib/sync'
 import { get, set } from '../lib/storage'
-import type { AISettings, AppState, SyncData, View } from '../types'
+import type { AISettings, AppState, Prefs, SyncData, View } from '../types'
 
 export type SyncStatus =
   | { kind: 'idle' }
@@ -17,6 +19,7 @@ interface AppCtx {
   go: (v: View) => void
   /** Change synced progress or profile data. Stamps updatedAt. */
   update: (fn: (s: AppState) => AppState) => void
+  setPrefs: (p: Partial<Prefs>) => void
   /** Change device-only AI settings. Never synced. */
   setAi: (ai: AISettings) => void
   replaceAll: (s: AppState) => void
@@ -32,14 +35,35 @@ interface AppCtx {
 
 const adapter = discordAdapter
 
+export function defaultAi(): AISettings {
+  return {
+    enabled: false,
+    promptDismissed: false,
+    provider: 'gemini',
+    model: PROVIDERS.gemini.defaultModel,
+    apiKey: '',
+    baseUrl: 'http://localhost:11434',
+  }
+}
+
 function initialState(): AppState {
   const dark = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches
   return {
     profile: null,
-    theme: dark ? 'dark' : 'light',
-    ai: { provider: 'anthropic', model: PROVIDERS.anthropic.defaultModel, apiKey: '' },
+    prefs: {
+      theme: dark ? 'night' : 'paper',
+      font: 'karla',
+      textSize: 'md',
+      width: 'narrow',
+      focusMin: 25,
+      breakMin: 5,
+      dailyGoal: 2,
+    },
+    ai: defaultAi(),
     subjects: {},
     streak: { count: 0, lastDay: '' },
+    cards: {},
+    daily: { day: dayKey(), topics: 0, minutes: 0 },
     updatedAt: 0,
   }
 }
@@ -50,6 +74,25 @@ function toSync(s: AppState): SyncData {
   return rest
 }
 
+/** Merge whatever was saved by an older version over the defaults. */
+function hydrate(saved: Partial<AppState> & { theme?: string }): AppState {
+  const base = initialState()
+  const prefs = { ...base.prefs, ...(saved.prefs ?? {}) }
+  if (!saved.prefs && saved.theme) prefs.theme = saved.theme === 'dark' ? 'night' : 'paper'
+  const ai = { ...base.ai, ...(saved.ai ?? {}) }
+  return {
+    ...base,
+    profile: saved.profile ?? null,
+    subjects: saved.subjects ?? {},
+    streak: saved.streak ?? base.streak,
+    cards: saved.cards ?? {},
+    daily: saved.daily ?? base.daily,
+    updatedAt: saved.updatedAt ?? 0,
+    prefs,
+    ai,
+  }
+}
+
 /* ---------- hash routing, so the back button works ---------- */
 
 function parseHash(): View {
@@ -57,6 +100,8 @@ function parseHash(): View {
   if (p[0] === 'subject' && p[1]) return { name: 'subject', id: p[1] }
   if (p[0] === 'topic' && p[1] && p[2]) return { name: 'topic', subjectId: p[1], topicId: p[2] }
   if (p[0] === 'placement' && p[1]) return { name: 'placement', subjectId: p[1] }
+  if (p[0] === 'review') return { name: 'review' }
+  if (p[0] === 'notes') return { name: 'notes' }
   if (p[0] === 'settings') return { name: 'settings' }
   return { name: 'home' }
 }
@@ -70,6 +115,10 @@ function toHash(v: View): string {
       return `#/topic/${e(v.subjectId)}/${e(v.topicId)}`
     case 'placement':
       return `#/placement/${e(v.subjectId)}`
+    case 'review':
+      return '#/review'
+    case 'notes':
+      return '#/notes'
     case 'settings':
       return '#/settings'
     default:
@@ -103,14 +152,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   /* load */
   useEffect(() => {
     let alive = true
-    get<AppState>('state')
+    get<Partial<AppState>>('state')
       .catch(() => undefined)
       .then((saved) => {
         if (!alive) return
-        if (saved) {
-          const base = initialState()
-          setState({ ...base, ...saved, ai: { ...base.ai, ...saved.ai } })
-        }
+        if (saved) setState(hydrate(saved))
         setReady(true)
       })
     return () => {
@@ -125,10 +171,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(t)
   }, [state, ready])
 
-  /* theme */
+  /* appearance */
+  const { theme, font, textSize } = state.prefs
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', state.theme === 'dark')
-  }, [state.theme])
+    const root = document.documentElement
+    root.dataset.theme = theme
+    root.dataset.size = textSize
+    applyFont(font)
+  }, [theme, font, textSize])
 
   /* routing */
   useEffect(() => {
@@ -145,6 +195,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const update = useCallback((fn: (s: AppState) => AppState) => {
     setState((s) => ({ ...fn(s), updatedAt: Date.now() }))
+  }, [])
+
+  const setPrefs = useCallback((p: Partial<Prefs>) => {
+    setState((s) => ({ ...s, prefs: { ...s.prefs, ...p }, updatedAt: Date.now() }))
   }, [])
 
   const setAi = useCallback((ai: AISettings) => setState((s) => ({ ...s, ai })), [])
@@ -215,6 +269,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     view,
     go,
     update,
+    setPrefs,
     setAi,
     replaceAll,
     sync: {

@@ -130,7 +130,7 @@ export const SUBJECTS: Subject[] = [
   },
 ]
 
-const slug = (s: string) =>
+export const slug = (s: string) =>
   s
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
@@ -147,6 +147,7 @@ export function topicsFor(subjectId: string): Topic[] {
     ? STAGE_IDS.flatMap((stage) =>
         subject.stages[stage].map((title) => ({
           id: `${subject.id}:${stage}:${slug(title)}`,
+          slug: slug(title),
           subjectId: subject.id,
           stage,
           title,

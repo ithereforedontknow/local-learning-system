@@ -45,3 +45,8 @@ export async function del(key: string): Promise<void> {
 export async function clear(): Promise<void> {
   await run('readwrite', (s) => s.clear())
 }
+
+export async function keys(): Promise<string[]> {
+  const all = await run<IDBValidKey[]>('readonly', (s) => s.getAllKeys())
+  return all.map(String)
+}

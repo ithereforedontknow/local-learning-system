@@ -1,0 +1,422 @@
+{
+ "academic-writing": {
+  "lesson": "Academic writing is writing for readers who expect clear claims, careful evidence and an honest account of what is and is not known. These habits also help anywhere you need to be taken seriously.\n\n## Key ideas\n\n- **Audience and purpose** come first. Ask who will read this and what they should know, believe or do afterward.\n- Use a **formal register**: precise words, no slang, and no filler like \"kind of\" or \"basically\".\n- Make a **claim** and support it with **evidence** and **reasoning** rather than assertion. A paragraph typically moves from claim, to evidence, to explanation of why the evidence supports the claim.\n- **Hedge** when the evidence is not conclusive. Words like may, suggests and appears to are honest, not weak: \"These results suggest that...\"\n- **Synthesize** sources: instead of summarizing one after another, combine them to build your own point and show where they agree or conflict.\n- Writing is a process: **draft**, then **revise** (ideas, structure, clarity), then **edit** (sentences and word choice), then **proofread** (typos and formatting).\n\n## Example\n\nWeak: \"Studies show social media is bad for everyone.\"\n\nStronger: \"Several studies link heavy social media use with lower reported wellbeing among teenagers, though the evidence does not yet show that one causes the other.\"\n\nThe second version is specific, hedged and accurate.\n\n## Watch out for\n\nRevising is not proofreading. If you fix commas before you check whether the argument makes sense, you may polish sentences you later cut. Work from big to small.\n\n## Remember\n\nKnow your reader, make a claim, prove it with evidence, hedge honestly, and revise before you proofread.",
+  "keyPoints": [
+   "Formal register: precise, no slang or filler.",
+   "Claim, evidence, reasoning.",
+   "Hedging signals honest uncertainty.",
+   "Draft, revise, edit, proofread, in that order."
+  ],
+  "quiz": [
+   {
+    "question": "Which sentence suits academic writing best?",
+    "options": [
+     "Stuff like this kind of shows that...",
+     "These results suggest that...",
+     "OMG the data is crazy",
+     "Basically it's obvious"
+    ],
+    "answer": 1,
+    "explanation": "It is precise, formal and appropriately cautious."
+   },
+   {
+    "question": "What does hedging mean in academic writing?",
+    "options": [
+     "Avoiding the question",
+     "Using cautious language such as may or suggests when evidence is not conclusive",
+     "Hiding sources",
+     "Lengthening sentences"
+    ],
+    "answer": 1,
+    "explanation": "Hedging matches the strength of a claim to the strength of the evidence."
+   },
+   {
+    "question": "How is revising different from proofreading?",
+    "options": [
+     "Revising fixes typos only",
+     "Revising improves ideas, structure and clarity; proofreading fixes surface errors",
+     "Revising happens last",
+     "There is no difference"
+    ],
+    "answer": 1,
+    "explanation": "Revise the big things first; proofread at the end."
+   },
+   {
+    "question": "What does synthesis mean?",
+    "options": [
+     "Summarizing one source at a time",
+     "Combining several sources to build your own point",
+     "Quoting a source",
+     "Listing sources alphabetically"
+    ],
+    "answer": 1,
+    "explanation": "Synthesis puts sources in conversation with each other and with your argument."
+   },
+   {
+    "question": "Which order is best for the writing process?",
+    "options": [
+     "Proofread, draft, revise",
+     "Draft, revise, edit, proofread",
+     "Edit, proofread, draft",
+     "Revise, proofread, draft"
+    ],
+    "answer": 1,
+    "explanation": "Work from large-scale issues down to small details."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Hedging",
+    "back": "Cautious wording (may, suggests) that matches the strength of the evidence"
+   },
+   {
+    "front": "Synthesis",
+    "back": "Combining several sources to build your own point"
+   },
+   {
+    "front": "Revising",
+    "back": "Improving ideas, structure and clarity before polishing sentences"
+   },
+   {
+    "front": "Academic register",
+    "back": "Formal, precise language without slang or filler"
+   }
+  ]
+ },
+ "critical-reading": {
+  "lesson": "Critical reading means reading actively and asking questions as you go: not just \"what does this say?\" but \"how does it know, and why is it saying it?\"\n\n## Key ideas\n\n- **Preview** first: read the title, headings, introduction and conclusion so you know where the text is going.\n- **Annotate** actively. Underline claims, circle key terms and write questions or reactions in the margin, in your own words rather than highlighting everything.\n- **SQ3R** is a classic study method: Survey, Question, Read, Recite and Review.\n- Find the author's **claim**, **evidence** and **purpose**: to inform, persuade, entertain or sell.\n- Separate **facts** (can be verified), **opinions** (judgments) and **inferences** (conclusions drawn from evidence).\n- Look for **assumptions**: unstated beliefs the argument depends on.\n- Consider **bias**: who wrote this, who paid for it, what might they gain, and what perspectives are missing?\n\n## Example\n\n\"This policy is clearly a disaster, as the report shows.\"\n\n\"Clearly a disaster\" is an opinion. \"The report shows\" points to evidence, so check the report. Does the evidence support so strong a word? An assumption may be hiding here, such as that the policy's only goal was to cut costs.\n\n## Watch out for\n\nBeing critical does not mean being cynical. The aim is to weigh evidence fairly, including evidence for views you dislike. Also, agreeing with a text does not make it well argued.\n\n## Remember\n\nPreview, annotate, question the evidence, and ask what is assumed and who benefits.",
+  "keyPoints": [
+   "Preview, annotate, and read with questions.",
+   "SQ3R: Survey, Question, Read, Recite, Review.",
+   "Fact, opinion and inference are different.",
+   "Check assumptions and possible bias."
+  ],
+  "quiz": [
+   {
+    "question": "What does SQ3R stand for?",
+    "options": [
+     "Survey, Question, Read, Recite, Review",
+     "Skim, Quote, Read, Rewrite, Repeat",
+     "Scan, Question, Rewrite, Revise, Read",
+     "Summarize, Quiz, Read, Reflect, Reread"
+    ],
+    "answer": 0,
+    "explanation": "SQ3R is a five-step reading and study method."
+   },
+   {
+    "question": "What is an assumption in an argument?",
+    "options": [
+     "A proven fact",
+     "An unstated belief the argument relies on",
+     "The conclusion",
+     "A direct quotation"
+    ],
+    "answer": 1,
+    "explanation": "Assumptions are taken for granted, so they often go unexamined."
+   },
+   {
+    "question": "Which of these is an opinion?",
+    "options": [
+     "The report was published in 2021.",
+     "The policy is clearly a disaster.",
+     "The study surveyed 500 people.",
+     "Rainfall rose 10 percent last year."
+    ],
+    "answer": 1,
+    "explanation": "It is a judgment, not something that can be verified like the others."
+   },
+   {
+    "question": "Which describes active reading?",
+    "options": [
+     "Highlighting everything",
+     "Asking questions and annotating in your own words",
+     "Reading once, quickly",
+     "Avoiding notes"
+    ],
+    "answer": 1,
+    "explanation": "Active readers interact with the text."
+   },
+   {
+    "question": "What helps you judge possible bias?",
+    "options": [
+     "Asking who wrote it, who funded it, and what they might gain",
+     "Checking how long it is",
+     "Checking if it is a PDF",
+     "Counting the pictures"
+    ],
+    "answer": 0,
+    "explanation": "Interests and funding can shape what is presented."
+   }
+  ],
+  "cards": [
+   {
+    "front": "SQ3R",
+    "back": "Survey, Question, Read, Recite, Review"
+   },
+   {
+    "front": "Assumption",
+    "back": "An unstated belief that an argument depends on"
+   },
+   {
+    "front": "Fact vs opinion",
+    "back": "A fact can be verified; an opinion is a judgment"
+   },
+   {
+    "front": "Bias",
+    "back": "A tilt toward a view or interest; ask who wrote it and who benefits"
+   }
+  ]
+ },
+ "argument-and-logical-fallacies": {
+  "lesson": "An argument is a set of reasons offered to support a conclusion. Learning how arguments work, and how they fail, protects you from bad reasoning, including your own.\n\n## Key ideas\n\n- An argument has **premises** (the reasons) and a **conclusion** (what they are meant to prove).\n- A **valid** argument is one where, if the premises were true, the conclusion would have to be true. A **sound** argument is valid and has true premises.\n- **Deductive** arguments aim for certainty. **Inductive** arguments aim for probability, such as generalizing from examples.\n- A **fallacy** is a pattern of faulty reasoning that can seem convincing. Common ones:\n  - **Ad hominem**: attacking the person instead of their argument.\n  - **Straw man**: attacking a distorted, weaker version of someone's position.\n  - **False dilemma**: presenting two options as the only ones when others exist.\n  - **Slippery slope**: claiming one step will inevitably lead to extreme consequences without evidence.\n  - **Hasty generalization**: drawing a broad conclusion from too few examples.\n  - **Post hoc**: assuming that because B followed A, A caused B.\n  - **Circular reasoning**: using the conclusion as a premise.\n  - **Appeal to popularity**: claiming something is true because many believe it.\n\n## Example\n\n\"Either we ban all cars or we accept polluted air forever.\"\n\nThis is a false dilemma. There are other options, such as cleaner vehicles, public transport and cycling lanes.\n\n## Watch out for\n\nA fallacy does not prove the conclusion is false; it only means this argument fails to support it. Also, use these labels to understand arguments, not to dismiss people.\n\n## Remember\n\nFind the premises and conclusion, ask whether the premises are true and actually support the conclusion, and watch for tricks.",
+  "keyPoints": [
+   "Premises support a conclusion; valid + true premises = sound.",
+   "Fallacies are persuasive but faulty patterns.",
+   "Ad hominem attacks the person; straw man distorts the position.",
+   "A fallacy does not prove the conclusion false."
+  ],
+  "quiz": [
+   {
+    "question": "\"You can't trust her argument about taxes; she's rude.\" Which fallacy is this?",
+    "options": [
+     "Straw man",
+     "Ad hominem",
+     "Slippery slope",
+     "False dilemma"
+    ],
+    "answer": 1,
+    "explanation": "It attacks the person instead of the argument."
+   },
+   {
+    "question": "\"Either we ban all cars or accept pollution forever.\" Which fallacy is this?",
+    "options": [
+     "False dilemma",
+     "Circular reasoning",
+     "Ad hominem",
+     "Appeal to authority"
+    ],
+    "answer": 0,
+    "explanation": "It presents two options as if no others existed."
+   },
+   {
+    "question": "What is a straw man?",
+    "options": [
+     "Attacking a distorted version of the opponent's argument",
+     "Attacking the person making the argument",
+     "Appealing to popularity",
+     "Assuming the conclusion in the premises"
+    ],
+    "answer": 0,
+    "explanation": "The weaker, distorted version is easy to knock down but is not what the opponent said."
+   },
+   {
+    "question": "\"I wore my lucky socks and we won, so the socks caused the win.\" What is this?",
+    "options": [
+     "Post hoc fallacy",
+     "Ad hominem",
+     "Straw man",
+     "False dilemma"
+    ],
+    "answer": 0,
+    "explanation": "Following something in time does not mean it was caused by it."
+   },
+   {
+    "question": "A sound argument is one that is...",
+    "options": [
+     "Valid and has true premises",
+     "Popular",
+     "Emotional",
+     "Short"
+    ],
+    "answer": 0,
+    "explanation": "Validity plus true premises guarantees a true conclusion."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Valid vs sound",
+    "back": "Valid: the conclusion follows from the premises. Sound: valid and the premises are true"
+   },
+   {
+    "front": "Ad hominem",
+    "back": "Attacking the person instead of the argument"
+   },
+   {
+    "front": "Straw man",
+    "back": "Attacking a distorted, weaker version of someone's position"
+   },
+   {
+    "front": "Post hoc",
+    "back": "Assuming that because B followed A, A caused B"
+   }
+  ]
+ },
+ "writing-clearly-at-work": {
+  "lesson": "At work, people skim. They read between meetings and want to know what you need. Clear writing saves their time, avoids mistakes and makes you look competent.\n\n## Key ideas\n\n- Start with **audience and purpose**. What does the reader need to know or do, and by when?\n- Use **bottom line up front** (BLUF): put the request, decision or main point first, then give the background.\n- Write a **specific subject line**. \"Budget approval needed by Friday\" works better than \"Question\".\n- Prefer **short sentences** and **plain words**: use instead of utilize, help instead of facilitate.\n- Choose the **active voice**: \"Ana finished the report\" is shorter and clearer than \"The report was finished by Ana\", and it says who did it.\n- Use **bullets** or short numbered lists for steps and options, and **bold** only sparingly.\n- Cut **filler**: \"I just wanted to reach out to touch base about\" becomes \"Can we meet Tuesday?\"\n- Keep the **tone** polite and direct, and end with the next step.\n\n## Example\n\nBefore: \"Hi, I hope you are well. I was wondering if perhaps there might be an opportunity to discuss the project at some point.\"\n\nAfter: \"Subject: Project kickoff, 15 minutes this week? Hi Ben, could we meet for 15 minutes on Wednesday or Thursday to kick off the project? Tell me what time suits you. Thanks, Ana\"\n\n## Watch out for\n\nDo not bury your request in the fourth paragraph, and do not send one message with five unrelated questions. If you need a decision, say so and give a deadline.\n\n## Remember\n\nLead with the point, keep it short, name the action and the date.",
+  "keyPoints": [
+   "Bottom line up front: lead with the request or main point.",
+   "Specific subject lines.",
+   "Active voice and plain words.",
+   "Cut filler, and state the next step and deadline."
+  ],
+  "quiz": [
+   {
+    "question": "What does \"bottom line up front\" mean?",
+    "options": [
+     "Put the main point or request first",
+     "Hide the conclusion until the end",
+     "End with thanks",
+     "Use big words"
+    ],
+    "answer": 0,
+    "explanation": "Busy readers should see what matters immediately."
+   },
+   {
+    "question": "Which sentence is in the active voice?",
+    "options": [
+     "The report was finished by Ana.",
+     "Ana finished the report.",
+     "The report has been completed.",
+     "It was decided that the report is done."
+    ],
+    "answer": 1,
+    "explanation": "The subject, Ana, performs the action."
+   },
+   {
+    "question": "A good email subject line...",
+    "options": [
+     "Is vague so it feels polite",
+     "Says what the email is about or what you need",
+     "Is left blank",
+     "Is in all capitals"
+    ],
+    "answer": 1,
+    "explanation": "A specific subject helps readers prioritize and find the message later."
+   },
+   {
+    "question": "Which is the plainer word?",
+    "options": [
+     "use",
+     "utilise",
+     "utilization",
+     "employ the use of"
+    ],
+    "answer": 0,
+    "explanation": "Plain words are quicker to read and understand."
+   },
+   {
+    "question": "You need a decision. What should you do?",
+    "options": [
+     "Bury the request in paragraph four",
+     "State the request and the deadline clearly near the top",
+     "Hint politely and hope",
+     "Ask five unrelated questions at once"
+    ],
+    "answer": 1,
+    "explanation": "A clear ask with a date makes it easy to act."
+   }
+  ],
+  "cards": [
+   {
+    "front": "BLUF",
+    "back": "Bottom line up front: lead with the main point or request"
+   },
+   {
+    "front": "Active voice",
+    "back": "The subject does the action: Ana finished the report"
+   },
+   {
+    "front": "Subject line",
+    "back": "Should say what the message is about or what you need"
+   },
+   {
+    "front": "Filler",
+    "back": "Words that add length but not meaning, like \"just wanted to touch base\""
+   }
+  ]
+ },
+ "public-speaking": {
+  "lesson": "Public speaking is a skill, not a gift. Most good speakers are people who prepared carefully and practiced out loud.\n\n## Key ideas\n\n- Start with the **audience**: who are they, what do they already know, and what do they need from you?\n- A simple **structure** works: an opening that grabs attention and says why it matters, about **three main points**, and a close that sums up and says what to do next.\n- Open with a story, a surprising fact or a question rather than an apology.\n- Use **slides** to support what you say with a few words or one image per idea. They should not replace you or be read aloud.\n- Practice **out loud**, standing up, and with a timer. Reading silently does not prepare your mouth.\n- Slow down and **pause**. Pauses let listeners absorb ideas and give you time to think.\n- Look at people, one at a time, for a full thought.\n- **Nerves** are normal. Slow breathing, thorough preparation and thinking \"I'm excited\" can help channel the energy.\n- In **Q&A**, listen to the whole question, pause, and answer briefly. It is fine to say \"I don't know; I'll find out\".\n\n## Example\n\nInstead of \"Um, so, today I'll be talking about, uh, recycling,\" try: \"Last year our office threw away enough paper to fill this room. Here are three changes that cut it in half.\"\n\n## Watch out for\n\nMemorizing a speech word for word can make you freeze if you lose your place. Memorize the structure and the key points, not every sentence.\n\n## Remember\n\nKnow your audience, give three points, practice aloud, and slow down.",
+  "keyPoints": [
+   "Open strongly, make about three points, close with a next step.",
+   "Slides support the speaker; they do not replace them.",
+   "Rehearse aloud and use pauses.",
+   "Prepare, breathe and answer questions honestly."
+  ],
+  "quiz": [
+   {
+    "question": "A good opening...",
+    "options": [
+     "Apologizes for being nervous",
+     "Grabs attention and shows why the topic matters",
+     "Reads the slide",
+     "Lists an outline for five minutes"
+    ],
+    "answer": 1,
+    "explanation": "A strong opening earns attention in the first moments."
+   },
+   {
+    "question": "As a rule of thumb, how many main points work well in a short talk?",
+    "options": [
+     "As many as possible",
+     "About three",
+     "Exactly twelve",
+     "One word each"
+    ],
+    "answer": 1,
+    "explanation": "Around three points are easy for listeners to follow and remember."
+   },
+   {
+    "question": "What is the best use of slides?",
+    "options": [
+     "Full paragraphs to read aloud",
+     "A few visuals or key words that support your talk",
+     "A replacement for speaking",
+     "Everything you know about the topic"
+    ],
+    "answer": 1,
+    "explanation": "Slides should help the audience, not compete with you."
+   },
+   {
+    "question": "Which helps with nerves?",
+    "options": [
+     "Avoiding practice",
+     "Rehearsing aloud and using slow breathing",
+     "Speaking faster",
+     "Memorizing every word with no flexibility"
+    ],
+    "answer": 1,
+    "explanation": "Preparation and calm breathing reduce anxiety."
+   },
+   {
+    "question": "Why use pauses?",
+    "options": [
+     "They let listeners absorb ideas and give you time to think",
+     "They show you forgot",
+     "They fill the time",
+     "They annoy the audience"
+    ],
+    "answer": 0,
+    "explanation": "Well-placed pauses make you sound confident and clear."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Rule of three",
+    "back": "A short talk works best with about three main points"
+   },
+   {
+    "front": "Opening hook",
+    "back": "A story, fact or question that grabs attention and shows why it matters"
+   },
+   {
+    "front": "Pause",
+    "back": "A deliberate silence that lets ideas sink in and gives you time to think"
+   },
+   {
+    "front": "Slides as support",
+    "back": "Use a few words or one image per idea; do not read them aloud"
+   }
+  ]
+ }
+}

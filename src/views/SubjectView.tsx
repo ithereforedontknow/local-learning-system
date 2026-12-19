@@ -3,6 +3,7 @@ import { Check, ChevronDown, ChevronRight, ClipboardCheck, Lock } from 'lucide-r
 import { subjectIcon } from '../components/icons'
 import { Button, ProgressBar, StagePicker } from '../components/ui'
 import { STAGES, STAGE_IDS, getSubject, stageLabel, topicsFor } from '../data/curriculum'
+import { hasContent } from '../lib/content'
 import { enroll, isReview, isUnlocked, levelInfo, nextTopic, setStartStage, stageCounts, subjectXp } from '../lib/progress'
 import { useApp } from '../store/AppContext'
 
@@ -16,10 +17,22 @@ export function SubjectView({ subjectId }: { subjectId: string }) {
   if (!subject) return <p className="text-muted">That subject does not exist.</p>
   const Icon = subjectIcon(subject.icon)
 
+  if (!sp && !hasContent(subjectId)) {
+    return (
+      <div>
+        <h1 className="flex items-center gap-3 font-head text-4xl font-bold tracking-tight">
+          <Icon className="h-8 w-8 text-muted" /> {subject.name}
+        </h1>
+        <p className="mt-2 text-muted">{subject.blurb}</p>
+        <p className="mt-6 text-muted">Lessons for this subject are coming soon.</p>
+      </div>
+    )
+  }
+
   if (!sp) {
     return (
       <div>
-        <h1 className="flex items-center gap-3 text-4xl font-bold tracking-tight">
+        <h1 className="flex items-center gap-3 font-head text-4xl font-bold tracking-tight">
           <Icon className="h-8 w-8 text-muted" /> {subject.name}
         </h1>
         <p className="mt-2 text-muted">{subject.blurb}</p>
@@ -33,12 +46,12 @@ export function SubjectView({ subjectId }: { subjectId: string }) {
   if (!sp.startStage) {
     return (
       <div>
-        <h1 className="flex items-center gap-3 text-4xl font-bold tracking-tight">
+        <h1 className="flex items-center gap-3 font-head text-4xl font-bold tracking-tight">
           <Icon className="h-8 w-8 text-muted" /> {subject.name}
         </h1>
         <p className="mt-2 text-muted">{subject.blurb}</p>
         <div className="mt-10 rounded-md border border-line p-6">
-          <h2 className="text-xl font-bold">Where should we start?</h2>
+          <h2 className="font-head text-xl font-bold">Where should we start?</h2>
           <p className="mt-1 text-sm text-muted">A short placement test finds your level, or you can choose it yourself.</p>
           <Button className="mt-4" variant="primary" onClick={() => go({ name: 'placement', subjectId })}>
             <ClipboardCheck className="h-4 w-4" /> Take the placement test
@@ -59,7 +72,7 @@ export function SubjectView({ subjectId }: { subjectId: string }) {
 
   return (
     <div>
-      <h1 className="flex items-center gap-3 text-4xl font-bold tracking-tight">
+      <h1 className="flex items-center gap-3 font-head text-4xl font-bold tracking-tight">
         <Icon className="h-8 w-8 text-muted" /> {subject.name}
       </h1>
       <p className="mt-2 text-muted">{subject.blurb}</p>
@@ -112,7 +125,7 @@ export function SubjectView({ subjectId }: { subjectId: string }) {
                 onClick={() => setOpenStages((o) => ({ ...o, [stage.id]: !open }))}
               >
                 {open ? <ChevronDown className="h-4 w-4 text-muted" /> : <ChevronRight className="h-4 w-4 text-muted" />}
-                <h2 className="text-xl font-bold">{stage.label}</h2>
+                <h2 className="font-head text-xl font-bold">{stage.label}</h2>
                 <span className="text-sm text-muted">
                   {counts.done}/{counts.total}
                   {review ? ' · review' : ''}

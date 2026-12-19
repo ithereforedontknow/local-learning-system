@@ -1,8 +1,17 @@
 @import "tailwindcss";
+@import "@fontsource-variable/karla/index.css";
+@import "@fontsource-variable/inconsolata/index.css";
+@import "@fontsource/fira-sans/400.css";
+@import "@fontsource/fira-sans/700.css";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-theme="night"], [data-theme="night"] *));
 
+/* Paper (default) */
 :root {
+  --head: 'Karla Variable', ui-sans-serif, system-ui, sans-serif;
+  --body: 'Karla Variable', ui-sans-serif, system-ui, sans-serif;
   --paper: #ffffff;
   --sidebar: #f7f7f5;
   --ink: #37352f;
@@ -16,7 +25,7 @@
   color-scheme: light;
 }
 
-.dark {
+html[data-theme="night"] {
   --paper: #191919;
   --sidebar: #202020;
   --ink: #e6e6e4;
@@ -30,9 +39,33 @@
   color-scheme: dark;
 }
 
+html[data-theme="sepia"] {
+  --paper: #f4ecd8;
+  --sidebar: #ebe2cb;
+  --ink: #433422;
+  --muted: #7a6a52;
+  --line: #dccfb2;
+  --hover: #e6dcc1;
+  --callout: #ede3c9;
+  --accent: #8a5a2b;
+  --good: #5b7f3a;
+  --bad: #a8453a;
+  color-scheme: light;
+}
+
+html[data-size="sm"] {
+  font-size: 15px;
+}
+html[data-size="md"] {
+  font-size: 16px;
+}
+html[data-size="lg"] {
+  font-size: 18px;
+}
+
 @theme inline {
-  --font-sans: Georgia, "Times New Roman", serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: var(--body);
+  --font-head: var(--head);
   --color-paper: var(--paper);
   --color-sidebar: var(--sidebar);
   --color-ink: var(--ink);
@@ -79,7 +112,7 @@ body,
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--body);
   -webkit-font-smoothing: antialiased;
 }
 

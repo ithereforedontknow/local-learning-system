@@ -1,7 +1,9 @@
-import type { StageId, SubjectProgress, SyncData, TopicProgress } from '../types'
+import type { CardState, StageId, SubjectProgress, SyncData, TopicProgress } from '../types'
 
 /*
- * Optional cloud sync. The app is fully usable without it.
+ * Optional cloud sync. The app is fully usable without it, and nothing is
+ * sent anywhere unless the learner signs in. Synced: progress, flashcard
+ * schedule, streak, preferences. Never synced: notes, the AI key, lesson text.
  *
  * An adapter only needs to sign in, pull the latest snapshot and push one.
  * The Discord adapter talks to a small backend you host (it must keep the
@@ -126,7 +128,8 @@ function betterTopic(a: TopicProgress, b: TopicProgress): TopicProgress {
 
 /**
  * Union merge so that progress made on two devices is never lost:
- * a topic keeps its best result, a streak keeps its most recent day.
+ * a topic keeps its best result, a flashcard keeps its latest review,
+ * a streak keeps its most recent day.
  */
 export function mergeData(a: SyncData, b: SyncData): SyncData {
   const aNewer = a.updatedAt >= b.updatedAt
@@ -148,6 +151,11 @@ export function mergeData(a: SyncData, b: SyncData): SyncData {
     subjects[id] = { startStage, topics }
   }
 
+  const cards: Record<string, CardState> = { ...a.cards }
+  for (const [id, c] of Object.entries(b.cards ?? {})) {
+    if (!cards[id] || c.at > cards[id].at) cards[id] = c
+  }
+
   const streak =
     a.streak.lastDay !== b.streak.lastDay
       ? a.streak.lastDay > b.streak.lastDay
@@ -157,11 +165,20 @@ export function mergeData(a: SyncData, b: SyncData): SyncData {
         ? a.streak
         : b.streak
 
+  const daily =
+    a.daily.day !== b.daily.day
+      ? a.daily.day > b.daily.day
+        ? a.daily
+        : b.daily
+      : { day: a.daily.day, topics: Math.max(a.daily.topics, b.daily.topics), minutes: Math.max(a.daily.minutes, b.daily.minutes) }
+
   return {
     ...newer,
     profile: newer.profile ?? a.profile ?? b.profile,
     subjects,
+    cards,
     streak,
+    daily,
     updatedAt: Math.max(a.updatedAt, b.updatedAt),
   }
 }

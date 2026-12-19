@@ -1,0 +1,422 @@
+{
+ "phonics-and-sounds": {
+  "lesson": "Every word is built from small sounds. Phonics is the skill of matching letters to those sounds, so you can read new words and spell them too.\n\n## Key ideas\n\n- English has 26 letters but about 44 sounds, so some letters and letter groups share jobs.\n- **Vowels** are a, e, i, o, u (and sometimes y). A short vowel sounds like the one in cat, bed, sit, hot and cup. A long vowel says its own name, like in cake, bee, bike, boat and mule.\n- **Consonants** are all the other letters. Some work together as a **blend**, where you hear both sounds, like bl in black or st in star.\n- A **digraph** is two letters that make just one sound: sh in ship, ch in chip, th in thin.\n- **Blending** means saying each sound and then sliding them together: c - a - t, cat.\n\n## Example\n\nLet's read \"ship\". Look for the digraph first: sh is one sound. Then add the others: sh - i - p. Slide them together and you get ship. That is three sounds, even though there are four letters.\n\n## Watch out for\n\nSome words do not follow the sound rules, like said, was and the. These are called **sight words**. The best way to learn them is to see them again and again until you know them by heart.\n\n## Remember\n\nLetters stand for sounds, and you can read a new word by sounding it out and blending the sounds together. Keep an eye out for vowels, blends and digraphs.",
+  "keyPoints": [
+   "Vowels are a, e, i, o, u (and sometimes y).",
+   "A digraph is two letters making one sound, like sh or ch.",
+   "Blending means saying each sound, then sliding them together.",
+   "Sight words break the usual rules, so learn them by sight."
+  ],
+  "quiz": [
+   {
+    "question": "Which group has only vowels?",
+    "options": [
+     "a, e, i, o, u",
+     "b, c, d, f",
+     "m, n, p, q",
+     "s, t, v, w"
+    ],
+    "answer": 0,
+    "explanation": "The vowels are a, e, i, o and u. The other letters are consonants."
+   },
+   {
+    "question": "How many sounds are in the word \"ship\"?",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "answer": 1,
+    "explanation": "Ship is sh - i - p. The two letters sh make one sound, so there are three sounds."
+   },
+   {
+    "question": "Which pair of letters makes only one sound?",
+    "options": [
+     "sh in ship",
+     "st in star",
+     "bl in black",
+     "tr in train"
+    ],
+    "answer": 0,
+    "explanation": "sh is a digraph: two letters, one sound. In st, bl and tr you can hear both letters."
+   },
+   {
+    "question": "Which word has a long vowel sound?",
+    "options": [
+     "cat",
+     "cake",
+     "cup",
+     "hot"
+    ],
+    "answer": 1,
+    "explanation": "In cake, the a says its own name. The other words have short vowel sounds."
+   },
+   {
+    "question": "What is blending?",
+    "options": [
+     "Mixing paint colors",
+     "Saying each sound and sliding them together to read a word",
+     "Writing letters in a row",
+     "Counting the letters in a word"
+    ],
+    "answer": 1,
+    "explanation": "Blending turns separate sounds into a word, like c - a - t becoming cat."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Vowels",
+    "back": "a, e, i, o, u (and sometimes y)"
+   },
+   {
+    "front": "Digraph",
+    "back": "Two letters that make one sound, like sh, ch or th"
+   },
+   {
+    "front": "Blending",
+    "back": "Saying each sound, then sliding them together to read a word"
+   },
+   {
+    "front": "Sight words",
+    "back": "Common words that break the usual sound rules, like said and was"
+   }
+  ]
+ },
+ "reading-short-stories": {
+  "lesson": "A story is more fun, and easier to understand, when you know the parts it is made from. Good readers look for these parts as they read.\n\n## Key ideas\n\n- **Characters** are the people or animals in the story. Ask: who is this story about?\n- The **setting** is where and when the story happens, like \"a dark forest at night\" or \"a classroom on Monday\".\n- Most stories have a **problem** that the characters must fix or face. This is what makes the story exciting.\n- The **solution** is how the problem is solved. It usually comes near the end.\n- A story has a **beginning**, a **middle** and an **end**.\n- When you **retell** a story, you say who it was about, what happened, and how it ended, in your own words.\n\n## Example\n\nAt the park, Mia's red kite got stuck in a tree. She asked her dad for help. He lifted her up, and she got the kite back.\n\nThe characters are Mia and her dad. The setting is the park. The problem is the kite stuck in the tree. The solution is that Dad lifted Mia up to reach it.\n\n## Watch out for\n\nWhen you meet a word you do not know, do not skip it. Look at the pictures, read the rest of the sentence, and think about what would make sense.\n\n## Remember\n\nLook for the characters, the setting, the problem and the solution. If you can retell the story in your own words, you understood it.",
+  "keyPoints": [
+   "Characters are who the story is about; the setting is where and when.",
+   "The problem is what the characters must fix; the solution is how they fix it.",
+   "Stories have a beginning, a middle and an end.",
+   "To retell, say who, what happened and how it ended in your own words."
+  ],
+  "quiz": [
+   {
+    "question": "In a story, who are the characters?",
+    "options": [
+     "The people or animals in the story",
+     "The place where it happens",
+     "The problem that is solved",
+     "The last sentence"
+    ],
+    "answer": 0,
+    "explanation": "Characters are the people or animals the story is about."
+   },
+   {
+    "question": "\"Late at night, in a dark forest, a fox looked for food.\" What is the setting?",
+    "options": [
+     "A fox",
+     "Late at night in a dark forest",
+     "Looking for food",
+     "A hungry animal"
+    ],
+    "answer": 1,
+    "explanation": "The setting tells where and when: a dark forest, late at night."
+   },
+   {
+    "question": "What is the \"problem\" in a story?",
+    "options": [
+     "The title",
+     "Something the characters must fix or face",
+     "The name of the author",
+     "A happy ending"
+    ],
+    "answer": 1,
+    "explanation": "The problem is the trouble or challenge that drives the story."
+   },
+   {
+    "question": "Mia's kite got stuck in a tree. Her dad lifted her up and she got it back. What is the solution?",
+    "options": [
+     "The kite was stuck",
+     "Dad lifted her to reach the kite",
+     "Mia was at the park",
+     "The kite was red"
+    ],
+    "answer": 1,
+    "explanation": "The solution is how the problem was solved: Dad lifted her up."
+   },
+   {
+    "question": "Which is a good way to understand a story better?",
+    "options": [
+     "Skip the hard parts",
+     "Retell it in your own words",
+     "Only look at the pictures",
+     "Read as fast as you can"
+    ],
+    "answer": 1,
+    "explanation": "Retelling shows what you understood, and it helps you remember."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Characters",
+    "back": "The people or animals a story is about"
+   },
+   {
+    "front": "Setting",
+    "back": "Where and when a story happens"
+   },
+   {
+    "front": "Problem and solution",
+    "back": "The trouble the characters face, and how they fix it"
+   },
+   {
+    "front": "Retelling",
+    "back": "Saying who, what happened and how it ended, in your own words"
+   }
+  ]
+ },
+ "nouns-verbs-and-adjectives": {
+  "lesson": "Words do different jobs in a sentence. Three of the most important jobs belong to nouns, verbs and adjectives.\n\n## Key ideas\n\n- A **noun** names a person, place, thing or idea: girl, school, ball, happiness.\n- A **proper noun** is the special name of one person or place. It starts with a capital letter: Maria, Manila.\n- A **verb** shows an action or a state of being: run, eat, jump, is.\n- An **adjective** describes a noun. It tells what kind, which one or how many: big, red, tasty, three.\n\n## Example\n\n\"The tiny puppy chased the red ball.\"\n\n- Nouns: puppy, ball\n- Verb: chased\n- Adjectives: tiny, red\n\nTake away the adjectives and the sentence still works: \"The puppy chased the ball.\" Adjectives add detail.\n\n## Watch out for\n\nSome words can do more than one job. In \"I play\", play is a verb. In \"the play\", it is a noun. Ask yourself what the word is doing in the sentence.\n\n## Remember\n\nNouns name, verbs do or be, and adjectives describe. Find the verb first, then ask who or what is doing it.",
+  "keyPoints": [
+   "A noun names a person, place, thing or idea.",
+   "A verb shows an action or a state of being.",
+   "An adjective describes a noun.",
+   "A proper noun is a special name and starts with a capital letter."
+  ],
+  "quiz": [
+   {
+    "question": "Which word is a noun?",
+    "options": [
+     "jump",
+     "bright",
+     "teacher",
+     "quickly"
+    ],
+    "answer": 2,
+    "explanation": "Teacher names a person. Jump is a verb, bright is an adjective, and quickly is an adverb."
+   },
+   {
+    "question": "Which word is the verb in \"The dog barked loudly\"?",
+    "options": [
+     "dog",
+     "barked",
+     "loudly",
+     "The"
+    ],
+    "answer": 1,
+    "explanation": "Barked is the action the dog did."
+   },
+   {
+    "question": "What does an adjective do?",
+    "options": [
+     "Names a place",
+     "Describes a noun",
+     "Shows action",
+     "Joins two sentences"
+    ],
+    "answer": 1,
+    "explanation": "Adjectives tell more about nouns, such as what kind or how many."
+   },
+   {
+    "question": "Which word is an adjective in \"The tall boy kicked the ball\"?",
+    "options": [
+     "boy",
+     "tall",
+     "kicked",
+     "ball"
+    ],
+    "answer": 1,
+    "explanation": "Tall describes the noun boy."
+   },
+   {
+    "question": "Which sentence has a noun, a verb and an adjective?",
+    "options": [
+     "Birds sing.",
+     "Happy birds sing.",
+     "Sing happily.",
+     "Happy and kind."
+    ],
+    "answer": 1,
+    "explanation": "In \"Happy birds sing\", happy is the adjective, birds is the noun and sing is the verb."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Noun",
+    "back": "A word that names a person, place, thing or idea"
+   },
+   {
+    "front": "Verb",
+    "back": "A word that shows an action or a state of being"
+   },
+   {
+    "front": "Adjective",
+    "back": "A word that describes a noun"
+   },
+   {
+    "front": "Proper noun",
+    "back": "The special name of a person or place; it starts with a capital letter"
+   }
+  ]
+ },
+ "writing-complete-sentences": {
+  "lesson": "A sentence tells a complete idea. If something is missing, the reader is left wondering, \"Who? Did what?\"\n\n## Key ideas\n\n- Every sentence needs a **subject**: who or what the sentence is about.\n- Every sentence needs a **predicate**, which has a verb and tells what the subject does or is.\n- A sentence starts with a **capital letter**.\n- A sentence ends with an end mark: a period (.) for a statement, a question mark (?) for a question, or an exclamation mark (!) for strong feeling.\n- A group of words missing a subject or a verb is a **fragment**, not a sentence.\n\n## Example\n\n- \"Sam ate lunch.\" is complete. Sam is the subject; ate lunch is the predicate.\n- \"Ate lunch.\" is a fragment. It does not say who ate.\n- \"The big dog.\" is a fragment too. It does not say what the dog did.\n\nTo fix a fragment, add the missing part: \"The big dog barked.\"\n\n## Watch out for\n\nA group of words can sound like a sentence and still be a fragment, like \"Because it was raining.\" It leaves you waiting for more. Read it out loud and ask, \"Is the idea finished?\"\n\n## Remember\n\nCapital letter, subject, verb, end mark. If all four are there and the idea is complete, you have a sentence.",
+  "keyPoints": [
+   "A sentence needs a subject and a verb and tells a complete idea.",
+   "It starts with a capital letter and ends with . ? or !",
+   "A fragment is missing a subject or a verb.",
+   "Read it aloud: is the idea finished?"
+  ],
+  "quiz": [
+   {
+    "question": "Which is a complete sentence?",
+    "options": [
+     "Under the bed",
+     "The cat sleeps.",
+     "Running fast",
+     "Because it rained"
+    ],
+    "answer": 1,
+    "explanation": "The cat sleeps. has a subject (the cat), a verb (sleeps), a capital letter and an end mark."
+   },
+   {
+    "question": "A sentence starts with...",
+    "options": [
+     "a capital letter",
+     "a comma",
+     "a number",
+     "a period"
+    ],
+    "answer": 0,
+    "explanation": "Every sentence begins with a capital letter."
+   },
+   {
+    "question": "Which mark ends a question?",
+    "options": [
+     ".",
+     "!",
+     "?",
+     ","
+    ],
+    "answer": 2,
+    "explanation": "A question mark ends a question."
+   },
+   {
+    "question": "What is missing from \"Jumped over the fence.\"?",
+    "options": [
+     "A verb",
+     "A subject (who jumped)",
+     "A capital letter",
+     "An end mark"
+    ],
+    "answer": 1,
+    "explanation": "We do not know who jumped, so the subject is missing."
+   },
+   {
+    "question": "\"The red bus\" is not a sentence because it is missing...",
+    "options": [
+     "a subject",
+     "an action (a verb)",
+     "a capital letter",
+     "spaces"
+    ],
+    "answer": 1,
+    "explanation": "It names something but says nothing about what the bus does or is."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Subject",
+    "back": "Who or what the sentence is about"
+   },
+   {
+    "front": "Predicate",
+    "back": "The part with the verb; it tells what the subject does or is"
+   },
+   {
+    "front": "Fragment",
+    "back": "A group of words missing a subject or a verb"
+   },
+   {
+    "front": "End marks",
+    "back": "Period for a statement, question mark for a question, exclamation mark for strong feeling"
+   }
+  ]
+ },
+ "spelling-patterns": {
+  "lesson": "English spelling looks messy, but many words follow patterns. When you learn the patterns, you can spell hundreds of words.\n\n## Key ideas\n\n- **Silent e:** an e at the end of a word is often silent and makes the vowel before it long. Compare cap and cape, kit and kite.\n- **Plurals:** most words just add s (cats). If the word ends in s, x, z, ch or sh, add es (boxes, dishes). If a word ends in a consonant plus y, change the y to i and add es (baby becomes babies).\n- **\"i before e, except after c\":** believe, but receive. There are exceptions, such as weird and science.\n- **Doubling:** in a short word with one vowel and one ending consonant, double the last letter before adding -ing or -ed: hop becomes hopping, run becomes running.\n\n## Example\n\nAdd -ing to \"sit\". It has one vowel and ends in one consonant, so double the t: sitting. Now add -ing to \"sleep\". It has two vowels together, so do not double: sleeping.\n\n## Watch out for\n\nPatterns have exceptions, so keep a list of words that trip you up. Then check it often.\n\n## Remember\n\nLook for the pattern before you spell. Silent e makes vowels long, plurals add s or es, and short words double their last letter before -ing.",
+  "keyPoints": [
+   "Silent e makes the vowel before it long (cap, cape).",
+   "Plurals add s or es; consonant + y changes to ies.",
+   "i before e, except after c, with a few exceptions.",
+   "Short one-vowel words double the last letter before -ing."
+  ],
+  "quiz": [
+   {
+    "question": "What is the plural of \"box\"?",
+    "options": [
+     "boxs",
+     "boxes",
+     "boxies",
+     "boxen"
+    ],
+    "answer": 1,
+    "explanation": "Words ending in x add es."
+   },
+   {
+    "question": "Which word has a long a sound because of silent e?",
+    "options": [
+     "cap",
+     "cape",
+     "cat",
+     "cab"
+    ],
+    "answer": 1,
+    "explanation": "The silent e in cape makes the a say its own name."
+   },
+   {
+    "question": "Which is spelled correctly?",
+    "options": [
+     "recieve",
+     "receive",
+     "receeve",
+     "riceive"
+    ],
+    "answer": 1,
+    "explanation": "After the letter c, the rule is e before i: receive."
+   },
+   {
+    "question": "What happens when you add -ing to \"hop\"?",
+    "options": [
+     "hoping",
+     "hopping",
+     "hopeing",
+     "hoppping"
+    ],
+    "answer": 1,
+    "explanation": "Hop is a short one-vowel word, so double the p: hopping. Hoping comes from hope."
+   },
+   {
+    "question": "What is the plural of \"baby\"?",
+    "options": [
+     "babys",
+     "babyes",
+     "babies",
+     "babyies"
+    ],
+    "answer": 2,
+    "explanation": "A consonant plus y changes to ies."
+   }
+  ],
+  "cards": [
+   {
+    "front": "Silent e",
+    "back": "An e at the end of a word that makes the vowel before it long"
+   },
+   {
+    "front": "Plural of box, dish",
+    "back": "Add es to words ending in s, x, z, ch or sh"
+   },
+   {
+    "front": "Plural of baby",
+    "back": "Change consonant + y to ies: babies"
+   },
+   {
+    "front": "Doubling rule",
+    "back": "Double the last letter of a short one-vowel word before -ing: running"
+   }
+  ]
+ }
+}

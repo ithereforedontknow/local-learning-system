@@ -60,10 +60,10 @@ export function Markdown({ source }: { source: string }) {
       const level = h[1].length
       const cls =
         level === 1
-          ? 'mt-8 mb-3 text-3xl font-bold tracking-tight'
+          ? 'mt-8 mb-3 font-head text-3xl font-bold tracking-tight'
           : level === 2
-            ? 'mt-8 mb-2 border-b border-line pb-1 text-2xl font-bold tracking-tight'
-            : 'mt-6 mb-2 text-lg font-bold'
+            ? 'mt-8 mb-2 border-b border-line pb-1 font-head text-2xl font-bold tracking-tight'
+            : 'mt-6 mb-2 font-head text-lg font-bold'
       out.push(
         <div key={k++} role="heading" aria-level={level} className={cls}>
           {inline(h[2])}

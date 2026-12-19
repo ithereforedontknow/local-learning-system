@@ -1,18 +1,17 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, Check, X } from 'lucide-react'
-import { Button, Notice, ProgressBar, Spinner, StagePicker } from '../components/ui'
+import { Button, ProgressBar, Spinner, StagePicker } from '../components/ui'
 import { getSubject, stageLabel } from '../data/curriculum'
-import { errMsg, makePlacement, placeFromAnswers } from '../lib/ai'
+import { buildPlacement, placeFromAnswers } from '../lib/content'
 import { enroll, setStartStage } from '../lib/progress'
 import { useApp } from '../store/AppContext'
 import type { PlacementQuestion, StageId } from '../types'
 
 export function Placement({ subjectId }: { subjectId: string }) {
-  const { state, go, update } = useApp()
+  const { go, update } = useApp()
   const subject = getSubject(subjectId)
 
   const [questions, setQuestions] = useState<PlacementQuestion[] | null>(null)
-  const [error, setError] = useState('')
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [checked, setChecked] = useState(false)
@@ -20,20 +19,12 @@ export function Placement({ subjectId }: { subjectId: string }) {
   const [suggested, setSuggested] = useState<StageId | null>(null)
   const [choice, setChoice] = useState<StageId | null>(null)
 
-  const load = async () => {
-    if (!subject) return
-    setError('')
-    setQuestions(null)
-    try {
-      setQuestions(await makePlacement(state.ai, subject.name))
-    } catch (e) {
-      setError(errMsg(e))
-    }
-  }
-
   useEffect(() => {
-    void load()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let on = true
+    void buildPlacement(subjectId).then((q) => on && setQuestions(q))
+    return () => {
+      on = false
+    }
   }, [subjectId])
 
   if (!subject) return <p className="text-muted">That subject does not exist.</p>
@@ -57,7 +48,7 @@ export function Placement({ subjectId }: { subjectId: string }) {
     return (
       <div className="animate-fade-up">
         {back}
-        <h1 className="text-4xl font-bold tracking-tight">Your starting point</h1>
+        <h1 className="font-head text-4xl font-bold tracking-tight">Your starting point</h1>
         <p className="mt-3 text-muted">
           Based on your answers, we suggest starting at <strong className="text-ink">{stageLabel(suggested)}</strong>. Earlier stages stay open for review. Pick a different level if that feels off.
         </p>
@@ -99,23 +90,18 @@ export function Placement({ subjectId }: { subjectId: string }) {
   return (
     <div>
       {back}
-      <h1 className="text-4xl font-bold tracking-tight">Placement test</h1>
-      <p className="mt-2 mb-8 text-muted">{subject.name}. Answer what you can; guessing is fine, and there is no penalty.</p>
+      <h1 className="font-head text-4xl font-bold tracking-tight">Placement test</h1>
+      <p className="mb-8 mt-2 text-muted">{subject.name}. Answer what you can. Guessing is fine and there is no penalty.</p>
 
-      {!questions && !error && <Spinner label="Writing your test" />}
-      {error && (
-        <Notice
-          action={
-            <div className="flex gap-2">
-              <Button onClick={() => void load()}>Try again</Button>
-              <Button variant="ghost" onClick={() => go({ name: 'subject', id: subjectId })}>
-                Choose a level myself
-              </Button>
-            </div>
-          }
-        >
-          {error}
-        </Notice>
+      {!questions && <Spinner label="Preparing your test" />}
+
+      {questions && questions.length === 0 && (
+        <div className="rounded-md bg-callout p-4 text-sm">
+          There are no questions for this subject yet. Choose your starting level yourself instead.
+          <div className="mt-3">
+            <Button onClick={() => go({ name: 'subject', id: subjectId })}>Choose a level</Button>
+          </div>
+        </div>
       )}
 
       {questions && q && (
@@ -127,7 +113,7 @@ export function Placement({ subjectId }: { subjectId: string }) {
             <ProgressBar value={((i + (checked ? 1 : 0)) / questions.length) * 100} className="flex-1" />
           </div>
           <div key={i} className="animate-fade-up">
-            <h2 className="text-2xl font-bold leading-snug">{q.question}</h2>
+            <h2 className="font-head text-2xl font-bold leading-snug">{q.question}</h2>
             <div className="mt-6 space-y-2">
               {q.options.map((opt, idx) => {
                 const right = checked && idx === q.answer
@@ -148,7 +134,7 @@ export function Placement({ subjectId }: { subjectId: string }) {
                 )
               })}
             </div>
-            {checked && q.explanation && <p className="mt-4 rounded-md bg-callout p-4 text-sm leading-relaxed animate-fade-in">{q.explanation}</p>}
+            {checked && q.explanation && <p className="mt-4 animate-fade-in rounded-md bg-callout p-4 text-sm leading-relaxed">{q.explanation}</p>}
             <div className="mt-6">
               {!checked ? (
                 <Button variant="primary" disabled={picked === null} onClick={check}>
