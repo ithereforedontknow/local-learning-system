@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react'
 import { Check, Cloud, Download, ExternalLink, Eye, EyeOff, LogOut, RefreshCw, Trash2, Upload } from 'lucide-react'
 import { Button, Notice, PageTitle } from '../components/ui'
 import { FONT_PAIRS } from '../lib/fonts'
-import { errMsg, PROVIDER_ORDER, PROVIDERS, testConnection } from '../lib/ai'
+import { errMsg, MAIN_PROVIDERS, PROVIDERS, testConnection } from '../lib/ai'
 import { allNotes, saveNote } from '../lib/notes'
 import { clear } from '../lib/storage'
 import { useApp } from '../store/AppContext'
@@ -41,9 +41,17 @@ function Choice<T extends string>({
 
 const SWATCH: Record<ThemeId, { label: string; bg: string; fg: string; line: string }> = {
   paper: { label: 'Paper', bg: '#ffffff', fg: '#37352f', line: '#e9e9e7' },
-  night: { label: 'Night', bg: '#191919', fg: '#e6e6e4', line: '#2f2f2f' },
   sepia: { label: 'Sepia', bg: '#f4ecd8', fg: '#433422', line: '#dccfb2' },
+  latte: { label: 'Latte', bg: '#eff1f5', fg: '#4c4f69', line: '#ccd0da' },
+  night: { label: 'Night', bg: '#191919', fg: '#e6e6e4', line: '#2f2f2f' },
+  mocha: { label: 'Mocha', bg: '#1e1e2e', fg: '#cdd6f4', line: '#313244' },
+  nord: { label: 'Nord', bg: '#2e3440', fg: '#e5e9f0', line: '#434c5e' },
 }
+
+const THEME_GROUPS: { label: string; ids: ThemeId[] }[] = [
+  { label: 'Light', ids: ['paper', 'sepia', 'latte'] },
+  { label: 'Dark', ids: ['night', 'mocha', 'nord'] },
+]
 
 export function Settings() {
   const { state, setAi, setPrefs, update, replaceAll, sync } = useApp()
@@ -55,7 +63,7 @@ export function Settings() {
   const provider = PROVIDERS[ai.provider]
 
   const chooseProvider = (id: ProviderId) => {
-    setAi({ ...ai, provider: id, model: PROVIDERS[id].defaultModel })
+    setAi({ ...ai, provider: id, model: '' })
     setTest({ kind: 'idle' })
   }
 
@@ -77,7 +85,7 @@ export function Settings() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `lumen-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `reel-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -86,7 +94,7 @@ export function Settings() {
     setImportError('')
     try {
       const data = JSON.parse(await file.text()) as Partial<AppState> & { notes?: Record<string, string> }
-      if (!data || typeof data.subjects !== 'object' || !data.streak) throw new Error('This does not look like a Lumen backup.')
+      if (!data || typeof data.subjects !== 'object' || !data.streak) throw new Error('This does not look like a Reel backup.')
       const { notes, ...rest } = data
       replaceAll({ ...state, ...rest, prefs: { ...state.prefs, ...(rest.prefs ?? {}) }, ai: state.ai } as AppState)
       if (notes) await Promise.all(Object.entries(notes).map(([id, text]) => saveNote(id, text)))
@@ -125,25 +133,32 @@ export function Settings() {
       <Section title="Appearance">
         <div>
           <div className="mb-2 text-sm text-muted">Theme</div>
-          <div className="flex flex-wrap gap-3">
-            {(Object.keys(SWATCH) as ThemeId[]).map((id) => {
-              const s = SWATCH[id]
-              return (
-                <button
-                  key={id}
-                  onClick={() => setPrefs({ theme: id })}
-                  className={`w-28 cursor-pointer rounded-md border p-2 text-left transition-all duration-150 ${prefs.theme === id ? 'border-ink' : 'border-line hover:border-muted'}`}
-                >
-                  <div className="rounded px-2 py-3 text-xs" style={{ background: s.bg, color: s.fg, border: `1px solid ${s.line}` }}>
-                    Aa Sample
-                  </div>
-                  <div className="mt-2 flex items-center gap-1.5 text-sm">
-                    {prefs.theme === id && <Check className="h-3.5 w-3.5" />}
-                    {s.label}
-                  </div>
-                </button>
-              )
-            })}
+          <div className="space-y-3">
+            {THEME_GROUPS.map((g) => (
+              <div key={g.label}>
+                <div className="mb-1.5 text-xs text-muted">{g.label}</div>
+                <div className="flex flex-wrap gap-3">
+                  {g.ids.map((id) => {
+                    const s = SWATCH[id]
+                    return (
+                      <button
+                        key={id}
+                        onClick={() => setPrefs({ theme: id })}
+                        className={`w-28 cursor-pointer rounded-md border p-2 text-left transition-all duration-150 ${prefs.theme === id ? 'border-ink' : 'border-line hover:border-muted'}`}
+                      >
+                        <div className="rounded px-2 py-3 text-xs" style={{ background: s.bg, color: s.fg, border: `1px solid ${s.line}` }}>
+                          Aa Sample
+                        </div>
+                        <div className="mt-2 flex items-center gap-1.5 text-sm">
+                          {prefs.theme === id && <Check className="h-3.5 w-3.5" />}
+                          {s.label}
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -225,7 +240,7 @@ export function Settings() {
 
       <Section title="AI tutor (optional)">
         <p className="text-sm leading-relaxed">
-          Lumen works fully without AI. Every lesson, quiz and flashcard is written in advance and stored in the app. The tutor is an extra: a chat on each topic where you can ask your own questions.
+          Reel works fully without AI. Every lesson, quiz and flashcard is written in advance and stored in the app. The tutor is an extra: a chat on each topic where you can ask your own questions.
         </p>
 
         <div className="grid gap-3 sm:grid-cols-2">
@@ -256,30 +271,27 @@ export function Settings() {
         ) : (
           <div className="animate-fade-in space-y-5">
             <div>
-              <div className="mb-2 text-sm text-muted">Choose a provider</div>
+              <div className="mb-2 text-sm text-muted">1. Choose a provider</div>
               <div className="space-y-2">
-                {PROVIDER_ORDER.map((id) => {
+                {MAIN_PROVIDERS.map((id) => {
                   const p = PROVIDERS[id]
                   const on = ai.provider === id
                   return (
                     <div key={id} className={`rounded-md border p-3 transition-colors duration-150 ${on ? 'border-ink' : 'border-line'}`}>
                       <button className="flex w-full cursor-pointer items-center gap-2 text-left" onClick={() => chooseProvider(id)}>
                         <span className={`h-3.5 w-3.5 rounded-full border-2 ${on ? 'border-ink bg-ink' : 'border-muted'}`} />
-                        <span className="flex-1 font-head font-bold">{p.label}</span>
+                        <span className="flex-1 font-head font-bold">
+                          {p.label}
+                          {id === 'gemini' && <span className="ml-2 text-xs font-normal text-muted">Easiest to start</span>}
+                        </span>
                         <span className={`rounded-full px-2 py-0.5 text-xs ${p.cost === 'Paid' ? 'bg-hover' : 'bg-good/15 text-good'}`}>{p.cost}</span>
                       </button>
-                      <div className="mt-2 space-y-1 pl-6 text-sm text-muted">
-                        <p>{p.costNote}</p>
-                        <p>{p.privacyNote}</p>
-                        <a
-                          href={p.keyUrl}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="inline-flex items-center gap-1 text-ink underline underline-offset-2"
-                        >
-                          {p.keyLinkLabel} <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      </div>
+                      {on && (
+                        <div className="mt-2 animate-fade-in space-y-1 pl-6 text-sm text-muted">
+                          <p>{p.costNote}</p>
+                          <p>{p.privacyNote}</p>
+                        </div>
+                      )}
                     </div>
                   )
                 })}
@@ -287,54 +299,81 @@ export function Settings() {
               <p className="mt-2 text-xs text-muted">Pricing and free tiers change. Check the provider's page before you add a payment method.</p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-sm">
-                <span className="mb-1 block text-muted">Model</span>
-                <input className={field} list="models" value={ai.model} onChange={(e) => setAi({ ...ai, model: e.target.value })} />
-                <datalist id="models">
-                  {provider.models.map((m) => (
-                    <option key={m} value={m} />
-                  ))}
-                </datalist>
-              </label>
-              {provider.needsKey ? (
-                <label className="block text-sm">
-                  <span className="mb-1 block text-muted">API key</span>
-                  <div className="flex gap-2">
-                    <input
-                      className={field}
-                      type={showKey ? 'text' : 'password'}
-                      autoComplete="off"
-                      spellCheck={false}
-                      value={ai.apiKey}
-                      onChange={(e) => {
-                        setAi({ ...ai, apiKey: e.target.value })
-                        setTest({ kind: 'idle' })
-                      }}
-                      placeholder="Paste your key"
-                    />
-                    <Button onClick={() => setShowKey((s) => !s)} aria-label={showKey ? 'Hide key' : 'Show key'}>
-                      {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </Button>
-                  </div>
-                </label>
-              ) : (
-                <label className="block text-sm">
-                  <span className="mb-1 block text-muted">Ollama address</span>
-                  <input className={field} value={ai.baseUrl} onChange={(e) => setAi({ ...ai, baseUrl: e.target.value })} />
-                </label>
-              )}
-            </div>
-
             {provider.needsKey && (
-              <p className="text-sm text-muted">
-                Your key is stored in this browser only and sent only to the provider. Anyone who can open this browser profile could read it, so use a key with a low spending limit and never reuse one from elsewhere. Model names change over time; if the test fails, check the provider's current list.
-              </p>
+              <div className="space-y-2">
+                <div className="text-sm text-muted">2. Get a key and paste it here</div>
+                <a
+                  href={provider.keyUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-1 text-sm underline underline-offset-2"
+                >
+                  {provider.keyLinkLabel} <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <div className="flex gap-2">
+                  <input
+                    className={field}
+                    type={showKey ? 'text' : 'password'}
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={ai.apiKey}
+                    onChange={(e) => {
+                      setAi({ ...ai, apiKey: e.target.value })
+                      setTest({ kind: 'idle' })
+                    }}
+                    placeholder="Paste your key"
+                    aria-label="API key"
+                  />
+                  <Button onClick={() => setShowKey((s) => !s)} aria-label={showKey ? 'Hide key' : 'Show key'}>
+                    {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </Button>
+                </div>
+                <p className="text-sm text-muted">
+                  Your key stays in this browser and is sent only to the provider. Anyone who can open this browser profile could read it, so use a key with a low spending limit and never reuse one from elsewhere.
+                </p>
+              </div>
             )}
+
+            <details className="rounded-md border border-line p-3 text-sm">
+              <summary className="cursor-pointer font-bold">Advanced</summary>
+              <div className="mt-3 space-y-4">
+                <div>
+                  <div className="mb-1 text-muted">Run a model on your own computer instead</div>
+                  <button
+                    className={`cursor-pointer rounded-md border px-3 py-1.5 transition-colors ${ai.provider === 'ollama' ? 'border-ink font-bold' : 'border-line hover:bg-hover'}`}
+                    onClick={() => chooseProvider('ollama')}
+                  >
+                    Use Ollama (free, private, needs setup)
+                  </button>
+                  {ai.provider === 'ollama' && (
+                    <div className="mt-2 space-y-2 text-muted">
+                      <p>{PROVIDERS.ollama.costNote}</p>
+                      <p>{PROVIDERS.ollama.privacyNote}</p>
+                      <a href={PROVIDERS.ollama.keyUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-ink underline underline-offset-2">
+                        {PROVIDERS.ollama.keyLinkLabel} <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                      <label className="block">
+                        <span className="mb-1 block">Ollama address</span>
+                        <input className={field} value={ai.baseUrl} onChange={(e) => setAi({ ...ai, baseUrl: e.target.value })} />
+                      </label>
+                    </div>
+                  )}
+                </div>
+                <label className="block">
+                  <span className="mb-1 block text-muted">Model name (leave empty to use the recommended one)</span>
+                  <input
+                    className={field}
+                    value={ai.model}
+                    placeholder={provider.defaultModel}
+                    onChange={(e) => setAi({ ...ai, model: e.target.value })}
+                  />
+                </label>
+              </div>
+            </details>
 
             <div className="flex flex-wrap items-center gap-3">
               <Button onClick={() => void runTest()} disabled={test.kind === 'busy' || (provider.needsKey && !ai.apiKey.trim())}>
-                {test.kind === 'busy' ? 'Testing…' : 'Test connection'}
+                {test.kind === 'busy' ? 'Testing…' : provider.needsKey ? '3. Test it' : 'Test connection'}
               </Button>
               {test.kind === 'ok' && (
                 <span className="flex animate-fade-in items-center gap-1.5 text-sm text-good">

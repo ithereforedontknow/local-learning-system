@@ -1,4 +1,4 @@
-# Lumen
+# Reel
 
 A local-first learning app. Study English, math, science, history, geography, civics, personal finance, technology, and health from elementary to college level at your own pace.
 

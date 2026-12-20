@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, Layers, Maximize2, NotebookPen, Sparkles, Trophy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Layers, Maximize2, NotebookPen, Trophy } from 'lucide-react'
 import { Notes } from '../components/Notes'
 import { Quiz } from '../components/Quiz'
-import { Tutor } from '../components/Tutor'
 import { Button, ProgressBar, Spinner } from '../components/ui'
 import { getSubject, getTopic, stageLabel } from '../data/curriculum'
-import { aiReady } from '../lib/ai'
 import { cardId, loadTopic, quizFor } from '../lib/content'
 import { Markdown } from '../lib/markdown'
 import { appendNote } from '../lib/notes'
 import { isUnlocked, nextTopic, PASS_MARK, recordResult } from '../lib/progress'
 import { useApp } from '../store/AppContext'
 import { useFocus } from '../store/FocusContext'
+import { useRegisterTutor } from '../store/TutorContext'
 import type { QuizMcq, Topic, TopicContent } from '../types'
 
 type Phase = 'lesson' | 'recall' | 'quiz' | 'result'
@@ -39,7 +38,6 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
   const [revealed, setRevealed] = useState(false)
   const [recallSaved, setRecallSaved] = useState(false)
   const [result, setResult] = useState<Result | null>(null)
-  const [tutorOpen, setTutorOpen] = useState(false)
 
   useEffect(() => {
     if (!topic) return
@@ -53,6 +51,12 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
       on = false
     }
   }, [topic])
+
+  useRegisterTutor(
+    subject && topic && content
+      ? { topicId, topicTitle: topic.title, subjectName: subject.name, stage: topic.stage, lesson: content.lesson }
+      : null,
+  )
 
   if (!subject || !topic || !sp) return <p className="text-muted">That topic does not exist.</p>
 
@@ -108,11 +112,6 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
           <Button variant="ghost" onClick={() => setFocusMode(true)} aria-label="Focus mode">
             <Maximize2 className="h-4 w-4" /> Focus
           </Button>
-          {aiReady(state.ai) && (
-            <Button onClick={() => setTutorOpen(true)}>
-              <Sparkles className="h-4 w-4" /> Ask tutor
-            </Button>
-          )}
         </div>
       </div>
 
@@ -240,16 +239,6 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
         </div>
       )}
 
-      {tutorOpen && content && (
-        <Tutor
-          topicId={topicId}
-          topicTitle={topic.title}
-          subjectName={subject.name}
-          stage={topic.stage}
-          lesson={content.lesson}
-          onClose={() => setTutorOpen(false)}
-        />
-      )}
     </div>
   )
 }

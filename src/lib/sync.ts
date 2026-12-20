@@ -40,7 +40,7 @@ export interface SyncAdapter {
   push(data: SyncData): Promise<void>
 }
 
-const SESSION_KEY = 'lumen.sync.session'
+const SESSION_KEY = 'reel.sync.session'
 const API = (import.meta.env?.VITE_SYNC_API_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 
 function readSession(): Session | null {

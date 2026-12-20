@@ -40,7 +40,8 @@ export function defaultAi(): AISettings {
     enabled: false,
     promptDismissed: false,
     provider: 'gemini',
-    model: PROVIDERS.gemini.defaultModel,
+    // empty means "use the app's built-in default", so model names can be updated in code
+    model: '',
     apiKey: '',
     baseUrl: 'http://localhost:11434',
   }
@@ -80,6 +81,7 @@ function hydrate(saved: Partial<AppState> & { theme?: string }): AppState {
   const prefs = { ...base.prefs, ...(saved.prefs ?? {}) }
   if (!saved.prefs && saved.theme) prefs.theme = saved.theme === 'dark' ? 'night' : 'paper'
   const ai = { ...base.ai, ...(saved.ai ?? {}) }
+  if (ai.model === PROVIDERS[ai.provider]?.defaultModel) ai.model = ''
   return {
     ...base,
     profile: saved.profile ?? null,

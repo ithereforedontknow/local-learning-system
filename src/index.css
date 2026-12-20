@@ -6,7 +6,10 @@
 @import "@fontsource/atkinson-hyperlegible/400.css";
 @import "@fontsource/atkinson-hyperlegible/700.css";
 
-@custom-variant dark (&:where([data-theme="night"], [data-theme="night"] *));
+/*
+ * Themes. Every palette is checked so body and muted text keep at least a
+ * 4.5:1 contrast ratio on the page, sidebar, hover and callout backgrounds.
+ */
 
 /* Paper (default) */
 :root {
@@ -15,7 +18,7 @@
   --paper: #ffffff;
   --sidebar: #f7f7f5;
   --ink: #37352f;
-  --muted: #787774;
+  --muted: #68675f;
   --line: #e9e9e7;
   --hover: #efefed;
   --callout: #f7f6f3;
@@ -25,6 +28,36 @@
   color-scheme: light;
 }
 
+html[data-theme="sepia"] {
+  --paper: #f4ecd8;
+  --sidebar: #ebe2cb;
+  --ink: #433422;
+  --muted: #665740;
+  --line: #dccfb2;
+  --hover: #e6dcc1;
+  --callout: #ede3c9;
+  --accent: #8a5a2b;
+  --good: #5b7f3a;
+  --bad: #a8453a;
+  color-scheme: light;
+}
+
+/* Catppuccin Latte */
+html[data-theme="latte"] {
+  --paper: #eff1f5;
+  --sidebar: #e6e9ef;
+  --ink: #4c4f69;
+  --muted: #5c5f77;
+  --line: #ccd0da;
+  --hover: #dce0e8;
+  --callout: #e6e9ef;
+  --accent: #1e66f5;
+  --good: #2f7d1f;
+  --bad: #d20f39;
+  color-scheme: light;
+}
+
+/* Night */
 html[data-theme="night"] {
   --paper: #191919;
   --sidebar: #202020;
@@ -39,18 +72,34 @@ html[data-theme="night"] {
   color-scheme: dark;
 }
 
-html[data-theme="sepia"] {
-  --paper: #f4ecd8;
-  --sidebar: #ebe2cb;
-  --ink: #433422;
-  --muted: #7a6a52;
-  --line: #dccfb2;
-  --hover: #e6dcc1;
-  --callout: #ede3c9;
-  --accent: #8a5a2b;
-  --good: #5b7f3a;
-  --bad: #a8453a;
-  color-scheme: light;
+/* Catppuccin Mocha */
+html[data-theme="mocha"] {
+  --paper: #1e1e2e;
+  --sidebar: #181825;
+  --ink: #cdd6f4;
+  --muted: #a6adc8;
+  --line: #313244;
+  --hover: #2a2b3c;
+  --callout: #252536;
+  --accent: #89b4fa;
+  --good: #a6e3a1;
+  --bad: #f38ba8;
+  color-scheme: dark;
+}
+
+/* Nord */
+html[data-theme="nord"] {
+  --paper: #2e3440;
+  --sidebar: #292e39;
+  --ink: #e5e9f0;
+  --muted: #aab4c6;
+  --line: #434c5e;
+  --hover: #3b4252;
+  --callout: #353c4a;
+  --accent: #88c0d0;
+  --good: #a3be8c;
+  --bad: #d57780;
+  color-scheme: dark;
 }
 
 html[data-size="sm"] {
@@ -81,6 +130,8 @@ html[data-size="lg"] {
 @theme {
   --animate-fade-up: fade-up 0.35s ease-out both;
   --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-pop: pop 0.22s ease-out both;
+  --animate-float: float 3.6s ease-in-out infinite;
 
   @keyframes fade-up {
     from {
@@ -99,6 +150,29 @@ html[data-size="lg"] {
     }
     to {
       opacity: 1;
+    }
+  }
+
+  /* the tutor panel grows out of its button */
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* a very gentle bob so the tutor button feels alive without nagging */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
     }
   }
 }
@@ -138,6 +212,7 @@ select {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

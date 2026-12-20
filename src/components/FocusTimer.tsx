@@ -12,7 +12,7 @@ export function FocusTimer() {
   const label = f.mode === 'focus' ? 'Focus' : f.mode === 'break' ? 'Break' : 'Ready'
 
   return (
-    <div className="fixed bottom-4 left-4 z-30 md:left-auto md:right-4">
+    <div>
       {open ? (
         <div className="w-64 animate-fade-up rounded-md border border-line bg-paper p-4 shadow-lg">
           <div className="flex items-center justify-between">

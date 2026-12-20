@@ -5,15 +5,12 @@ import { useApp } from '../store/AppContext'
 import type { View } from '../types'
 import { subjectIcon } from './icons'
 
-export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function Sidebar() {
   const { state, view, go, sync } = useApp()
   const enrolled = SUBJECTS.filter((s) => state.subjects[s.id])
   const due = dueCardIds(state).length
 
-  const nav = (v: View) => {
-    go(v)
-    onClose()
-  }
+  const nav = (v: View) => go(v)
   const row = (active: boolean) =>
     `flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors duration-150 ${
       active ? 'bg-hover font-bold' : 'hover:bg-hover'
@@ -24,17 +21,12 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
 
   return (
     <>
-      {open && <div className="fixed inset-0 z-30 animate-fade-in bg-black/30 md:hidden" onClick={onClose} />}
-      <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-line bg-sidebar p-3 transition-transform duration-200 md:sticky md:top-0 md:h-screen md:shrink-0 md:translate-x-0 ${
-          open ? 'translate-x-0' : '-translate-x-full'
-        }`}
-      >
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-sidebar p-3 md:flex">
         <div className="mb-4 flex items-center gap-2.5 px-2.5 py-1.5">
           <div className="flex h-6 w-6 items-center justify-center rounded bg-ink font-head text-xs font-bold text-paper">
             {(state.profile?.name ?? 'L').slice(0, 1).toUpperCase()}
           </div>
-          <div className="truncate font-head text-sm font-bold">{state.profile?.name ?? 'Lumen'}</div>
+          <div className="truncate font-head text-sm font-bold">{state.profile?.name ?? 'Reel'}</div>
         </div>
 
         <button className={row(view.name === 'home')} onClick={() => nav({ name: 'home' })}>

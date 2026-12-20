@@ -25,7 +25,7 @@ interface FocusCtx {
   setFocusMode: (v: boolean) => void
 }
 
-const KEY = 'lumen.timer'
+const KEY = 'reel.timer'
 const Ctx = createContext<FocusCtx | null>(null)
 
 export function useFocus(): FocusCtx {
@@ -125,7 +125,7 @@ export function FocusProvider({ children }: { children: ReactNode }) {
 
   // show the countdown in the browser tab
   useEffect(() => {
-    document.title = mode === 'idle' ? 'Lumen' : `${fmt(msLeft)} ${mode === 'focus' ? 'Focus' : 'Break'} · Lumen`
+    document.title = mode === 'idle' ? 'Reel' : `${fmt(msLeft)} ${mode === 'focus' ? 'Focus' : 'Break'} · Reel`
   }, [mode, msLeft])
 
   // Escape leaves focus mode

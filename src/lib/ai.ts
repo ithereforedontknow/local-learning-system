@@ -64,28 +64,40 @@ export const PROVIDERS: Record<ProviderId, ProviderInfo> = {
   },
 }
 
-export const PROVIDER_ORDER: ProviderId[] = ['ollama', 'gemini', 'anthropic', 'openai']
+/** Shown by default. Local models live under Advanced because they need extra setup. */
+export const MAIN_PROVIDERS: ProviderId[] = ['gemini', 'anthropic', 'openai']
+export const PROVIDER_ORDER: ProviderId[] = ['gemini', 'anthropic', 'openai', 'ollama']
 
 /** True when the tutor is switched on and has what it needs to answer. */
 export function aiReady(ai: AISettings): boolean {
   if (!ai.enabled) return false
-  return ai.provider === 'ollama' ? !!ai.model.trim() : !!ai.apiKey.trim()
+  return ai.provider === 'ollama' ? true : !!ai.apiKey.trim()
 }
 
 export function errMsg(e: unknown): string {
   return e instanceof Error ? e.message : String(e)
 }
 
-async function readError(res: Response): Promise<string> {
+/** Turns provider errors into plain language an average person can act on. */
+async function readError(res: Response, label: string): Promise<string> {
   const text = await res.text()
+  let detail = ''
   try {
     const data = JSON.parse(text)
     const m = data?.error?.message ?? data?.error ?? data?.message
-    if (m) return typeof m === 'string' ? m : JSON.stringify(m)
+    if (m) detail = typeof m === 'string' ? m : JSON.stringify(m)
   } catch {
-    /* not JSON */
+    detail = text.slice(0, 200)
   }
-  return text.slice(0, 200) || `HTTP ${res.status}`
+  if (res.status === 401 || res.status === 403)
+    return `${label} did not accept your key. Check that you copied all of it, with no spaces, and that it is turned on.`
+  if (res.status === 429)
+    return 'Too many requests right now, or your free allowance is used up. Wait a minute and try again.'
+  if (res.status === 402) return `${label} says your account has no credit left. Add credit on their website.`
+  if (res.status === 404 || (res.status === 400 && /model/i.test(detail)))
+    return 'The built-in model name may be out of date. Open Settings, then AI tutor, then Advanced, and pick another model.'
+  if (res.status >= 500) return `${label} is having trouble right now. Try again in a little while.`
+  return detail || `Something went wrong (code ${res.status}).`
 }
 
 interface CallOptions {
@@ -146,7 +158,7 @@ export async function complete(ai: AISettings, messages: ChatMessage[], opts: Ca
         : `Could not reach ${info.label}. Check your connection and try again.`,
     )
   }
-  if (!res.ok) throw new Error(await readError(res))
+  if (!res.ok) throw new Error(await readError(res, info.label))
   const data = await res.json()
 
   let text = ''

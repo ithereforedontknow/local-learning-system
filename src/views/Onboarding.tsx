@@ -24,7 +24,7 @@ export function Onboarding() {
     <div className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-12">
       {step === 'name' ? (
         <div key="name" className="animate-fade-up">
-          <h1 className="font-head text-5xl font-bold tracking-tight">Lumen</h1>
+          <h1 className="font-head text-5xl font-bold tracking-tight">Reel</h1>
           <p className="mt-3 max-w-md text-lg text-muted">
             A quiet place to learn the essentials, from elementary to college, at your own pace. Your progress stays on this device.
           </p>

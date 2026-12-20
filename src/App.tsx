@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Menu, Minimize2 } from 'lucide-react'
-import { FocusTimer } from './components/FocusTimer'
+import { useEffect } from 'react'
+import { Minimize2 } from 'lucide-react'
+import { Dock } from './components/Dock'
+import { Floaters } from './components/Floaters'
 import { Sidebar } from './components/Sidebar'
 import { AppProvider, useApp } from './store/AppContext'
 import { FocusProvider, useFocus } from './store/FocusContext'
+import { TutorProvider } from './store/TutorContext'
 import { Home } from './views/Home'
 import { NotesView } from './views/NotesView'
 import { Onboarding } from './views/Onboarding'
@@ -29,7 +31,6 @@ function viewKey(v: ReturnType<typeof useApp>['view']): string {
 function Shell() {
   const { state, ready, view } = useApp()
   const { focusMode, setFocusMode } = useFocus()
-  const [menu, setMenu] = useState(false)
   const key = viewKey(view)
 
   useEffect(() => {
@@ -43,16 +44,8 @@ function Shell() {
 
   return (
     <div className="flex min-h-screen">
-      {!focusMode && <Sidebar open={menu} onClose={() => setMenu(false)} />}
+      {!focusMode && <Sidebar />}
       <main className="min-w-0 flex-1">
-        {!focusMode && (
-          <div className="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-paper/90 px-4 py-2 backdrop-blur md:hidden">
-            <button className="cursor-pointer rounded-md p-1.5 hover:bg-hover" onClick={() => setMenu(true)} aria-label="Open menu">
-              <Menu className="h-5 w-5" />
-            </button>
-            <span className="font-head text-sm font-bold">Lumen</span>
-          </div>
-        )}
         {focusMode && (
           <button
             onClick={() => setFocusMode(false)}
@@ -61,7 +54,7 @@ function Shell() {
             <Minimize2 className="h-4 w-4" /> Leave focus mode
           </button>
         )}
-        <div key={key} className={`mx-auto ${width} animate-fade-up px-5 py-10 md:px-10 md:py-14`}>
+        <div key={key} className={`mx-auto ${width} animate-fade-up px-5 pb-32 pt-10 md:px-10 md:py-14`}>
           {view.name === 'home' && <Home />}
           {view.name === 'subject' && <SubjectView subjectId={view.id} />}
           {view.name === 'topic' && <TopicView subjectId={view.subjectId} topicId={view.topicId} />}
@@ -71,7 +64,8 @@ function Shell() {
           {view.name === 'settings' && <Settings />}
         </div>
       </main>
-      <FocusTimer />
+      {!focusMode && <Dock />}
+      <Floaters />
     </div>
   )
 }
@@ -80,7 +74,9 @@ export default function App() {
   return (
     <AppProvider>
       <FocusProvider>
-        <Shell />
+        <TutorProvider>
+          <Shell />
+        </TutorProvider>
       </FocusProvider>
     </AppProvider>
   )

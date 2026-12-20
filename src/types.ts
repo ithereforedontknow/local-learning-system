@@ -24,7 +24,7 @@ export interface Topic {
 
 /* ---------- preferences ---------- */
 
-export type ThemeId = 'paper' | 'night' | 'sepia'
+export type ThemeId = 'paper' | 'sepia' | 'latte' | 'night' | 'mocha' | 'nord'
 export type FontId = 'karla' | 'fira' | 'karla-inconsolata' | 'serif' | 'atkinson'
 
 export interface Prefs {

@@ -2,7 +2,7 @@
  * Tiny IndexedDB key-value store. Local-first: everything the app needs
  * (progress, cached lessons, tutor chats) lives here, in the browser.
  */
-const DB_NAME = 'lumen'
+const DB_NAME = 'reel'
 const STORE = 'kv'
 
 let dbPromise: Promise<IDBDatabase> | null = null

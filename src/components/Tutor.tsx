@@ -3,20 +3,15 @@ import { Send, Sparkles, X } from 'lucide-react'
 import { errMsg, tutorReply } from '../lib/ai'
 import { get, set } from '../lib/storage'
 import { useApp } from '../store/AppContext'
-import type { ChatMessage, StageId } from '../types'
+import type { TutorTopic } from '../store/TutorContext'
+import type { ChatMessage } from '../types'
 import { Notice } from './ui'
 
-interface Props {
-  topicId: string
-  topicTitle: string
-  subjectName: string
-  stage: StageId
-  lesson: string
-  onClose: () => void
-}
+const STARTERS = ['Explain this simply', 'Give me an example', 'Quiz me on this']
 
-export function Tutor({ topicId, topicTitle, subjectName, stage, lesson, onClose }: Props) {
+export function Tutor({ topic, onClose }: { topic: TutorTopic; onClose: () => void }) {
   const { state } = useApp()
+  const { topicId, topicTitle, subjectName, stage, lesson } = topic
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
@@ -24,6 +19,7 @@ export function Tutor({ topicId, topicTitle, subjectName, stage, lesson, onClose
   const endRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    setMessages([])
     void get<ChatMessage[]>(`chat:${topicId}`).then((m) => m && setMessages(m))
   }, [topicId])
 
@@ -31,8 +27,8 @@ export function Tutor({ topicId, topicTitle, subjectName, stage, lesson, onClose
     endRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, busy])
 
-  const send = async () => {
-    const text = input.trim()
+  const send = async (raw: string) => {
+    const text = raw.trim()
     if (!text || busy) return
     const history: ChatMessage[] = [...messages, { role: 'user', content: text }]
     setMessages(history)
@@ -52,7 +48,10 @@ export function Tutor({ topicId, topicTitle, subjectName, stage, lesson, onClose
   }
 
   return (
-    <aside className="fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-line bg-paper shadow-xl animate-fade-in sm:w-[26rem]">
+    <section
+      aria-label="Tutor"
+      className="flex h-[28rem] max-h-[calc(100vh-9rem)] w-96 max-w-[calc(100vw-2rem)] origin-bottom-right animate-pop flex-col overflow-hidden rounded-xl border border-line bg-paper shadow-xl"
+    >
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <Sparkles className="h-4 w-4 text-muted" />
         <div className="min-w-0 flex-1">
@@ -66,7 +65,20 @@ export function Tutor({ topicId, topicTitle, subjectName, stage, lesson, onClose
 
       <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
         {messages.length === 0 && (
-          <p className="text-sm text-muted">Ask anything about this topic. If something in the lesson is unclear, say so and I will explain it another way.</p>
+          <div className="space-y-3">
+            <p className="text-sm text-muted">Ask anything about this topic. If something is unclear, say so and I will explain it another way.</p>
+            <div className="flex flex-wrap gap-2">
+              {STARTERS.map((s) => (
+                <button
+                  key={s}
+                  onClick={() => void send(s)}
+                  className="cursor-pointer rounded-full border border-line px-3 py-1 text-xs transition-colors hover:bg-hover"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
         {messages.map((m, i) => (
           <div key={i} className={`animate-fade-up text-sm leading-relaxed ${m.role === 'user' ? 'ml-8 rounded-md bg-callout p-3' : 'whitespace-pre-wrap'}`}>
@@ -82,7 +94,7 @@ export function Tutor({ topicId, topicTitle, subjectName, stage, lesson, onClose
         className="flex items-end gap-2 border-t border-line p-3"
         onSubmit={(e) => {
           e.preventDefault()
-          void send()
+          void send(input)
         }}
       >
         <textarea
@@ -91,7 +103,7 @@ export function Tutor({ topicId, topicTitle, subjectName, stage, lesson, onClose
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault()
-              void send()
+              void send(input)
             }
           }}
           rows={2}
@@ -107,6 +119,6 @@ export function Tutor({ topicId, topicTitle, subjectName, stage, lesson, onClose
           <Send className="h-4 w-4" />
         </button>
       </form>
-    </aside>
+    </section>
   )
 }
