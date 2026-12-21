@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Minimize2 } from 'lucide-react'
 import { Dock } from './components/Dock'
 import { Floaters } from './components/Floaters'
+import { Search } from './components/Search'
 import { Sidebar } from './components/Sidebar'
 import { AppProvider, useApp } from './store/AppContext'
 import { FocusProvider, useFocus } from './store/FocusContext'
@@ -66,6 +67,7 @@ function Shell() {
       </main>
       {!focusMode && <Dock />}
       <Floaters />
+      <Search />
     </div>
   )
 }

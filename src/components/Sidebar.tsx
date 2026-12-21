@@ -1,9 +1,10 @@
-import { Cloud, Home, Layers, StickyNote, Settings } from 'lucide-react'
+import { Cloud, Home, Layers, Search, StickyNote, Settings } from 'lucide-react'
 import { SUBJECTS } from '../data/curriculum'
 import { dueCardIds, levelInfo, subjectXp } from '../lib/progress'
 import { useApp } from '../store/AppContext'
 import type { View } from '../types'
 import { subjectIcon } from './icons'
+import { OPEN_SEARCH } from './Search'
 
 export function Sidebar() {
   const { state, view, go, sync } = useApp()
@@ -26,9 +27,14 @@ export function Sidebar() {
           <div className="flex h-6 w-6 items-center justify-center rounded bg-ink font-head text-xs font-bold text-paper">
             {(state.profile?.name ?? 'L').slice(0, 1).toUpperCase()}
           </div>
-          <div className="truncate font-head text-sm font-bold">{state.profile?.name ?? 'Reel'}</div>
+          <div className="truncate font-head text-sm font-bold">{state.profile?.name ?? 'Lumen'}</div>
         </div>
 
+        <button className={row(false)} onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH))}>
+          <Search className="h-4 w-4 text-muted" />
+          <span className="flex-1">Search</span>
+          <kbd className="text-xs text-muted">Ctrl K</kbd>
+        </button>
         <button className={row(view.name === 'home')} onClick={() => nav({ name: 'home' })}>
           <Home className="h-4 w-4 text-muted" /> Home
         </button>

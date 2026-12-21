@@ -85,7 +85,7 @@ export function Settings() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `reel-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `lumen-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -94,7 +94,7 @@ export function Settings() {
     setImportError('')
     try {
       const data = JSON.parse(await file.text()) as Partial<AppState> & { notes?: Record<string, string> }
-      if (!data || typeof data.subjects !== 'object' || !data.streak) throw new Error('This does not look like a Reel backup.')
+      if (!data || typeof data.subjects !== 'object' || !data.streak) throw new Error('This does not look like a Lumen backup.')
       const { notes, ...rest } = data
       replaceAll({ ...state, ...rest, prefs: { ...state.prefs, ...(rest.prefs ?? {}) }, ai: state.ai } as AppState)
       if (notes) await Promise.all(Object.entries(notes).map(([id, text]) => saveNote(id, text)))
@@ -240,7 +240,7 @@ export function Settings() {
 
       <Section title="AI tutor (optional)">
         <p className="text-sm leading-relaxed">
-          Reel works fully without AI. Every lesson, quiz and flashcard is written in advance and stored in the app. The tutor is an extra: a chat on each topic where you can ask your own questions.
+          Lumen works fully without AI. Every lesson, quiz and flashcard is written in advance and stored in the app. The tutor is an extra: a chat on each topic where you can ask your own questions.
         </p>
 
         <div className="grid gap-3 sm:grid-cols-2">
