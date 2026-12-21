@@ -62,6 +62,61 @@
     ],
     "answer": 1,
     "explanation": "Blending turns separate sounds into a word, like c - a - t becoming cat."
+   },
+   {
+    "question": "Which word contains a digraph?",
+    "options": [
+     "cat",
+     "ship",
+     "bed",
+     "sit"
+    ],
+    "answer": 1,
+    "explanation": "The letters sh in ship make one sound, so sh is a digraph."
+   },
+   {
+    "question": "How many sounds are in the word \"chip\"?",
+    "options": [
+     "4",
+     "3",
+     "2",
+     "5"
+    ],
+    "answer": 1,
+    "explanation": "The sounds are ch, i, p. The digraph ch counts as one sound."
+   },
+   {
+    "question": "Which word has a long vowel sound?",
+    "options": [
+     "hop",
+     "cake",
+     "cup",
+     "bat"
+    ],
+    "answer": 1,
+    "explanation": "In cake the vowel says its own name, a. The silent e makes it long."
+   },
+   {
+    "question": "Blending means:",
+    "options": [
+     "Spelling a word backwards",
+     "Saying each sound and sliding them together",
+     "Writing a word twice",
+     "Counting the letters"
+    ],
+    "answer": 1,
+    "explanation": "Blending joins the sounds, like c - a - t into cat."
+   },
+   {
+    "question": "Which pair of words begins with the same sound?",
+    "options": [
+     "phone and fish",
+     "cat and cent",
+     "shop and top",
+     "dog and bag"
+    ],
+    "answer": 0,
+    "explanation": "Ph in phone makes the f sound, like the f in fish."
    }
   ],
   "cards": [
@@ -146,6 +201,61 @@
     ],
     "answer": 1,
     "explanation": "Retelling shows what you understood, and it helps you remember."
+   },
+   {
+    "question": "The characters in a story are:",
+    "options": [
+     "The people or animals in it",
+     "The place where it happens",
+     "The lesson it teaches",
+     "The title"
+    ],
+    "answer": 0,
+    "explanation": "Characters are the people, animals or creatures the story is about."
+   },
+   {
+    "question": "The setting of a story tells you:",
+    "options": [
+     "Who wrote it",
+     "Where and when it happens",
+     "How it ends",
+     "What the moral is"
+    ],
+    "answer": 1,
+    "explanation": "Setting is the place and time of the story."
+   },
+   {
+    "question": "The problem the main character must solve is called the:",
+    "options": [
+     "Setting",
+     "Conflict",
+     "Title",
+     "Theme"
+    ],
+    "answer": 1,
+    "explanation": "Conflict is the challenge that drives the plot."
+   },
+   {
+    "question": "What is the most exciting part of a story, where the problem is faced?",
+    "options": [
+     "Introduction",
+     "Climax",
+     "Caption",
+     "Index"
+    ],
+    "answer": 1,
+    "explanation": "The climax is the turning point or highest tension."
+   },
+   {
+    "question": "If a character slams a door and stomps off, what can you infer?",
+    "options": [
+     "They are happy",
+     "They are angry",
+     "They are sleepy",
+     "They are hungry"
+    ],
+    "answer": 1,
+    "explanation": "Actions give clues. Slamming and stomping suggest anger."
    }
   ],
   "cards": [
@@ -230,6 +340,61 @@
     ],
     "answer": 1,
     "explanation": "In \"Happy birds sing\", happy is the adjective, birds is the noun and sing is the verb."
+   },
+   {
+    "question": "Which word in \"The tall girl runs fast\" is the verb?",
+    "options": [
+     "tall",
+     "girl",
+     "runs",
+     "The"
+    ],
+    "answer": 2,
+    "explanation": "Runs is the action."
+   },
+   {
+    "question": "Which word is an adjective in \"a red balloon\"?",
+    "options": [
+     "a",
+     "red",
+     "balloon",
+     "none"
+    ],
+    "answer": 1,
+    "explanation": "Red describes the noun balloon."
+   },
+   {
+    "question": "A proper noun:",
+    "options": [
+     "Names a specific person, place or thing and starts with a capital",
+     "Is always a verb",
+     "Describes a noun",
+     "Is never capitalised"
+    ],
+    "answer": 0,
+    "explanation": "Examples are Maria, Manila and Monday."
+   },
+   {
+    "question": "Which sentence uses a plural noun correctly?",
+    "options": [
+     "Two dogs barked.",
+     "Two dog barked.",
+     "Two dogss barked.",
+     "Two dogs barks."
+    ],
+    "answer": 0,
+    "explanation": "Dogs is plural, and barked fits the sentence."
+   },
+   {
+    "question": "Which of these is an action verb?",
+    "options": [
+     "happy",
+     "jump",
+     "table",
+     "blue"
+    ],
+    "answer": 1,
+    "explanation": "Jump shows an action."
    }
   ],
   "cards": [
@@ -314,6 +479,61 @@
     ],
     "answer": 1,
     "explanation": "It names something but says nothing about what the bus does or is."
+   },
+   {
+    "question": "A complete sentence needs:",
+    "options": [
+     "Only a verb",
+     "A subject and a verb that make a complete thought",
+     "A capital letter only",
+     "Three words"
+    ],
+    "answer": 1,
+    "explanation": "It needs someone or something doing or being, and it must make sense on its own."
+   },
+   {
+    "question": "Which is a sentence fragment?",
+    "options": [
+     "She sings.",
+     "Because it was raining.",
+     "Birds fly.",
+     "We ate lunch."
+    ],
+    "answer": 1,
+    "explanation": "It leaves the thought unfinished: what happened because of the rain?"
+   },
+   {
+    "question": "Which ending mark fits \"Where is my bag__\"?",
+    "options": [
+     ".",
+     "?",
+     "!",
+     ","
+    ],
+    "answer": 1,
+    "explanation": "It is a question, so it ends with a question mark."
+   },
+   {
+    "question": "Which sentence is capitalised correctly?",
+    "options": [
+     "my friend lives in cebu.",
+     "My friend lives in Cebu.",
+     "my Friend lives in cebu.",
+     "My Friend Lives In Cebu."
+    ],
+    "answer": 1,
+    "explanation": "Capitalise the first word and proper nouns like Cebu."
+   },
+   {
+    "question": "A run-on sentence is:",
+    "options": [
+     "Too short",
+     "Two complete thoughts joined with no proper punctuation",
+     "A question",
+     "Written in capitals"
+    ],
+    "answer": 1,
+    "explanation": "Example: I like rice I eat it daily. It needs a full stop or a joining word."
    }
   ],
   "cards": [
@@ -398,6 +618,61 @@
     ],
     "answer": 2,
     "explanation": "A consonant plus y changes to ies."
+   },
+   {
+    "question": "Which spelling follows \"i before e, except after c\"?",
+    "options": [
+     "receive",
+     "recieve",
+     "riceve",
+     "receeve"
+    ],
+    "answer": 0,
+    "explanation": "After c the order is ei, so receive."
+   },
+   {
+    "question": "To make \"hop\" into \"hopping\", you:",
+    "options": [
+     "Add ing",
+     "Double the p and add ing",
+     "Drop the p",
+     "Add ping to hop and e"
+    ],
+    "answer": 1,
+    "explanation": "Short vowel plus one consonant: double the last letter before ing."
+   },
+   {
+    "question": "Which word is spelled correctly?",
+    "options": [
+     "beleive",
+     "believe",
+     "belive",
+     "beliewe"
+    ],
+    "answer": 1,
+    "explanation": "Believe has ie after the l."
+   },
+   {
+    "question": "What is the plural of \"box\"?",
+    "options": [
+     "boxs",
+     "boxes",
+     "boxies",
+     "boxen"
+    ],
+    "answer": 1,
+    "explanation": "Words ending in x add es."
+   },
+   {
+    "question": "A silent letter is one that:",
+    "options": [
+     "Is written in capitals",
+     "Appears in the spelling but is not pronounced",
+     "Is always a vowel",
+     "Is at the start of every word"
+    ],
+    "answer": 1,
+    "explanation": "Examples are the k in knife and the b in lamb."
    }
   ],
   "cards": [

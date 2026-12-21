@@ -1,3 +1,4 @@
+import { AlertTriangle, Lightbulb, Pin } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 /* A deliberately small Markdown renderer: headings, lists, quotes, code, bold/italic/inline code. */
@@ -29,7 +30,38 @@ const isBullet = (l: string) => /^\s*[-*]\s+/.test(l)
 const isNumbered = (l: string) => /^\s*\d+[.)]\s+/.test(l)
 const isBlockStart = (l: string) => /^(#{1,4}\s|```|>)/.test(l) || isBullet(l) || isNumbered(l)
 
+const CALLOUTS: Record<string, { icon: typeof Lightbulb; tone: string }> = {
+  example: { icon: Lightbulb, tone: 'bg-callout' },
+  'worked example': { icon: Lightbulb, tone: 'bg-callout' },
+  'watch out for': { icon: AlertTriangle, tone: 'border border-line' },
+  remember: { icon: Pin, tone: 'bg-callout' },
+}
+
+/** Lessons are plain Markdown. Sections named Example, Watch out for and Remember get their own box. */
 export function Markdown({ source }: { source: string }) {
+  const parts = source.replace(/\r\n/g, '\n').split(/^(?=## )/m)
+  return (
+    <div>
+      {parts.map((part, i) => {
+        const name = /^## (.*)$/m.exec(part)?.[1]?.trim().toLowerCase()
+        const kind = part.startsWith('## ') && name ? CALLOUTS[name] : undefined
+        if (!kind) return <Blocks key={i} source={part} />
+        const Icon = kind.icon
+        return (
+          <div key={i} className={`my-8 rounded-lg p-5 ${kind.tone}`}>
+            <div className="mb-1 flex items-center gap-2 font-head text-lg font-bold">
+              <Icon className="h-4 w-4 text-muted" />
+              {part.split('\n')[0].replace(/^##\s+/, '')}
+            </div>
+            <Blocks source={part.split('\n').slice(1).join('\n')} />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function Blocks({ source }: { source: string }) {
   const lines = source.replace(/\r\n/g, '\n').split('\n')
   const out: ReactNode[] = []
   let i = 0

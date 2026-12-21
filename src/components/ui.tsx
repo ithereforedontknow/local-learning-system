@@ -24,10 +24,10 @@ export function Button({
   )
 }
 
-export function ProgressBar({ value, className = '' }: { value: number; className?: string }) {
+export function ProgressBar({ value, className = '', color }: { value: number; className?: string; color?: string }) {
   return (
-    <div className={`h-1.5 overflow-hidden rounded-full bg-line ${className}`} role="progressbar" aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}>
-      <div className="h-full rounded-full bg-ink/75 transition-[width] duration-500 ease-out" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
+    <div className={`h-1.5 overflow-hidden rounded-full bg-line ${className}`} role="progressbar" aria-label="Progress" aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}>
+      <div className="h-full rounded-full bg-ink/75 transition-[width] duration-500 ease-out" style={{ width: `${Math.min(100, Math.max(0, value))}%`, ...(color ? { background: color } : {}) }} />
     </div>
   )
 }

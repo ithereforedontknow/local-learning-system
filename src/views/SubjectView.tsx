@@ -3,6 +3,7 @@ import { Check, ChevronDown, ChevronRight, ClipboardCheck, Lock } from 'lucide-r
 import { subjectIcon } from '../components/icons'
 import { Button, ProgressBar, StagePicker } from '../components/ui'
 import { STAGES, STAGE_IDS, getSubject, stageLabel, topicsFor } from '../data/curriculum'
+import { accentFor } from '../lib/accent'
 import { hasContent } from '../lib/content'
 import { enroll, isReview, isUnlocked, levelInfo, nextTopic, setStartStage, stageCounts, subjectXp } from '../lib/progress'
 import { useApp } from '../store/AppContext'
@@ -16,6 +17,7 @@ export function SubjectView({ subjectId }: { subjectId: string }) {
 
   if (!subject) return <p className="text-muted">That subject does not exist.</p>
   const Icon = subjectIcon(subject.icon)
+  const accent = accentFor(subjectId)
 
   if (!sp && !hasContent(subjectId)) {
     return (
@@ -73,7 +75,7 @@ export function SubjectView({ subjectId }: { subjectId: string }) {
   return (
     <div>
       <h1 className="flex items-center gap-3 font-head text-4xl font-bold tracking-tight">
-        <Icon className="h-8 w-8 text-muted" /> {subject.name}
+        <Icon className="h-8 w-8" style={{ color: accent }} /> {subject.name}
       </h1>
       <p className="mt-2 text-muted">{subject.blurb}</p>
 
@@ -84,7 +86,7 @@ export function SubjectView({ subjectId }: { subjectId: string }) {
             {into} / {size} XP
           </span>
         </div>
-        <ProgressBar value={(into / size) * 100} className="mt-2" />
+        <ProgressBar value={(into / size) * 100} color={accent} className="mt-2" />
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {next ? (
             <Button variant="primary" onClick={() => go({ name: 'topic', subjectId, topicId: next.id })}>
@@ -132,28 +134,29 @@ export function SubjectView({ subjectId }: { subjectId: string }) {
                 </span>
               </button>
               {open && (
-                <ul className="mt-2 animate-fade-in">
+                <ul className="relative mt-3 animate-fade-in">
+                  <span aria-hidden className="absolute bottom-4 left-[21px] top-4 w-0.5 rounded bg-line" />
                   {topics
                     .filter((t) => t.stage === stage.id)
                     .map((t) => {
                       const tp = sp.topics[t.id]
                       const unlocked = isUnlocked(sp, t)
                       const done = tp?.status === 'done'
+                      const current = next?.id === t.id
                       return (
-                        <li key={t.id}>
+                        <li key={t.id} className="relative">
                           <button
                             disabled={!unlocked}
                             onClick={() => go({ name: 'topic', subjectId, topicId: t.id })}
-                            className="flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left transition-colors duration-150 hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+                            className="flex w-full cursor-pointer items-center gap-4 rounded-md px-2 py-2 text-left transition-colors duration-150 hover:bg-hover disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
                           >
-                            {done ? (
-                              <Check className="h-4 w-4 text-good" />
-                            ) : unlocked ? (
-                              <span className={`h-2.5 w-2.5 rounded-full border-2 ${next?.id === t.id ? 'border-ink bg-ink' : 'border-muted'}`} />
-                            ) : (
-                              <Lock className="h-4 w-4 text-muted" />
-                            )}
-                            <span className={`flex-1 ${done ? 'text-muted' : ''}`}>{t.title}</span>
+                            <span
+                              className={`relative z-10 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border-2 bg-paper transition-colors ${current ? 'animate-soft-pulse' : ''}`}
+                              style={done || current ? { borderColor: accent, background: done ? accent : 'var(--paper)' } : { borderColor: 'var(--line)' }}
+                            >
+                              {done ? <Check className="h-3.5 w-3.5" style={{ color: 'var(--paper)' }} /> : unlocked ? current ? <span className="h-2 w-2 rounded-full" style={{ background: accent }} /> : null : <Lock className="h-3 w-3 text-muted" />}
+                            </span>
+                            <span className={`flex-1 ${done ? 'text-muted' : current ? 'font-bold' : ''}`}>{t.title}</span>
                             {isReview(sp, t) && !done && <span className="text-xs text-muted">review</span>}
                             {done && <span className="text-xs text-muted">{Math.round(tp.bestScore * 100)}%</span>}
                           </button>

@@ -62,6 +62,61 @@
     ],
     "answer": 1,
     "explanation": "Work from large-scale issues down to small details."
+   },
+   {
+    "question": "Academic writing is usually:",
+    "options": [
+     "Formal and evidence-based",
+     "Slang-filled",
+     "Opinion without proof",
+     "Very short"
+    ],
+    "answer": 0,
+    "explanation": "It supports claims with evidence."
+   },
+   {
+    "question": "A literature review:",
+    "options": [
+     "Summarises existing research on a topic",
+     "Tells a story",
+     "Is a recipe",
+     "Is a diary"
+    ],
+    "answer": 0,
+    "explanation": "It shows what is already known."
+   },
+   {
+    "question": "Hedging language such as \"may suggest\":",
+    "options": [
+     "Shows appropriate caution",
+     "Is always wrong",
+     "Means you do not know grammar",
+     "Is slang"
+    ],
+    "answer": 0,
+    "explanation": "It avoids overclaiming."
+   },
+   {
+    "question": "A research question should be:",
+    "options": [
+     "Specific and answerable",
+     "Impossible",
+     "A fact already known",
+     "A single word"
+    ],
+    "answer": 0,
+    "explanation": "It focuses the work."
+   },
+   {
+    "question": "Peer review means:",
+    "options": [
+     "Experts check the work before publication",
+     "Friends like the post",
+     "The author edits alone",
+     "A vote on popularity"
+    ],
+    "answer": 0,
+    "explanation": "It is a quality check."
    }
   ],
   "cards": [
@@ -146,6 +201,61 @@
     ],
     "answer": 0,
     "explanation": "Interests and funding can shape what is presented."
+   },
+   {
+    "question": "Bias in a text means:",
+    "options": [
+     "A balanced view",
+     "A one-sided leaning",
+     "A fact",
+     "A rhyme"
+    ],
+    "answer": 1,
+    "explanation": "Bias favours one side."
+   },
+   {
+    "question": "Which is a fact?",
+    "options": [
+     "Pizza is the best food.",
+     "Manila is the capital of the Philippines.",
+     "Dogs are nicer than cats.",
+     "Winter is boring."
+    ],
+    "answer": 1,
+    "explanation": "A fact can be checked."
+   },
+   {
+    "question": "Loaded language:",
+    "options": [
+     "Uses emotional words to sway",
+     "Is always neutral",
+     "Is a citation",
+     "Is a number"
+    ],
+    "answer": 0,
+    "explanation": "It pushes a feeling rather than a reason."
+   },
+   {
+    "question": "An author’s purpose may be to:",
+    "options": [
+     "Persuade, inform or entertain",
+     "Only count words",
+     "Hide the topic",
+     "Confuse"
+    ],
+    "answer": 0,
+    "explanation": "Knowing it helps you read critically."
+   },
+   {
+    "question": "Before trusting an online claim you should:",
+    "options": [
+     "Check the source and other evidence",
+     "Share it first",
+     "Believe the headline",
+     "Ignore dates"
+    ],
+    "answer": 0,
+    "explanation": "Verify before you trust or share."
    }
   ],
   "cards": [
@@ -230,6 +340,61 @@
     ],
     "answer": 0,
     "explanation": "Validity plus true premises guarantees a true conclusion."
+   },
+   {
+    "question": "An ad hominem fallacy:",
+    "options": [
+     "Attacks the person instead of the argument",
+     "Cites data",
+     "Uses a definition",
+     "Asks a question"
+    ],
+    "answer": 0,
+    "explanation": "It dodges the actual point."
+   },
+   {
+    "question": "A straw man:",
+    "options": [
+     "Misrepresents an opponent’s view to defeat it",
+     "Is a strong argument",
+     "Is a statistic",
+     "Is a quote"
+    ],
+    "answer": 0,
+    "explanation": "It attacks a weaker version of the claim."
+   },
+   {
+    "question": "\"Everyone is buying it, so it must be good\" is:",
+    "options": [
+     "Bandwagon",
+     "Circular reasoning",
+     "Slippery slope",
+     "Sound logic"
+    ],
+    "answer": 0,
+    "explanation": "Popularity is not proof."
+   },
+   {
+    "question": "A false dilemma:",
+    "options": [
+     "Presents only two options when more exist",
+     "Presents many options",
+     "Is always true",
+     "Is a definition"
+    ],
+    "answer": 0,
+    "explanation": "\"Either you are with us or against us.\""
+   },
+   {
+    "question": "A sound argument has:",
+    "options": [
+     "Valid logic and true premises",
+     "Many adjectives",
+     "A long conclusion",
+     "Strong emotion"
+    ],
+    "answer": 0,
+    "explanation": "Both logic and facts must hold."
    }
   ],
   "cards": [
@@ -314,6 +479,61 @@
     ],
     "answer": 1,
     "explanation": "A clear ask with a date makes it easy to act."
+   },
+   {
+    "question": "A good email subject line is:",
+    "options": [
+     "Specific about the topic",
+     "Empty",
+     "All capitals",
+     "A long story"
+    ],
+    "answer": 0,
+    "explanation": "It helps the reader act."
+   },
+   {
+    "question": "Plain language means:",
+    "options": [
+     "Short words and clear sentences",
+     "Jargon",
+     "Long paragraphs",
+     "Hidden requests"
+    ],
+    "answer": 0,
+    "explanation": "Write so the reader understands quickly."
+   },
+   {
+    "question": "Put the key request:",
+    "options": [
+     "Early in the message",
+     "At the very end after a long story",
+     "Nowhere",
+     "In the signature only"
+    ],
+    "answer": 0,
+    "explanation": "Busy readers should see it first."
+   },
+   {
+    "question": "A professional tone is:",
+    "options": [
+     "Respectful and clear",
+     "Rude",
+     "Sloppy",
+     "Full of slang"
+    ],
+    "answer": 0,
+    "explanation": "Courteous and direct."
+   },
+   {
+    "question": "Before sending, you should:",
+    "options": [
+     "Proofread",
+     "Add errors",
+     "Remove the greeting",
+     "Reply to all always"
+    ],
+    "answer": 0,
+    "explanation": "Check spelling, tone and the recipient."
    }
   ],
   "cards": [
@@ -398,6 +618,61 @@
     ],
     "answer": 0,
     "explanation": "Well-placed pauses make you sound confident and clear."
+   },
+   {
+    "question": "A good talk opens with:",
+    "options": [
+     "A hook that grabs attention",
+     "An apology",
+     "A long list of facts",
+     "Silence for a minute"
+    ],
+    "answer": 0,
+    "explanation": "Start with something engaging."
+   },
+   {
+    "question": "Eye contact helps you:",
+    "options": [
+     "Connect with the audience",
+     "Hide",
+     "Read faster",
+     "Speak louder only"
+    ],
+    "answer": 0,
+    "explanation": "It builds trust."
+   },
+   {
+    "question": "Nerves can be eased by:",
+    "options": [
+     "Practising out loud",
+     "Not preparing",
+     "Reading very fast",
+     "Avoiding water"
+    ],
+    "answer": 0,
+    "explanation": "Rehearsal builds confidence."
+   },
+   {
+    "question": "Slides should:",
+    "options": [
+     "Support, not replace, what you say",
+     "Hold your whole script",
+     "Have tiny text",
+     "Be dense paragraphs"
+    ],
+    "answer": 0,
+    "explanation": "Keep them simple."
+   },
+   {
+    "question": "Pausing while you speak:",
+    "options": [
+     "Gives emphasis and time to think",
+     "Always looks bad",
+     "Is rude",
+     "Confuses everyone"
+    ],
+    "answer": 0,
+    "explanation": "A pause lands the point."
    }
   ],
   "cards": [

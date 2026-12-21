@@ -1,25 +1,34 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, Layers, Maximize2, NotebookPen, Trophy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Calculator, Flag, Layers, Maximize2, NotebookPen, Sparkles, X } from 'lucide-react'
+import { Figure } from '../components/Figures'
 import { Notes } from '../components/Notes'
+import { Practice } from '../components/Practice'
 import { Quiz } from '../components/Quiz'
-import { Button, ProgressBar, Spinner } from '../components/ui'
+import { ScoreRing } from '../components/ScoreRing'
+import { Stepper } from '../components/Stepper'
+import { Button, Spinner } from '../components/ui'
 import { getSubject, getTopic, stageLabel } from '../data/curriculum'
 import { cardId, loadTopic, quizFor } from '../lib/content'
+import { accentFor } from '../lib/accent'
 import { Markdown } from '../lib/markdown'
+import { hasProblems } from '../lib/problems'
 import { appendNote } from '../lib/notes'
-import { isUnlocked, nextTopic, PASS_MARK, recordResult } from '../lib/progress'
+import { isUnlocked, levelInfo, nextTopic, PASS_MARK, recordResult, subjectXp } from '../lib/progress'
 import { useApp } from '../store/AppContext'
 import { useFocus } from '../store/FocusContext'
 import { useRegisterTutor } from '../store/TutorContext'
 import type { QuizMcq, Topic, TopicContent } from '../types'
 
-type Phase = 'lesson' | 'recall' | 'quiz' | 'result'
+type Phase = 'lesson' | 'recall' | 'quiz' | 'result' | 'practice'
+
+const REPORT_URL = import.meta.env.VITE_REPORT_URL as string | undefined
 
 interface Result {
   score: number
   xp: number
   passed: boolean
   newCards: number
+  level?: number
   next?: Topic
 }
 
@@ -82,7 +91,9 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
     const ids = content.cards.map((_, i) => cardId(topicId, i))
     const r = recordResult(state, subjectId, topicId, score, ids)
     update(() => r.state)
-    setResult({ score, xp: r.xp, passed: r.passed, newCards: r.newCards, next: nextTopic(subjectId, r.state.subjects[subjectId]) })
+    const before = levelInfo(subjectXp(state.subjects[subjectId])).level
+    const after = levelInfo(subjectXp(r.state.subjects[subjectId])).level
+    setResult({ score, xp: r.xp, passed: r.passed, newCards: r.newCards, level: after > before ? after : undefined, next: nextTopic(subjectId, r.state.subjects[subjectId]) })
     setPhase('result')
   }
 
@@ -93,6 +104,8 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
 
   const phases: Phase[] = ['lesson', 'recall', 'quiz']
   const phaseIndex = phases.indexOf(phase)
+  const accent = accentFor(subjectId)
+  const reportHref = REPORT_URL ? `${REPORT_URL}${REPORT_URL.includes('?') ? '&' : '?'}topic=${encodeURIComponent(topicId)}` : null
 
   return (
     <div>
@@ -122,17 +135,12 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
       )}
 
       {!loading && content && phaseIndex >= 0 && (
-        <div className="mb-6 flex items-center gap-3 text-xs text-muted">
-          {['Learn', 'Recall', 'Quiz'].map((label, i) => (
-            <span key={label} className={i === phaseIndex ? 'font-bold text-ink' : ''}>
-              {i + 1}. {label}
-            </span>
-          ))}
-        </div>
+        <Stepper steps={['Learn', 'Recall', 'Quiz']} current={phaseIndex} accent={accent} onPick={(i) => i < phaseIndex && setPhase(phases[i])} />
       )}
 
       {content && phase === 'lesson' && (
         <div className="animate-fade-in">
+          <Figure topicId={topicId} />
           <Markdown source={content.lesson} />
           <div className="mt-10 border-t border-line pt-6">
             <Notes topicId={topicId} />
@@ -141,10 +149,37 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
             <Button variant="primary" onClick={() => setPhase('recall')}>
               I have read it. Test my recall <ArrowRight className="h-4 w-4" />
             </Button>
+            {hasProblems(topicId) && (
+              <Button onClick={() => setPhase('practice')}>
+                <Calculator className="h-4 w-4" /> Practice problems
+              </Button>
+            )}
             <button className="cursor-pointer text-sm text-muted underline-offset-2 hover:underline" onClick={startQuiz}>
               Skip to the quiz
             </button>
           </div>
+
+          {!state.ai.enabled && !state.hints.tutor && (
+            <div className="mt-8 flex items-start gap-3 rounded-md bg-callout p-4 text-sm">
+              <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
+              <p className="flex-1 text-muted">
+                Stuck on something? An optional AI tutor can answer questions about this lesson. It is off unless you set it up.{' '}
+                <button className="cursor-pointer text-ink underline underline-offset-2" onClick={() => go({ name: 'settings' })}>
+                  Learn more
+                </button>
+              </p>
+              <button className="cursor-pointer text-muted hover:text-ink" aria-label="Dismiss" onClick={() => update((st) => ({ ...st, hints: { ...st.hints, tutor: true } }))}>
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+          {reportHref && (
+            <p className="mt-6 text-sm text-muted">
+              <a href={reportHref} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 underline-offset-2 hover:underline">
+                <Flag className="h-3.5 w-3.5" /> Spotted a mistake? Report it
+              </a>
+            </p>
+          )}
         </div>
       )}
 
@@ -199,13 +234,18 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
         </div>
       )}
 
+      {content && phase === 'practice' && <Practice topicId={topicId} onBack={() => setPhase('lesson')} />}
+
       {content && phase === 'quiz' && <Quiz questions={questions} onDone={finish} />}
 
       {phase === 'result' && result && (
         <div className="animate-fade-up rounded-md border border-line p-8 text-center">
-          <Trophy className={`mx-auto h-8 w-8 ${result.passed ? 'text-good' : 'text-muted'}`} />
-          <div className="mt-4 font-head text-5xl font-bold">{Math.round(result.score * 100)}%</div>
-          <ProgressBar value={result.score * 100} className="mx-auto mt-4 max-w-xs" />
+          <ScoreRing score={result.score} color={result.passed ? accent : 'var(--muted)'} />
+          {result.level && (
+            <div className="mx-auto mt-5 w-fit animate-pop rounded-full px-3 py-1 text-sm font-bold" style={{ background: accent, color: 'var(--paper)' }}>
+              Level {result.level} reached
+            </div>
+          )}
           <p className="mt-4 text-muted">
             {result.passed
               ? result.xp > 0
@@ -234,7 +274,12 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
                 Review lesson
               </Button>
             )}
-            <Button onClick={startQuiz}>Retake the quiz</Button>
+            <Button onClick={startQuiz}>{result.passed ? 'Try new questions' : 'Retake the quiz'}</Button>
+            {hasProblems(topicId) && (
+              <Button onClick={() => setPhase('practice')}>
+                <Calculator className="h-4 w-4" /> Practice problems
+              </Button>
+            )}
           </div>
         </div>
       )}

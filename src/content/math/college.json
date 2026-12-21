@@ -62,6 +62,61 @@
     ],
     "answer": 2,
     "explanation": "19 - 3 = 16."
+   },
+   {
+    "question": "What is the mode of 2, 3, 3, 5, 3, 7?",
+    "options": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ],
+    "answer": 1,
+    "explanation": "Three appears most often."
+   },
+   {
+    "question": "What is the mean of 4, 8, 12?",
+    "options": [
+     "6",
+     "8",
+     "10",
+     "12"
+    ],
+    "answer": 1,
+    "explanation": "24 / 3 = 8."
+   },
+   {
+    "question": "A bigger standard deviation means the data is:",
+    "options": [
+     "More spread out",
+     "More similar",
+     "Smaller in total",
+     "Wrong"
+    ],
+    "answer": 0,
+    "explanation": "It measures spread."
+   },
+   {
+    "question": "The range of 5, 9, 14, 22 is:",
+    "options": [
+     "9",
+     "17",
+     "22",
+     "50"
+    ],
+    "answer": 1,
+    "explanation": "22 - 5 = 17."
+   },
+   {
+    "question": "If you add one huge value to a data set, which changes most?",
+    "options": [
+     "The mean",
+     "The median",
+     "The mode",
+     "None change"
+    ],
+    "answer": 0,
+    "explanation": "The mean is pulled toward outliers."
    }
   ],
   "cards": [
@@ -146,6 +201,61 @@
     ],
     "answer": 1,
     "explanation": "Knowing the source and method lets you judge if the number is trustworthy."
+   },
+   {
+    "question": "A survey of only the people who chose to reply is likely to be:",
+    "options": [
+     "Representative",
+     "Biased",
+     "Random",
+     "Perfect"
+    ],
+    "answer": 1,
+    "explanation": "Self-selected samples often skew the result."
+   },
+   {
+    "question": "A headline says a risk \"doubled\". What should you ask?",
+    "options": [
+     "From what to what?",
+     "Who wrote it?",
+     "Both of these",
+     "Nothing"
+    ],
+    "answer": 2,
+    "explanation": "You need the base numbers and the source."
+   },
+   {
+    "question": "A margin of error of 4 points on a 52% result means the true value is probably:",
+    "options": [
+     "Exactly 52%",
+     "Between about 48% and 56%",
+     "Above 60%",
+     "Below 40%"
+    ],
+    "answer": 1,
+    "explanation": "52 minus 4 to 52 plus 4."
+   },
+   {
+    "question": "Which finding is strongest?",
+    "options": [
+     "One small study",
+     "Many studies that agree",
+     "A single story",
+     "A rumour"
+    ],
+    "answer": 1,
+    "explanation": "Replication makes a finding more trustworthy."
+   },
+   {
+    "question": "\"Studies show\" with no source should make you:",
+    "options": [
+     "Trust it fully",
+     "Look for the original study",
+     "Ignore all science",
+     "Share it"
+    ],
+    "answer": 1,
+    "explanation": "Check where the claim comes from."
    }
   ],
   "cards": [
@@ -230,6 +340,61 @@
     ],
     "answer": 0,
     "explanation": "The highest rate costs the most over time, so clearing it first saves the most."
+   },
+   {
+    "question": "What is the simple interest on 2,000 at 3% for 2 years?",
+    "options": [
+     "60",
+     "120",
+     "180",
+     "600"
+    ],
+    "answer": 1,
+    "explanation": "2,000 x 0.03 x 2 = 120."
+   },
+   {
+    "question": "Which grows faster over many years?",
+    "options": [
+     "Simple interest",
+     "Compound interest",
+     "They are the same",
+     "Neither"
+    ],
+    "answer": 1,
+    "explanation": "Compounding earns interest on interest."
+   },
+   {
+    "question": "A loan has an APR of 24%. A 12% loan is:",
+    "options": [
+     "More expensive",
+     "Cheaper",
+     "The same",
+     "Impossible"
+    ],
+    "answer": 1,
+    "explanation": "A lower rate costs less."
+   },
+   {
+    "question": "1,000 at 10% compounded yearly is worth how much after 2 years?",
+    "options": [
+     "1,200",
+     "1,210",
+     "1,100",
+     "1,020"
+    ],
+    "answer": 1,
+    "explanation": "1,000 x 1.1 = 1,100, then x 1.1 = 1,210."
+   },
+   {
+    "question": "Paying only the minimum on a credit card usually:",
+    "options": [
+     "Clears it fast",
+     "Lets interest build up for longer",
+     "Removes interest",
+     "Raises your income"
+    ],
+    "answer": 1,
+    "explanation": "The balance shrinks slowly while interest keeps being added."
    }
   ],
   "cards": [
@@ -314,6 +479,61 @@
     ],
     "answer": 1,
     "explanation": "24 x 365 = 8,760 hours."
+   },
+   {
+    "question": "About what is 49 x 11?",
+    "options": [
+     "400",
+     "500",
+     "600",
+     "900"
+    ],
+    "answer": 1,
+    "explanation": "Round to 50 x 10 = 500. The exact answer is 539."
+   },
+   {
+    "question": "A tank holds 4,000 litres and uses 95 litres a day. About how many days will it last?",
+    "options": [
+     "4",
+     "40",
+     "400",
+     "4,000"
+    ],
+    "answer": 1,
+    "explanation": "Round to 100 per day: 4,000 / 100 = 40."
+   },
+   {
+    "question": "Which is the most reasonable height for a door?",
+    "options": [
+     "20 cm",
+     "2 m",
+     "20 m",
+     "200 m"
+    ],
+    "answer": 1,
+    "explanation": "Doors are about two metres tall."
+   },
+   {
+    "question": "Your calculator says 12 x 8 = 960. What does estimation tell you?",
+    "options": [
+     "It is right",
+     "It is about 10 times too big",
+     "It is too small",
+     "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "12 x 8 is about 100, so 960 is wrong. The right answer is 96."
+   },
+   {
+    "question": "Rounding 6.8 + 3.1 + 2.2 to whole numbers gives about:",
+    "options": [
+     "10",
+     "12",
+     "14",
+     "16"
+    ],
+    "answer": 1,
+    "explanation": "7 + 3 + 2 = 12."
    }
   ],
   "cards": [
@@ -398,6 +618,61 @@
     ],
     "answer": 1,
     "explanation": "Sound means the reasoning is valid and the starting facts are actually true."
+   },
+   {
+    "question": "\"All cats are animals. Tom is a cat.\" What follows?",
+    "options": [
+     "Tom is an animal",
+     "Tom is a dog",
+     "All animals are cats",
+     "Nothing"
+    ],
+    "answer": 0,
+    "explanation": "If the premises are true, Tom must be an animal."
+   },
+   {
+    "question": "What is the next number: 1, 4, 9, 16, ?",
+    "options": [
+     "20",
+     "24",
+     "25",
+     "36"
+    ],
+    "answer": 2,
+    "explanation": "These are square numbers: 5 x 5 = 25."
+   },
+   {
+    "question": "Working backwards helps when:",
+    "options": [
+     "You know the end result and need the start",
+     "You have no information",
+     "You want to guess",
+     "There is no problem"
+    ],
+    "answer": 0,
+    "explanation": "Undo each step from the result."
+   },
+   {
+    "question": "\"If it is a square, it has four sides.\" A shape has four sides. Must it be a square?",
+    "options": [
+     "Yes",
+     "No",
+     "Always",
+     "Only if red"
+    ],
+    "answer": 1,
+    "explanation": "A rectangle has four sides without being a square."
+   },
+   {
+    "question": "Trying a simpler version of a problem is a strategy called:",
+    "options": [
+     "Simplifying",
+     "Guessing blindly",
+     "Giving up",
+     "Copying"
+    ],
+    "answer": 0,
+    "explanation": "It helps you see the pattern."
    }
   ],
   "cards": [

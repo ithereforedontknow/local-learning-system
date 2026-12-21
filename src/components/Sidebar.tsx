@@ -1,4 +1,4 @@
-import { Cloud, Home, Layers, Library, Search, StickyNote, Settings } from 'lucide-react'
+import { Home, Layers, Library, Search, StickyNote, Settings } from 'lucide-react'
 import { SUBJECTS } from '../data/curriculum'
 import { dueCardIds, levelInfo, subjectXp } from '../lib/progress'
 import { useApp } from '../store/AppContext'
@@ -7,7 +7,7 @@ import { subjectIcon } from './icons'
 import { OPEN_SEARCH } from './Search'
 
 export function Sidebar() {
-  const { state, view, go, sync } = useApp()
+  const { state, view, go } = useApp()
   const enrolled = SUBJECTS.filter((s) => state.subjects[s.id])
   const due = dueCardIds(state).length
 
@@ -27,7 +27,7 @@ export function Sidebar() {
           <div className="flex h-6 w-6 items-center justify-center rounded bg-ink font-head text-xs font-bold text-paper">
             {(state.profile?.name ?? 'L').slice(0, 1).toUpperCase()}
           </div>
-          <div className="truncate font-head text-sm font-bold">{state.profile?.name ?? 'Lumen'}</div>
+          <div className="truncate font-head text-sm font-bold">{state.profile?.name ?? 'Reel'}</div>
         </div>
 
         <button className={row(false)} onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH))}>
@@ -67,14 +67,6 @@ export function Sidebar() {
         </nav>
 
         <div className="mt-3 space-y-0.5 border-t border-line pt-3">
-          {sync.configured && sync.user && (
-            <div className="flex items-center gap-2.5 px-2.5 py-1 text-xs text-muted">
-              <Cloud className="h-3.5 w-3.5" />
-              <span className="truncate">
-                {sync.status.kind === 'syncing' ? 'Syncing…' : sync.status.kind === 'error' ? 'Sync problem' : `Synced as ${sync.user}`}
-              </span>
-            </div>
-          )}
           <button className={row(view.name === 'settings')} onClick={() => nav({ name: 'settings' })}>
             <Settings className="h-4 w-4 text-muted" /> Settings
           </button>

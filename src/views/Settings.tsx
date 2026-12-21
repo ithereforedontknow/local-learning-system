@@ -1,8 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { Check, Cloud, Download, ExternalLink, Eye, EyeOff, LogOut, RefreshCw, Trash2, Upload } from 'lucide-react'
+import { Check, Download, ExternalLink, Eye, EyeOff, Trash2, Upload } from 'lucide-react'
 import { Button, Notice, PageTitle } from '../components/ui'
 import { FONT_PAIRS } from '../lib/fonts'
-import { errMsg, MAIN_PROVIDERS, PROVIDERS, testConnection } from '../lib/ai'
+import { errMsg, PROVIDERS, testConnection } from '../lib/ai'
 import { allNotes, saveNote } from '../lib/notes'
 import { clear } from '../lib/storage'
 import { useApp } from '../store/AppContext'
@@ -54,7 +54,7 @@ const THEME_GROUPS: { label: string; ids: ThemeId[] }[] = [
 ]
 
 export function Settings() {
-  const { state, setAi, setPrefs, update, replaceAll, sync } = useApp()
+  const { state, setAi, setPrefs, update, replaceAll } = useApp()
   const { ai, prefs } = state
   const [showKey, setShowKey] = useState(false)
   const [test, setTest] = useState<{ kind: 'idle' | 'busy' | 'ok' | 'error'; message?: string }>({ kind: 'idle' })
@@ -85,16 +85,17 @@ export function Settings() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `lumen-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `reel-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(url)
+    update((st) => ({ ...st, lastBackup: Date.now() }))
   }
 
   const importData = async (file: File) => {
     setImportError('')
     try {
       const data = JSON.parse(await file.text()) as Partial<AppState> & { notes?: Record<string, string> }
-      if (!data || typeof data.subjects !== 'object' || !data.streak) throw new Error('This does not look like a Lumen backup.')
+      if (!data || typeof data.subjects !== 'object' || !data.streak) throw new Error('This does not look like a Reel backup.')
       const { notes, ...rest } = data
       replaceAll({ ...state, ...rest, prefs: { ...state.prefs, ...(rest.prefs ?? {}) }, ai: state.ai } as AppState)
       if (notes) await Promise.all(Object.entries(notes).map(([id, text]) => saveNote(id, text)))
@@ -106,7 +107,6 @@ export function Settings() {
   const erase = async () => {
     if (!confirm('Erase all progress, notes and settings on this device? This cannot be undone.')) return
     await clear()
-    sync.signOut()
     try {
       localStorage.clear()
     } catch {
@@ -240,7 +240,7 @@ export function Settings() {
 
       <Section title="AI tutor (optional)">
         <p className="text-sm leading-relaxed">
-          Lumen works fully without AI. Every lesson, quiz and flashcard is written in advance and stored in the app. The tutor is an extra: a chat on each topic where you can ask your own questions.
+          Reel works fully without AI. Every lesson, quiz and flashcard is written in advance and stored in the app. The tutor is an extra: a chat on each topic where you can ask your own questions.
         </p>
 
         <div className="grid gap-3 sm:grid-cols-2">
@@ -273,7 +273,7 @@ export function Settings() {
             <div>
               <div className="mb-2 text-sm text-muted">1. Choose a provider</div>
               <div className="space-y-2">
-                {MAIN_PROVIDERS.map((id) => {
+                {(['gemini', ...(ai.provider !== 'gemini' ? [ai.provider] : [])] as ProviderId[]).map((id) => {
                   const p = PROVIDERS[id]
                   const on = ai.provider === id
                   return (
@@ -282,7 +282,7 @@ export function Settings() {
                         <span className={`h-3.5 w-3.5 rounded-full border-2 ${on ? 'border-ink bg-ink' : 'border-muted'}`} />
                         <span className="flex-1 font-head font-bold">
                           {p.label}
-                          {id === 'gemini' && <span className="ml-2 text-xs font-normal text-muted">Easiest to start</span>}
+                          {id === 'gemini' && <span className="ml-2 text-xs font-normal text-muted">Recommended: easiest to start</span>}
                         </span>
                         <span className={`rounded-full px-2 py-0.5 text-xs ${p.cost === 'Paid' ? 'bg-hover' : 'bg-good/15 text-good'}`}>{p.cost}</span>
                       </button>
@@ -338,15 +338,20 @@ export function Settings() {
               <summary className="cursor-pointer font-bold">Advanced</summary>
               <div className="mt-3 space-y-4">
                 <div>
-                  <div className="mb-1 text-muted">Run a model on your own computer instead</div>
-                  <button
-                    className={`cursor-pointer rounded-md border px-3 py-1.5 transition-colors ${ai.provider === 'ollama' ? 'border-ink font-bold' : 'border-line hover:bg-hover'}`}
-                    onClick={() => chooseProvider('ollama')}
-                  >
-                    Use Ollama (free, private, needs setup)
-                  </button>
+                  <div className="mb-1 text-muted">Use a different provider</div>
+                  <div className="flex flex-wrap gap-2">
+                    {(['gemini', 'anthropic', 'openai', 'ollama'] as ProviderId[]).map((id) => (
+                      <button
+                        key={id}
+                        className={`cursor-pointer rounded-md border px-3 py-1.5 transition-colors ${ai.provider === id ? 'border-ink font-bold' : 'border-line hover:bg-hover'}`}
+                        onClick={() => chooseProvider(id)}
+                      >
+                        {id === 'ollama' ? 'Ollama (on your computer)' : PROVIDERS[id].label}
+                      </button>
+                    ))}
+                  </div>
                   {ai.provider === 'ollama' && (
-                    <div className="mt-2 space-y-2 text-muted">
+                    <div className="mt-3 space-y-2 text-muted">
                       <p>{PROVIDERS.ollama.costNote}</p>
                       <p>{PROVIDERS.ollama.privacyNote}</p>
                       <a href={PROVIDERS.ollama.keyUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-ink underline underline-offset-2">
@@ -394,43 +399,9 @@ export function Settings() {
         )}
       </Section>
 
-      <Section title="Sync across devices (optional)">
-        <Notice>
-          <strong>Privacy note.</strong> Syncing sends your progress, scores, flashcard schedule, streak and preferences to a server, and that server can see your Discord username. Your notes, AI key and lesson text are never uploaded. If privacy matters most, skip this and use Export and Import below.
-        </Notice>
-        {!sync.configured ? (
-          <p className="text-sm text-muted">
-            Sync is switched off because no sync server is set up. To enable it, set <code className="font-mono text-xs">VITE_SYNC_API_URL</code> in your <code className="font-mono text-xs">.env</code> file.
-          </p>
-        ) : sync.user ? (
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-sm">
-              <Cloud className="h-4 w-4 text-muted" />
-              Signed in with Discord as <strong>{sync.user}</strong>
-            </div>
-            <div className="text-sm text-muted">
-              {sync.status.kind === 'syncing' && 'Syncing…'}
-              {sync.status.kind === 'ok' && `Last synced ${new Date(sync.status.at).toLocaleTimeString()}`}
-              {sync.status.kind === 'error' && sync.status.message}
-            </div>
-            <div className="flex gap-2">
-              <Button onClick={sync.syncNow}>
-                <RefreshCw className="h-4 w-4" /> Sync now
-              </Button>
-              <Button variant="ghost" onClick={sync.signOut}>
-                <LogOut className="h-4 w-4" /> Sign out
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <Button variant="primary" onClick={sync.signIn}>
-            <Cloud className="h-4 w-4" /> Sign in with Discord
-          </Button>
-        )}
-      </Section>
-
       <Section title="Your data">
-        <p className="text-sm text-muted">Everything lives in this browser. A backup file includes your progress, flashcard schedule and notes, but never your AI key.</p>
+        <p className="text-sm text-muted">Everything lives in this browser, and clearing the site's data would delete it. A backup file includes your progress, flashcard schedule and notes, but never your AI key or the files in your library.</p>
+        <p className="text-sm">{state.lastBackup ? `Last backup: ${new Date(state.lastBackup).toLocaleDateString()}` : 'You have not made a backup yet.'}</p>
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => void exportData()}>
             <Download className="h-4 w-4" /> Export backup

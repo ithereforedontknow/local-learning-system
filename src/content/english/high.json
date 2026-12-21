@@ -62,6 +62,61 @@
     ],
     "answer": 1,
     "explanation": "A hook can be a question, a striking fact, or a short story."
+   },
+   {
+    "question": "A thesis statement is:",
+    "options": [
+     "The essay title",
+     "The main claim the essay argues",
+     "The last sentence",
+     "A quotation"
+    ],
+    "answer": 1,
+    "explanation": "It tells the reader the point you will prove."
+   },
+   {
+    "question": "A standard essay has:",
+    "options": [
+     "Introduction, body, conclusion",
+     "Only a body",
+     "Conclusion first and nothing else",
+     "A list of quotes"
+    ],
+    "answer": 0,
+    "explanation": "Introduction, body paragraphs and conclusion."
+   },
+   {
+    "question": "Each body paragraph should:",
+    "options": [
+     "Repeat the intro",
+     "Support the thesis with one main point",
+     "Introduce five topics",
+     "Avoid evidence"
+    ],
+    "answer": 1,
+    "explanation": "One point plus evidence."
+   },
+   {
+    "question": "The conclusion should:",
+    "options": [
+     "Add brand new evidence",
+     "Wrap up and restate the main point",
+     "Contradict the thesis",
+     "Be omitted"
+    ],
+    "answer": 1,
+    "explanation": "It brings the essay to a close."
+   },
+   {
+    "question": "An outline is useful because it:",
+    "options": [
+     "Replaces writing",
+     "Plans the order of ideas before you write",
+     "Counts words",
+     "Checks spelling"
+    ],
+    "answer": 1,
+    "explanation": "It organises your argument."
    }
   ],
   "cards": [
@@ -146,6 +201,61 @@
     ],
     "answer": 1,
     "explanation": "A comma follows the introductory clause: After the storm passed, we went outside."
+   },
+   {
+    "question": "Which sentence uses the comma correctly?",
+    "options": [
+     "I bought eggs, milk and bread.",
+     "I bought, eggs milk, and bread.",
+     "I, bought eggs milk and bread.",
+     "I bought eggs milk, and, bread."
+    ],
+    "answer": 0,
+    "explanation": "Commas separate items in a list."
+   },
+   {
+    "question": "Which shows ownership correctly?",
+    "options": [
+     "the dogs bone",
+     "the dog's bone",
+     "the dogs' bone",
+     "the dog is bone"
+    ],
+    "answer": 1,
+    "explanation": "One dog owns the bone, so add 's."
+   },
+   {
+    "question": "Which is correct?",
+    "options": [
+     "Its raining.",
+     "It's raining.",
+     "Its' raining.",
+     "Is raining it."
+    ],
+    "answer": 1,
+    "explanation": "It's is short for it is."
+   },
+   {
+    "question": "Subject-verb agreement: which is correct?",
+    "options": [
+     "The dogs runs.",
+     "The dogs run.",
+     "The dog run.",
+     "The dogs is running."
+    ],
+    "answer": 1,
+    "explanation": "A plural subject takes run."
+   },
+   {
+    "question": "A semicolon can join:",
+    "options": [
+     "Two related complete sentences",
+     "A word and a number",
+     "Any two words",
+     "Only questions"
+    ],
+    "answer": 0,
+    "explanation": "It links closely related independent clauses."
    }
   ],
   "cards": [
@@ -230,6 +340,61 @@
     ],
     "answer": 1,
     "explanation": "Quotes are evidence; the explanation is the analysis."
+   },
+   {
+    "question": "A theme is:",
+    "options": [
+     "The setting",
+     "The big idea or message of a work",
+     "The author’s name",
+     "The number of pages"
+    ],
+    "answer": 1,
+    "explanation": "Themes include ideas such as courage or loss."
+   },
+   {
+    "question": "A symbol is:",
+    "options": [
+     "A thing that stands for a bigger idea",
+     "A type of rhyme",
+     "A character’s name",
+     "The ending"
+    ],
+    "answer": 0,
+    "explanation": "A dove can stand for peace."
+   },
+   {
+    "question": "The point of view in \"I walked home\" is:",
+    "options": [
+     "First person",
+     "Second person",
+     "Third person",
+     "No person"
+    ],
+    "answer": 0,
+    "explanation": "I tells us the narrator is a character."
+   },
+   {
+    "question": "Foreshadowing is:",
+    "options": [
+     "A hint about what will happen later",
+     "The last chapter",
+     "A rhyme",
+     "A summary"
+    ],
+    "answer": 0,
+    "explanation": "It builds expectation."
+   },
+   {
+    "question": "Tone is:",
+    "options": [
+     "The writer’s attitude shown through word choice",
+     "The paper colour",
+     "The title size",
+     "The word count"
+    ],
+    "answer": 0,
+    "explanation": "Tone can be humorous, serious or bitter."
    }
   ],
   "cards": [
@@ -314,6 +479,61 @@
     ],
     "answer": 0,
     "explanation": "A rebuttal shows fairness and strengthens your case."
+   },
+   {
+    "question": "Ethos appeals to:",
+    "options": [
+     "Emotion",
+     "Credibility of the speaker",
+     "Logic",
+     "Rhythm"
+    ],
+    "answer": 1,
+    "explanation": "Ethos builds trust."
+   },
+   {
+    "question": "Pathos appeals to:",
+    "options": [
+     "Emotions",
+     "Statistics",
+     "Authority",
+     "Grammar"
+    ],
+    "answer": 0,
+    "explanation": "Pathos moves feelings."
+   },
+   {
+    "question": "Logos appeals to:",
+    "options": [
+     "Logic and evidence",
+     "Humour",
+     "Fear",
+     "Fame"
+    ],
+    "answer": 0,
+    "explanation": "Logos uses reasons and facts."
+   },
+   {
+    "question": "A counterargument is:",
+    "options": [
+     "An opposing view you address",
+     "A repeated point",
+     "A summary",
+     "A greeting"
+    ],
+    "answer": 0,
+    "explanation": "Answering it strengthens your case."
+   },
+   {
+    "question": "A strong call to action:",
+    "options": [
+     "Tells the reader what to do next",
+     "Ends with a joke only",
+     "Avoids the topic",
+     "Repeats the title"
+    ],
+    "answer": 0,
+    "explanation": "It states a clear step."
    }
   ],
   "cards": [
@@ -398,6 +618,61 @@
     ],
     "answer": 0,
     "explanation": "Credit and verifiability are the core reasons."
+   },
+   {
+    "question": "Plagiarism is:",
+    "options": [
+     "Using someone’s work or ideas without credit",
+     "Quoting with credit",
+     "Paraphrasing with credit",
+     "Making notes"
+    ],
+    "answer": 0,
+    "explanation": "Always credit your sources."
+   },
+   {
+    "question": "A direct quotation needs:",
+    "options": [
+     "Quotation marks and a citation",
+     "Nothing",
+     "Only a title",
+     "A new font"
+    ],
+    "answer": 0,
+    "explanation": "Show it is someone else’s exact words."
+   },
+   {
+    "question": "A reference list shows:",
+    "options": [
+     "Where your information came from",
+     "Your word count",
+     "The story ending",
+     "Spelling errors"
+    ],
+    "answer": 0,
+    "explanation": "It lets readers find the sources."
+   },
+   {
+    "question": "Common knowledge, such as \"Water boils at 100 degrees Celsius at sea level\", usually:",
+    "options": [
+     "Needs a citation every time",
+     "Does not need one",
+     "Must be a quote",
+     "Is plagiarism"
+    ],
+    "answer": 1,
+    "explanation": "Widely known facts typically need no citation."
+   },
+   {
+    "question": "Which detail is NOT normally part of a citation?",
+    "options": [
+     "Author",
+     "Title",
+     "Date",
+     "Your favourite colour"
+    ],
+    "answer": 3,
+    "explanation": "Citations list author, title, date and where it was published."
    }
   ],
   "cards": [

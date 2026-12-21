@@ -1,8 +1,5 @@
 @import "tailwindcss";
 @import "@fontsource-variable/karla/index.css";
-@import "@fontsource-variable/inconsolata/index.css";
-@import "@fontsource/fira-sans/400.css";
-@import "@fontsource/fira-sans/700.css";
 @import "@fontsource/atkinson-hyperlegible/400.css";
 @import "@fontsource/atkinson-hyperlegible/700.css";
 
@@ -24,7 +21,7 @@
   --callout: #f7f6f3;
   --accent: #2383e2;
   --good: #448361;
-  --bad: #c4554d;
+  --bad: #b2403a;
   color-scheme: light;
 }
 
@@ -132,6 +129,7 @@ html[data-size="lg"] {
   --animate-fade-in: fade-in 0.25s ease-out both;
   --animate-pop: pop 0.22s ease-out both;
   --animate-float: float 3.6s ease-in-out infinite;
+  --animate-soft-pulse: soft-pulse 2.4s ease-in-out infinite;
 
   @keyframes fade-up {
     from {
@@ -162,6 +160,16 @@ html[data-size="lg"] {
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  @keyframes soft-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--ink) 18%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 6px color-mix(in oklab, var(--ink) 0%, transparent);
     }
   }
 

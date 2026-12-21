@@ -62,6 +62,61 @@
     ],
     "answer": 1,
     "explanation": "305 has 3 hundreds, no tens and 5 ones. The zero keeps the 3 in the hundreds place."
+   },
+   {
+    "question": "Which number has 5 in the tens place?",
+    "options": [
+     "5,420",
+     "1,052",
+     "1,502",
+     "5,002"
+    ],
+    "answer": 1,
+    "explanation": "In 1,052 the digits are 1 thousand, 0 hundreds, 5 tens, 2 ones."
+   },
+   {
+    "question": "What is 4 hundreds + 7 tens + 3 ones?",
+    "options": [
+     "437",
+     "473",
+     "743",
+     "4,073"
+    ],
+    "answer": 1,
+    "explanation": "400 + 70 + 3 = 473."
+   },
+   {
+    "question": "Which number is smallest?",
+    "options": [
+     "1,090",
+     "1,009",
+     "1,900",
+     "1,099"
+    ],
+    "answer": 1,
+    "explanation": "All start 1, so compare hundreds: 1,009 has 0 hundreds and 0 tens."
+   },
+   {
+    "question": "Count by 10s: 340, 350, 360, __.",
+    "options": [
+     "361",
+     "365",
+     "370",
+     "380"
+    ],
+    "answer": 2,
+    "explanation": "Adding 10 to 360 gives 370."
+   },
+   {
+    "question": "Round 3,482 to the nearest hundred.",
+    "options": [
+     "3,400",
+     "3,500",
+     "3,480",
+     "3,000"
+    ],
+    "answer": 1,
+    "explanation": "The tens digit is 8, which rounds the hundreds up: 3,500."
    }
   ],
   "cards": [
@@ -146,6 +201,61 @@
     ],
     "answer": 1,
     "explanation": "150 - 68 = 82."
+   },
+   {
+    "question": "What is 347 + 256?",
+    "options": [
+     "593",
+     "603",
+     "613",
+     "503"
+    ],
+    "answer": 1,
+    "explanation": "Ones: 13, carry 1. Tens: 4 + 5 + 1 = 10, carry 1. Hundreds: 3 + 2 + 1 = 6. So 603."
+   },
+   {
+    "question": "What is 500 - 237?",
+    "options": [
+     "263",
+     "273",
+     "337",
+     "267"
+    ],
+    "answer": 0,
+    "explanation": "237 + 263 = 500."
+   },
+   {
+    "question": "You have 85 and spend 29. How much is left?",
+    "options": [
+     "46",
+     "56",
+     "66",
+     "114"
+    ],
+    "answer": 1,
+    "explanation": "85 - 29 = 56."
+   },
+   {
+    "question": "Which pair makes 100?",
+    "options": [
+     "64 + 46",
+     "37 + 63",
+     "55 + 55",
+     "28 + 82"
+    ],
+    "answer": 1,
+    "explanation": "37 + 63 = 100."
+   },
+   {
+    "question": "What is 1,000 - 1?",
+    "options": [
+     "1,001",
+     "999",
+     "990",
+     "9,999"
+    ],
+    "answer": 1,
+    "explanation": "One less than 1,000 is 999."
    }
   ],
   "cards": [
@@ -230,6 +340,61 @@
     ],
     "answer": 1,
     "explanation": "24 / 6 = 4."
+   },
+   {
+    "question": "What is 12 x 5?",
+    "options": [
+     "50",
+     "60",
+     "65",
+     "72"
+    ],
+    "answer": 1,
+    "explanation": "10 x 5 = 50 and 2 x 5 = 10, so 60."
+   },
+   {
+    "question": "What is 56 / 7?",
+    "options": [
+     "7",
+     "8",
+     "9",
+     "6"
+    ],
+    "answer": 1,
+    "explanation": "7 x 8 = 56."
+   },
+   {
+    "question": "There are 4 rows of 9 chairs. How many chairs?",
+    "options": [
+     "13",
+     "32",
+     "36",
+     "40"
+    ],
+    "answer": 2,
+    "explanation": "4 x 9 = 36."
+   },
+   {
+    "question": "Which is 6 x 7?",
+    "options": [
+     "36",
+     "42",
+     "48",
+     "49"
+    ],
+    "answer": 1,
+    "explanation": "6 x 7 = 42."
+   },
+   {
+    "question": "What is 100 / 4?",
+    "options": [
+     "20",
+     "25",
+     "40",
+     "50"
+    ],
+    "answer": 1,
+    "explanation": "4 x 25 = 100."
    }
   ],
   "cards": [
@@ -314,6 +479,61 @@
     ],
     "answer": 1,
     "explanation": "Divide top and bottom by 2 to get 3/4."
+   },
+   {
+    "question": "Which fraction is greatest?",
+    "options": [
+     "1/8",
+     "1/3",
+     "1/5",
+     "1/10"
+    ],
+    "answer": 1,
+    "explanation": "With the same top number, the smaller bottom number means bigger pieces."
+   },
+   {
+    "question": "What is 3/4 - 1/4?",
+    "options": [
+     "2/4",
+     "2/0",
+     "4/8",
+     "1/2 of 3"
+    ],
+    "answer": 0,
+    "explanation": "Same denominator: 3 - 1 = 2, so 2/4, which equals 1/2."
+   },
+   {
+    "question": "Which is equal to 2/3?",
+    "options": [
+     "4/6",
+     "3/4",
+     "2/6",
+     "6/4"
+    ],
+    "answer": 0,
+    "explanation": "Double the top and bottom of 2/3 to get 4/6."
+   },
+   {
+    "question": "Three friends share a pizza equally. What fraction does each get?",
+    "options": [
+     "1/2",
+     "1/3",
+     "3/1",
+     "1/4"
+    ],
+    "answer": 1,
+    "explanation": "The pizza is cut into 3 equal parts."
+   },
+   {
+    "question": "Which fraction is the same as 1 whole?",
+    "options": [
+     "5/5",
+     "1/5",
+     "5/1 of 5",
+     "0/5"
+    ],
+    "answer": 0,
+    "explanation": "When the top and bottom match, you have a whole."
    }
   ],
   "cards": [
@@ -398,6 +618,61 @@
     ],
     "answer": 1,
     "explanation": "3 x 7 = 21 days."
+   },
+   {
+    "question": "How many days are in 2 weeks?",
+    "options": [
+     "10",
+     "12",
+     "14",
+     "21"
+    ],
+    "answer": 2,
+    "explanation": "2 x 7 = 14."
+   },
+   {
+    "question": "A bus leaves at 2:50 and arrives at 3:35. How long is the trip?",
+    "options": [
+     "35 minutes",
+     "45 minutes",
+     "55 minutes",
+     "1 hour"
+    ],
+    "answer": 1,
+    "explanation": "2:50 to 3:00 is 10 minutes, then 35 more: 45 minutes."
+   },
+   {
+    "question": "You buy 3 pens at 15 each. What is the cost?",
+    "options": [
+     "18",
+     "30",
+     "45",
+     "60"
+    ],
+    "answer": 2,
+    "explanation": "3 x 15 = 45."
+   },
+   {
+    "question": "How many seconds are in 2 minutes?",
+    "options": [
+     "60",
+     "100",
+     "120",
+     "200"
+    ],
+    "answer": 2,
+    "explanation": "2 x 60 = 120."
+   },
+   {
+    "question": "What is half of 90 minutes?",
+    "options": [
+     "30 minutes",
+     "40 minutes",
+     "45 minutes",
+     "50 minutes"
+    ],
+    "answer": 2,
+    "explanation": "90 / 2 = 45."
    }
   ],
   "cards": [

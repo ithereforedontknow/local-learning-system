@@ -62,6 +62,61 @@
     ],
     "answer": 1,
     "explanation": "A summary is short and uses your own words."
+   },
+   {
+    "question": "The main idea of a paragraph is:",
+    "options": [
+     "The first word",
+     "The most important point it makes",
+     "The longest sentence",
+     "The title"
+    ],
+    "answer": 1,
+    "explanation": "Everything else in the paragraph supports it."
+   },
+   {
+    "question": "Supporting details:",
+    "options": [
+     "Explain or prove the main idea",
+     "Change the topic",
+     "Are always numbers",
+     "Come only at the end"
+    ],
+    "answer": 0,
+    "explanation": "They give examples, facts and reasons."
+   },
+   {
+    "question": "Where is the main idea often found?",
+    "options": [
+     "Only in the last word",
+     "In a topic sentence, often first",
+     "Never stated",
+     "In the page number"
+    ],
+    "answer": 1,
+    "explanation": "A topic sentence often opens a paragraph, though not always."
+   },
+   {
+    "question": "Which would NOT be a good title for a text about how bees make honey?",
+    "options": [
+     "How Bees Make Honey",
+     "The Honey Process",
+     "My Favourite Football Team",
+     "From Flower to Honey"
+    ],
+    "answer": 2,
+    "explanation": "A title should match the main idea."
+   },
+   {
+    "question": "A summary should:",
+    "options": [
+     "Copy every sentence",
+     "Give the main ideas in fewer words",
+     "Add your opinion",
+     "Include every detail"
+    ],
+    "answer": 1,
+    "explanation": "A summary is short and keeps the key points."
    }
   ],
   "cards": [
@@ -146,6 +201,61 @@
     ],
     "answer": 2,
     "explanation": "She replaces the noun Maria."
+   },
+   {
+    "question": "In \"She quickly ran home\", what does \"quickly\" modify?",
+    "options": [
+     "She",
+     "ran",
+     "home",
+     "nothing"
+    ],
+    "answer": 1,
+    "explanation": "An adverb tells how, and here it describes the verb ran."
+   },
+   {
+    "question": "Which word is a conjunction?",
+    "options": [
+     "but",
+     "under",
+     "happy",
+     "run"
+    ],
+    "answer": 0,
+    "explanation": "But joins words or clauses."
+   },
+   {
+    "question": "Which is a preposition in \"The book is on the table\"?",
+    "options": [
+     "book",
+     "is",
+     "on",
+     "table"
+    ],
+    "answer": 2,
+    "explanation": "On shows the relationship in place between book and table."
+   },
+   {
+    "question": "Pronouns replace:",
+    "options": [
+     "Verbs",
+     "Nouns",
+     "Adverbs",
+     "Punctuation"
+    ],
+    "answer": 1,
+    "explanation": "He, she and they stand in for nouns."
+   },
+   {
+    "question": "Which word is an interjection?",
+    "options": [
+     "Wow!",
+     "Because",
+     "Table",
+     "Slowly"
+    ],
+    "answer": 0,
+    "explanation": "Interjections express sudden feeling."
    }
   ],
   "cards": [
@@ -230,6 +340,61 @@
     ],
     "answer": 0,
     "explanation": "It wraps up the paragraph's idea. The others are off-topic or belong at the beginning."
+   },
+   {
+    "question": "A strong paragraph usually starts with:",
+    "options": [
+     "A concluding sentence",
+     "A topic sentence",
+     "A quotation only",
+     "A question mark"
+    ],
+    "answer": 1,
+    "explanation": "The topic sentence states the point."
+   },
+   {
+    "question": "A transition word helps:",
+    "options": [
+     "Hide the point",
+     "Connect ideas smoothly",
+     "Make writing longer",
+     "Replace nouns"
+    ],
+    "answer": 1,
+    "explanation": "Words like however, next and for example guide the reader."
+   },
+   {
+    "question": "Which sentence does NOT belong in a paragraph about healthy breakfasts?",
+    "options": [
+     "Eggs give protein.",
+     "Fruit adds vitamins.",
+     "My cousin owns a red bicycle.",
+     "Oats keep you full."
+    ],
+    "answer": 2,
+    "explanation": "It is off topic."
+   },
+   {
+    "question": "How many main ideas should one paragraph have?",
+    "options": [
+     "One",
+     "Five",
+     "As many as possible",
+     "None"
+    ],
+    "answer": 0,
+    "explanation": "One main idea per paragraph keeps writing clear."
+   },
+   {
+    "question": "You should start a new paragraph when:",
+    "options": [
+     "Every sentence",
+     "You move to a new main idea",
+     "You use a comma",
+     "You run out of ink"
+    ],
+    "answer": 1,
+    "explanation": "A shift in topic is a signal for a new paragraph."
    }
   ],
   "cards": [
@@ -314,6 +479,61 @@
     ],
     "answer": 0,
     "explanation": "The phrase's meaning, heavy rain, is different from its words."
+   },
+   {
+    "question": "\"The classroom was a zoo\" is a:",
+    "options": [
+     "Simile",
+     "Metaphor",
+     "Hyperbole",
+     "Fact"
+    ],
+    "answer": 1,
+    "explanation": "It says one thing is another, without like or as."
+   },
+   {
+    "question": "\"Her smile was as bright as the sun\" is a:",
+    "options": [
+     "Metaphor",
+     "Simile",
+     "Personification",
+     "Idiom"
+    ],
+    "answer": 1,
+    "explanation": "It compares using as."
+   },
+   {
+    "question": "\"The wind whispered through the trees\" is:",
+    "options": [
+     "Personification",
+     "Simile",
+     "Literal",
+     "Alliteration only"
+    ],
+    "answer": 0,
+    "explanation": "The wind is given a human action."
+   },
+   {
+    "question": "\"I have told you a million times\" is:",
+    "options": [
+     "Hyperbole",
+     "Literal fact",
+     "Simile",
+     "Rhyme"
+    ],
+    "answer": 0,
+    "explanation": "Hyperbole is deliberate exaggeration."
+   },
+   {
+    "question": "\"It is raining cats and dogs\" is an:",
+    "options": [
+     "Idiom",
+     "Literal statement",
+     "Alliteration",
+     "Understatement"
+    ],
+    "answer": 0,
+    "explanation": "The meaning, heavy rain, is not the literal words."
    }
   ],
   "cards": [
@@ -398,6 +618,61 @@
     ],
     "answer": 0,
     "explanation": "Agreement between reliable sources builds confidence."
+   },
+   {
+    "question": "Which source is usually most reliable for facts?",
+    "options": [
+     "An anonymous post",
+     "A published encyclopedia or expert organisation",
+     "A rumour",
+     "An advertisement"
+    ],
+    "answer": 1,
+    "explanation": "Check who wrote it and whether they are credible."
+   },
+   {
+    "question": "Paraphrasing means:",
+    "options": [
+     "Copying exactly",
+     "Restating ideas in your own words",
+     "Deleting the source",
+     "Translating only"
+    ],
+    "answer": 1,
+    "explanation": "You still credit the source."
+   },
+   {
+    "question": "A good search keyword is:",
+    "options": [
+     "A vague word",
+     "A specific key term for your topic",
+     "A full paragraph",
+     "An emoji"
+    ],
+    "answer": 1,
+    "explanation": "Specific terms give better results."
+   },
+   {
+    "question": "Why compare more than one source?",
+    "options": [
+     "To make notes longer",
+     "To check that facts agree",
+     "To avoid reading",
+     "To copy more"
+    ],
+    "answer": 1,
+    "explanation": "Agreement across good sources builds confidence."
+   },
+   {
+    "question": "Taking notes works best when you:",
+    "options": [
+     "Copy whole pages",
+     "Write short key points and the source",
+     "Write nothing",
+     "Only highlight"
+    ],
+    "answer": 1,
+    "explanation": "Short notes in your own words, with the source, help later."
    }
   ],
   "cards": [

@@ -1,39 +1,22 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { PROVIDERS } from '../lib/ai'
 import { applyFont } from '../lib/fonts'
 import { dayKey } from '../lib/progress'
-import { discordAdapter, mergeData, UnauthorizedError } from '../lib/sync'
 import { get, set } from '../lib/storage'
-import type { AISettings, AppState, Prefs, SyncData, View } from '../types'
-
-export type SyncStatus =
-  | { kind: 'idle' }
-  | { kind: 'syncing' }
-  | { kind: 'ok'; at: number }
-  | { kind: 'error'; message: string }
+import type { AISettings, AppState, Prefs, View } from '../types'
 
 interface AppCtx {
   state: AppState
   ready: boolean
   view: View
   go: (v: View) => void
-  /** Change synced progress or profile data. Stamps updatedAt. */
+  /** Change progress or profile data. Stamps updatedAt. */
   update: (fn: (s: AppState) => AppState) => void
   setPrefs: (p: Partial<Prefs>) => void
-  /** Change device-only AI settings. Never synced. */
+  /** Change AI settings. */
   setAi: (ai: AISettings) => void
   replaceAll: (s: AppState) => void
-  sync: {
-    configured: boolean
-    user: string | null
-    status: SyncStatus
-    signIn: () => void
-    signOut: () => void
-    syncNow: () => void
-  }
 }
-
-const adapter = discordAdapter
 
 export function defaultAi(): AISettings {
   return {
@@ -65,16 +48,10 @@ function initialState(): AppState {
     streak: { count: 0, lastDay: '' },
     cards: {},
     daily: { day: dayKey(), topics: 0, minutes: 0 },
+    lastBackup: 0,
+    hints: {},
     updatedAt: 0,
   }
-}
-
-function toSync(s: AppState): SyncData {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { ai, ...rest } = s
-  // library cards belong to files that stay on this device, so their review state stays here too
-  const cards = Object.fromEntries(Object.entries(rest.cards).filter(([id]) => !id.startsWith('lib:')))
-  return { ...rest, cards }
 }
 
 /** Merge whatever was saved by an older version over the defaults. */
@@ -82,6 +59,7 @@ function hydrate(saved: Partial<AppState> & { theme?: string }): AppState {
   const base = initialState()
   const prefs = { ...base.prefs, ...(saved.prefs ?? {}) }
   if (!saved.prefs && saved.theme) prefs.theme = saved.theme === 'dark' ? 'night' : 'paper'
+  if (prefs.font !== 'karla' && prefs.font !== 'serif' && prefs.font !== 'atkinson') prefs.font = 'karla'
   const ai = { ...base.ai, ...(saved.ai ?? {}) }
   if (ai.model === PROVIDERS[ai.provider]?.defaultModel) ai.model = ''
   return {
@@ -91,6 +69,8 @@ function hydrate(saved: Partial<AppState> & { theme?: string }): AppState {
     streak: saved.streak ?? base.streak,
     cards: saved.cards ?? {},
     daily: saved.daily ?? base.daily,
+    lastBackup: saved.lastBackup ?? 0,
+    hints: saved.hints ?? {},
     updatedAt: saved.updatedAt ?? 0,
     prefs,
     ai,
@@ -151,16 +131,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState>(initialState)
   const [ready, setReady] = useState(false)
   const [view, setView] = useState<View>(parseHash)
-  const [user, setUser] = useState<string | null>(() => adapter.session()?.user ?? null)
-  const [status, setStatus] = useState<SyncStatus>({ kind: 'idle' })
-
-  const stateRef = useRef(state)
-  const lastPushed = useRef(0)
-  const lastSync = useRef(0)
-
-  useEffect(() => {
-    stateRef.current = state
-  }, [state])
 
   /* load */
   useEffect(() => {
@@ -183,6 +153,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const t = setTimeout(() => void set('state', state).catch(() => undefined), 250)
     return () => clearTimeout(t)
   }, [state, ready])
+
+  /* ask the browser not to clear our data when it is short on space (it may say no) */
+  const hasProfile = !!state.profile
+  useEffect(() => {
+    if (ready && hasProfile) void navigator.storage?.persist?.().catch(() => undefined)
+  }, [ready, hasProfile])
 
   /* appearance */
   const { theme, font, textSize } = state.prefs
@@ -217,65 +193,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setAi = useCallback((ai: AISettings) => setState((s) => ({ ...s, ai })), [])
   const replaceAll = useCallback((s: AppState) => setState({ ...s, updatedAt: Date.now() }), [])
 
-  /* ---------- sync ---------- */
-
-  const onSyncError = useCallback((e: unknown) => {
-    if (e instanceof UnauthorizedError) {
-      adapter.signOut()
-      setUser(null)
-    }
-    setStatus({ kind: 'error', message: e instanceof Error ? e.message : String(e) })
-  }, [])
-
-  const syncNow = useCallback(async () => {
-    if (!adapter.session()) return
-    setStatus({ kind: 'syncing' })
-    try {
-      const local = toSync(stateRef.current)
-      const remote = await adapter.pull()
-      const merged = remote ? mergeData(local, remote) : local
-      lastPushed.current = merged.updatedAt
-      setState((s) => ({ ...s, ...merged, updatedAt: Math.max(s.updatedAt, merged.updatedAt) }))
-      await adapter.push(merged)
-      lastSync.current = Date.now()
-      setStatus({ kind: 'ok', at: lastSync.current })
-    } catch (e) {
-      onSyncError(e)
-    }
-  }, [onSyncError])
-
-  // pull + merge on startup / after sign-in
-  useEffect(() => {
-    if (ready && user) void syncNow()
-  }, [ready, user, syncNow])
-
-  // pull again when the tab regains focus (throttled)
-  useEffect(() => {
-    if (!user) return
-    const onFocus = () => {
-      if (Date.now() - lastSync.current > 30_000) void syncNow()
-    }
-    window.addEventListener('focus', onFocus)
-    return () => window.removeEventListener('focus', onFocus)
-  }, [user, syncNow])
-
-  // push local edits shortly after they happen
-  useEffect(() => {
-    if (!ready || !user || state.updatedAt <= lastPushed.current) return
-    const t = setTimeout(async () => {
-      try {
-        const data = toSync(stateRef.current)
-        await adapter.push(data)
-        lastPushed.current = data.updatedAt
-        lastSync.current = Date.now()
-        setStatus({ kind: 'ok', at: lastSync.current })
-      } catch (e) {
-        onSyncError(e)
-      }
-    }, 1500)
-    return () => clearTimeout(t)
-  }, [state.updatedAt, ready, user, onSyncError])
-
   const value: AppCtx = {
     state,
     ready,
@@ -285,18 +202,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setPrefs,
     setAi,
     replaceAll,
-    sync: {
-      configured: adapter.configured,
-      user,
-      status,
-      signIn: () => adapter.signIn(),
-      signOut: () => {
-        adapter.signOut()
-        setUser(null)
-        setStatus({ kind: 'idle' })
-      },
-      syncNow: () => void syncNow(),
-    },
   }
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

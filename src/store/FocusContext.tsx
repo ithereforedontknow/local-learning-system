@@ -25,7 +25,7 @@ interface FocusCtx {
   setFocusMode: (v: boolean) => void
 }
 
-const KEY = 'reel.timer'
+const KEY = 'lumen.timer'
 const Ctx = createContext<FocusCtx | null>(null)
 
 export function useFocus(): FocusCtx {

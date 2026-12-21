@@ -64,8 +64,6 @@ export const PROVIDERS: Record<ProviderId, ProviderInfo> = {
   },
 }
 
-/** Shown by default. Local models live under Advanced because they need extra setup. */
-export const MAIN_PROVIDERS: ProviderId[] = ['gemini', 'anthropic', 'openai']
 export const PROVIDER_ORDER: ProviderId[] = ['gemini', 'anthropic', 'openai', 'ollama']
 
 /** True when the tutor is switched on and has what it needs to answer. */

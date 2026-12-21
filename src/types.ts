@@ -25,7 +25,7 @@ export interface Topic {
 /* ---------- preferences ---------- */
 
 export type ThemeId = 'paper' | 'sepia' | 'latte' | 'night' | 'mocha' | 'nord'
-export type FontId = 'karla' | 'fira' | 'karla-inconsolata' | 'serif' | 'atkinson'
+export type FontId = 'karla' | 'serif' | 'atkinson'
 
 export interface Prefs {
   theme: ThemeId
@@ -98,11 +98,12 @@ export interface AppState {
   streak: Streak
   cards: Record<string, CardState>
   daily: Daily
+  /** When the learner last exported a backup (ms), 0 if never. */
+  lastBackup: number
+  /** Small one-time hints the learner has already seen or dismissed. */
+  hints: Record<string, true>
   updatedAt: number
 }
-
-/** Everything that is allowed to leave the device. Notes, the AI key and lesson text never do. */
-export type SyncData = Omit<AppState, 'ai'>
 
 /* ---------- bundled content ---------- */
 

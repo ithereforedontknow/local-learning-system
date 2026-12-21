@@ -53,8 +53,11 @@ export function shuffleMcq(q: QuizMcq): QuizMcq {
   return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) }
 }
 
+/** Each topic keeps a bigger bank of questions; every attempt draws a fresh set from it. */
+export const QUIZ_LENGTH = 5
+
 export function quizFor(content: TopicContent): QuizMcq[] {
-  return shuffle(content.quiz.map(shuffleMcq))
+  return shuffle(content.quiz).slice(0, QUIZ_LENGTH).map(shuffleMcq)
 }
 
 /* ---------- placement test, built from the quiz bank ---------- */
@@ -64,8 +67,8 @@ export async function buildPlacement(subjectId: string): Promise<PlacementQuesti
   for (const stage of STAGE_IDS) {
     const content = await loadStage(subjectId, stage)
     if (!content) continue
-    // two questions per stage, from two different topics where possible
-    const picks = shuffle(Object.values(content).filter((t) => t.quiz.length > 0)).slice(0, 2)
+    // three questions per stage, from three different topics where possible
+    const picks = shuffle(Object.values(content).filter((t) => t.quiz.length > 0)).slice(0, 3)
     for (const t of picks) {
       const q = shuffle(t.quiz)[0]
       out.push({ ...shuffleMcq(q), stage })
