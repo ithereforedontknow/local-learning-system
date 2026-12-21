@@ -11,7 +11,13 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       // Precache the app shell, fonts and every lesson file so it all works offline.
-      workbox: { globPatterns: ['**/*.{js,css,html,json,svg,png,woff,woff2}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,mjs,css,html,json,svg,png,woff,woff2}'],
+        // the OCR engine is big, so it is cached the first time it is used instead
+        globIgnores: ['ocr/**'],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        runtimeCaching: [{ urlPattern: ({ url }) => url.pathname.includes('/ocr/'), handler: 'CacheFirst', options: { cacheName: 'ocr', expiration: { maxEntries: 8 } } }],
+      },
       manifest: {
         name: 'Reel',
         short_name: 'Reel',

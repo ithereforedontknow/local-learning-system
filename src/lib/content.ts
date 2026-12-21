@@ -1,4 +1,5 @@
 import { STAGE_IDS, getSubject, getTopic } from '../data/curriculum'
+import { listSets } from './library'
 import type { PlacementQuestion, QuizMcq, StageContent, StageId, Topic, TopicContent } from '../types'
 
 /*
@@ -96,6 +97,12 @@ export interface LoadedCard {
 export const cardId = (topicId: string, n: number) => `${topicId}#${n}`
 
 export async function loadCard(id: string): Promise<LoadedCard | null> {
+  if (id.startsWith('lib:')) {
+    const [setId, n] = id.slice(4).split('#')
+    const set = (await listSets()).find((s) => s.id === setId)
+    const card = set?.cards[Number(n)]
+    return set && card ? { id, front: card.front, back: card.back, topicTitle: set.title, subjectName: 'Your library' } : null
+  }
   const [topicId, n] = id.split('#')
   const [subjectId] = topicId.split(':')
   const topic = getTopic(subjectId, topicId)

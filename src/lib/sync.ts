@@ -40,7 +40,7 @@ export interface SyncAdapter {
   push(data: SyncData): Promise<void>
 }
 
-const SESSION_KEY = 'reel.sync.session'
+const SESSION_KEY = 'lumen.sync.session'
 const API = (import.meta.env?.VITE_SYNC_API_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 
 function readSession(): Session | null {
@@ -153,6 +153,7 @@ export function mergeData(a: SyncData, b: SyncData): SyncData {
 
   const cards: Record<string, CardState> = { ...a.cards }
   for (const [id, c] of Object.entries(b.cards ?? {})) {
+    if (id.startsWith('lib:')) continue
     if (!cards[id] || c.at > cards[id].at) cards[id] = c
   }
 

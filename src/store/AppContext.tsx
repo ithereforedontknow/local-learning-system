@@ -72,7 +72,9 @@ function initialState(): AppState {
 function toSync(s: AppState): SyncData {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { ai, ...rest } = s
-  return rest
+  // library cards belong to files that stay on this device, so their review state stays here too
+  const cards = Object.fromEntries(Object.entries(rest.cards).filter(([id]) => !id.startsWith('lib:')))
+  return { ...rest, cards }
 }
 
 /** Merge whatever was saved by an older version over the defaults. */
@@ -104,6 +106,9 @@ function parseHash(): View {
   if (p[0] === 'placement' && p[1]) return { name: 'placement', subjectId: p[1] }
   if (p[0] === 'review') return { name: 'review' }
   if (p[0] === 'notes') return { name: 'notes' }
+  if (p[0] === 'library' && p[1] === 'doc' && p[2]) return { name: 'doc', id: p[2] }
+  if (p[0] === 'library' && p[1] === 'set' && p[2]) return { name: 'set', id: p[2] }
+  if (p[0] === 'library') return { name: 'library' }
   if (p[0] === 'settings') return { name: 'settings' }
   return { name: 'home' }
 }
@@ -121,6 +126,12 @@ function toHash(v: View): string {
       return '#/review'
     case 'notes':
       return '#/notes'
+    case 'library':
+      return '#/library'
+    case 'doc':
+      return `#/library/doc/${e(v.id)}`
+    case 'set':
+      return `#/library/set/${e(v.id)}`
     case 'settings':
       return '#/settings'
     default:

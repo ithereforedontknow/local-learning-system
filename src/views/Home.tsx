@@ -1,4 +1,4 @@
-import { ArrowRight, Flame, Layers, Plus } from 'lucide-react'
+import { ArrowRight, Flame, Layers, Library, Plus } from 'lucide-react'
 import { subjectIcon } from '../components/icons'
 import { Button, Notice, PageTitle, ProgressBar } from '../components/ui'
 import { SUBJECTS, stageLabel } from '../data/curriculum'
@@ -149,6 +149,20 @@ export function Home() {
           </div>
         </section>
       )}
+
+      <section className="mb-12">
+        <button
+          onClick={() => go({ name: 'library' })}
+          className="flex w-full cursor-pointer items-center gap-3 rounded-md border border-line p-4 text-left transition-colors hover:bg-hover"
+        >
+          <Library className="h-5 w-5 shrink-0 text-muted" />
+          <span className="flex-1">
+            <span className="block font-head font-bold">Your library</span>
+            <span className="text-sm text-muted">Add your own PDFs or notes and turn them into quizzes and review cards.</span>
+          </span>
+          <ArrowRight className="h-4 w-4 text-muted" />
+        </button>
+      </section>
 
       {soon.length > 0 && (
         <section>

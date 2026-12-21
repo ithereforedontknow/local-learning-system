@@ -1,4 +1,4 @@
-import { Cloud, Home, Layers, Search, StickyNote, Settings } from 'lucide-react'
+import { Cloud, Home, Layers, Library, Search, StickyNote, Settings } from 'lucide-react'
 import { SUBJECTS } from '../data/curriculum'
 import { dueCardIds, levelInfo, subjectXp } from '../lib/progress'
 import { useApp } from '../store/AppContext'
@@ -45,6 +45,9 @@ export function Sidebar() {
         </button>
         <button className={row(view.name === 'notes')} onClick={() => nav({ name: 'notes' })}>
           <StickyNote className="h-4 w-4 text-muted" /> Notes
+        </button>
+        <button className={row(view.name === 'library' || view.name === 'doc' || view.name === 'set')} onClick={() => nav({ name: 'library' })}>
+          <Library className="h-4 w-4 text-muted" /> Your library
         </button>
 
         <div className="mb-1 mt-5 px-2.5 font-head text-xs font-bold uppercase tracking-wide text-muted">Subjects</div>

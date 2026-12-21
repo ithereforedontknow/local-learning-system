@@ -144,4 +144,7 @@ export type View =
   | { name: 'placement'; subjectId: string }
   | { name: 'review' }
   | { name: 'notes' }
+  | { name: 'library' }
+  | { name: 'doc'; id: string }
+  | { name: 'set'; id: string }
   | { name: 'settings' }
