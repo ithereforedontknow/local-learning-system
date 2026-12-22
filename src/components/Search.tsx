@@ -51,6 +51,7 @@ interface Action {
 /** Things you can do in the app, found by describing them in your own words. */
 const ACTIONS: Action[] = [
   { title: 'Review flashcards', detail: 'Cards that are due today', keys: 'review flashcards cards due spaced repeat practice memory remember', Icon: Layers, to: { name: 'review' } },
+  { title: 'Practice my mistakes', detail: 'Questions you got wrong', keys: 'mistakes wrong errors incorrect missed fix practice weak', Icon: Target, to: { name: 'mistakes' } },
   { title: 'Your notes', detail: 'Everything you wrote on topics', keys: 'notes write notebook jot', Icon: StickyNote, to: { name: 'notes' } },
   { title: 'Your library', detail: 'Add a PDF or paste text for quizzes and cards', keys: 'library pdf upload textbook book import scan own file paste text document ocr', Icon: Library, to: { name: 'library' } },
   { title: 'Change theme or font', detail: 'Settings: colours, dark mode, reading font', keys: 'theme dark night light mode colour color font text size width appearance look nord mocha sepia', Icon: Palette, to: { name: 'settings' } },

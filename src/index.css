@@ -125,9 +125,9 @@ html[data-size="lg"] {
 }
 
 @theme {
-  --animate-fade-up: fade-up 0.35s ease-out both;
-  --animate-fade-in: fade-in 0.25s ease-out both;
-  --animate-pop: pop 0.22s ease-out both;
+  --animate-fade-up: fade-up 0.35s ease-out backwards;
+  --animate-fade-in: fade-in 0.25s ease-out backwards;
+  --animate-pop: pop 0.22s ease-out backwards;
   --animate-float: float 3.6s ease-in-out infinite;
   --animate-soft-pulse: soft-pulse 2.4s ease-in-out infinite;
 
@@ -223,4 +223,19 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* Scrolling and touch feel */
+html {
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+select,
+summary,
+[role='button'] {
+  touch-action: manipulation;
 }

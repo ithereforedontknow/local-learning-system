@@ -68,7 +68,7 @@ export function SubjectView({ subjectId }: { subjectId: string }) {
   }
 
   const topics = topicsFor(subjectId)
-  const { level, into, size } = levelInfo(subjectXp(sp))
+  const { level, into, size } = levelInfo(subjectXp(sp), state.prefs.xpPerLevel)
   const next = nextTopic(subjectId, sp)
   const startIdx = STAGE_IDS.indexOf(sp.startStage)
 

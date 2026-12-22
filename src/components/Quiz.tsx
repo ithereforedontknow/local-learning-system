@@ -4,7 +4,7 @@ import type { QuizMcq } from '../types'
 import { Button, ProgressBar } from './ui'
 
 /** One multiple-choice question at a time, with an explanation after each answer. */
-export function Quiz({ questions, onDone }: { questions: QuizMcq[]; onDone: (score: number) => void }) {
+export function Quiz({ questions, onDone, onAnswer }: { questions: QuizMcq[]; onDone: (score: number) => void; onAnswer?: (q: QuizMcq, correct: boolean) => void }) {
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [checked, setChecked] = useState(false)
@@ -17,6 +17,7 @@ export function Quiz({ questions, onDone }: { questions: QuizMcq[]; onDone: (sco
     if (picked === null) return
     setChecked(true)
     if (picked === q.answer) setCorrect((c) => c + 1)
+    onAnswer?.(q, picked === q.answer)
   }
 
   const next = () => {

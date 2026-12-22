@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, Layers, Trash2 } from 'lucide-react'
 import { Quiz } from '../components/Quiz'
+import { recordAnswer } from '../lib/mistakes'
 import { Button, PageTitle, Spinner } from '../components/ui'
 import { shuffle, shuffleMcq } from '../lib/content'
 import { listSets, removeSet, type PracticeSet } from '../lib/library'
@@ -48,6 +49,7 @@ export function SetView({ id }: { id: string }) {
         {back}
         <Quiz
           questions={questions}
+          onAnswer={(q, ok) => update((s) => recordAnswer(s, `lib:${set.id}`, set.title, q, ok))}
           onDone={(s) => {
             setScore(s)
             setPhase('done')

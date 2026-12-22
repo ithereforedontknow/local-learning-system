@@ -3,6 +3,8 @@ import type { AppState, Daily, StageId, Streak, SubjectProgress, Topic, TopicPro
 
 export const PASS_MARK = 0.7
 export const XP_PER_LEVEL = 100
+export const PASS_MARKS = [0.6, 0.7, 1]
+export const XP_SIZES = [50, 100, 150]
 /** Days until a card is due again, by Leitner box 1..5. */
 export const INTERVALS = [1, 3, 7, 14, 30]
 
@@ -14,8 +16,8 @@ export function subjectXp(sp: SubjectProgress): number {
   return Object.values(sp.topics).reduce((n, t) => n + t.xpEarned, 0)
 }
 
-export function levelInfo(xp: number) {
-  return { level: Math.floor(xp / XP_PER_LEVEL) + 1, into: xp % XP_PER_LEVEL, size: XP_PER_LEVEL }
+export function levelInfo(xp: number, size = XP_PER_LEVEL) {
+  return { level: Math.floor(xp / size) + 1, into: xp % size, size }
 }
 
 /** 20 XP for a bare pass, up to 50 for a perfect score. Awarded once per topic. */
@@ -142,7 +144,7 @@ export function recordResult(state: AppState, subjectId: string, topicId: string
   const sp = state.subjects[subjectId]
   if (!sp) return { state, xp: 0, passed: false, newCards: 0 }
   const prev = sp.topics[topicId]
-  const passed = score >= PASS_MARK
+  const passed = score >= state.prefs.passMark - 1e-9
   const firstPass = passed && prev?.status !== 'done'
   const xp = firstPass ? xpForScore(score) : 0
   const now = Date.now()

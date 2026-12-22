@@ -14,6 +14,7 @@ export function Dock() {
   const items: Item[] = [
     { label: 'Home', Icon: Home, to: { name: 'home' } },
     { label: 'Review', Icon: Layers, to: { name: 'review' }, badge: due },
+    { label: 'Search', Icon: Search, to: { name: 'search' } },
     { label: 'Notes', Icon: StickyNote, to: { name: 'notes' } },
     { label: 'Settings', Icon: Settings, to: { name: 'settings' } },
   ]
@@ -27,14 +28,14 @@ export function Dock() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-3 bottom-3 z-40 flex items-center gap-2 md:hidden"
+      className="fixed inset-x-3 bottom-3 z-40 md:hidden"
       style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <div className="relative grid flex-1 grid-cols-4 rounded-2xl border border-line bg-paper/95 p-1.5 shadow-lg backdrop-blur">
+      <div className="relative grid grid-cols-5 rounded-2xl border border-line bg-paper p-1.5 shadow-lg">
         {/* the sliding highlight */}
         <span
           aria-hidden
-          className="absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/4)] rounded-lg bg-hover transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.34,1.35,0.64,1)]"
+          className="absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/5)] rounded-lg bg-hover transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.34,1.35,0.64,1)]"
           style={{ transform: `translateX(${last.current * 100}%)`, opacity: active >= 0 ? 1 : 0 }}
         />
         {items.map(({ label, Icon, to, badge }, i) => (
@@ -54,16 +55,6 @@ export function Dock() {
           </button>
         ))}
       </div>
-      <button
-        onClick={() => go({ name: 'search' })}
-        aria-label="Search"
-        aria-current={view.name === 'search' ? 'page' : undefined}
-        className={`flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line shadow-lg backdrop-blur transition-colors duration-200 ${
-          view.name === 'search' ? 'bg-ink text-paper' : 'bg-paper/95 text-ink'
-        }`}
-      >
-        <Search className="h-5 w-5" />
-      </button>
     </nav>
   )
 }

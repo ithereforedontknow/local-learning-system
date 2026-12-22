@@ -225,8 +225,26 @@ export function Settings() {
             {num('dailyGoal', [0, 1, 2, 3, 4, 5], ' topics')}
           </label>
         </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block text-sm">
+            <span className="mb-1 block text-muted">To pass a topic quiz</span>
+            <select className={field} value={prefs.passMark} onChange={(e) => setPrefs({ passMark: Number(e.target.value) })}>
+              <option value={0.6} className="bg-paper">Gentle: 3 of 5 right</option>
+              <option value={0.7} className="bg-paper">Standard: 4 of 5 right</option>
+              <option value={1} className="bg-paper">Strict: all 5 right</option>
+            </select>
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1 block text-muted">Level up every</span>
+            <select className={field} value={prefs.xpPerLevel} onChange={(e) => setPrefs({ xpPerLevel: Number(e.target.value) })}>
+              <option value={50} className="bg-paper">50 XP: fast (about 1 to 2 topics)</option>
+              <option value={100} className="bg-paper">100 XP: standard (about 3 topics)</option>
+              <option value={150} className="bg-paper">150 XP: slow (about 4 topics)</option>
+            </select>
+          </label>
+        </div>
         <p className="text-sm text-muted">
-          The timer is the small button at the bottom of the screen. A finished focus session counts toward your focused minutes for today.
+          Topics you already passed stay passed if you change these. A topic quiz asks 5 questions. The timer is the small button near the bottom of the screen. A finished focus session counts toward your focused minutes for today.
         </p>
         <label className="block text-sm">
           <span className="mb-1 block text-muted">Name</span>

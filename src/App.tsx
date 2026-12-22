@@ -7,6 +7,7 @@ import { AppProvider, useApp } from './store/AppContext'
 import { FocusProvider, useFocus } from './store/FocusContext'
 import { TutorProvider } from './store/TutorContext'
 import { Home } from './views/Home'
+import { Mistakes } from './views/Mistakes'
 import { NotesView } from './views/NotesView'
 import { Library } from './views/Library'
 import { DocView } from './views/DocView'
@@ -38,7 +39,7 @@ function Shell() {
   const key = viewKey(view)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [key])
 
   if (!ready) return null
@@ -47,7 +48,7 @@ function Shell() {
   const width = state.prefs.width === 'wide' ? 'max-w-4xl' : 'max-w-2xl'
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-dvh">
       {!focusMode && <Sidebar />}
       <main className="min-w-0 flex-1">
         <div key={key} className={`mx-auto ${width} animate-fade-up px-5 pb-32 pt-10 md:px-10 md:py-14`}>
@@ -57,6 +58,7 @@ function Shell() {
           {view.name === 'placement' && <Placement subjectId={view.subjectId} />}
           {view.name === 'review' && <Review />}
           {view.name === 'notes' && <NotesView />}
+          {view.name === 'mistakes' && <Mistakes />}
           {view.name === 'library' && <Library />}
           {view.name === 'doc' && <DocView key={view.id} id={view.id} />}
           {view.name === 'set' && <SetView key={view.id} id={view.id} />}

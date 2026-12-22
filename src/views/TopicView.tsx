@@ -13,7 +13,8 @@ import { accentFor } from '../lib/accent'
 import { Markdown } from '../lib/markdown'
 import { hasProblems } from '../lib/problems'
 import { appendNote } from '../lib/notes'
-import { isUnlocked, levelInfo, nextTopic, PASS_MARK, recordResult, subjectXp } from '../lib/progress'
+import { recordAnswer } from '../lib/mistakes'
+import { isUnlocked, levelInfo, nextTopic, recordResult, subjectXp } from '../lib/progress'
 import { useApp } from '../store/AppContext'
 import { useFocus } from '../store/FocusContext'
 import { useRegisterTutor } from '../store/TutorContext'
@@ -91,8 +92,8 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
     const ids = content.cards.map((_, i) => cardId(topicId, i))
     const r = recordResult(state, subjectId, topicId, score, ids)
     update(() => r.state)
-    const before = levelInfo(subjectXp(state.subjects[subjectId])).level
-    const after = levelInfo(subjectXp(r.state.subjects[subjectId])).level
+    const before = levelInfo(subjectXp(state.subjects[subjectId]), state.prefs.xpPerLevel).level
+    const after = levelInfo(subjectXp(r.state.subjects[subjectId]), state.prefs.xpPerLevel).level
     setResult({ score, xp: r.xp, passed: r.passed, newCards: r.newCards, level: after > before ? after : undefined, next: nextTopic(subjectId, r.state.subjects[subjectId]) })
     setPhase('result')
   }
@@ -236,7 +237,7 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
 
       {content && phase === 'practice' && <Practice topicId={topicId} onBack={() => setPhase('lesson')} />}
 
-      {content && phase === 'quiz' && <Quiz questions={questions} onDone={finish} />}
+      {content && phase === 'quiz' && <Quiz questions={questions} onDone={finish} onAnswer={(q, ok) => topic && update((s) => recordAnswer(s, topicId, topic.title, q, ok))} />}
 
       {phase === 'result' && result && (
         <div className="animate-fade-up rounded-md border border-line p-8 text-center">
@@ -251,7 +252,7 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
               ? result.xp > 0
                 ? `Topic complete. You earned ${result.xp} XP.`
                 : 'Nicely done. You had already completed this topic, so no new XP.'
-              : `You need ${Math.round(PASS_MARK * 100)}% to move on. Review the lesson and try again.`}
+              : `You need ${Math.round(state.prefs.passMark * 100)}% to move on. Review the lesson and try again.`}
           </p>
           {result.newCards > 0 && (
             <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted">

@@ -36,6 +36,20 @@ export interface Prefs {
   breakMin: number
   /** Topics per day; 0 turns the goal off. */
   dailyGoal: number
+  /** Share of quiz answers that must be right to pass a topic (0.6, 0.7 or 1). */
+  passMark: number
+  /** XP needed for each level. */
+  xpPerLevel: number
+}
+
+/** A quiz question the learner got wrong, kept until they answer it right. */
+export interface Mistake {
+  /** Topic id, or "lib:<setId>" for a library set. */
+  source: string
+  label: string
+  q: QuizMcq
+  at: number
+  misses: number
 }
 
 /* ---------- optional AI tutor (device-only, never synced) ---------- */
@@ -97,6 +111,7 @@ export interface AppState {
   subjects: Record<string, SubjectProgress>
   streak: Streak
   cards: Record<string, CardState>
+  mistakes: Record<string, Mistake>
   daily: Daily
   /** When the learner last exported a backup (ms), 0 if never. */
   lastBackup: number
@@ -145,6 +160,7 @@ export type View =
   | { name: 'placement'; subjectId: string }
   | { name: 'review' }
   | { name: 'notes' }
+  | { name: 'mistakes' }
   | { name: 'library' }
   | { name: 'doc'; id: string }
   | { name: 'set'; id: string }

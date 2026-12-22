@@ -42,11 +42,14 @@ function initialState(): AppState {
       focusMin: 25,
       breakMin: 5,
       dailyGoal: 2,
+      passMark: 0.7,
+      xpPerLevel: 100,
     },
     ai: defaultAi(),
     subjects: {},
     streak: { count: 0, lastDay: '' },
     cards: {},
+    mistakes: {},
     daily: { day: dayKey(), topics: 0, minutes: 0 },
     lastBackup: 0,
     hints: {},
@@ -68,6 +71,7 @@ function hydrate(saved: Partial<AppState> & { theme?: string }): AppState {
     subjects: saved.subjects ?? {},
     streak: saved.streak ?? base.streak,
     cards: saved.cards ?? {},
+    mistakes: saved.mistakes ?? {},
     daily: saved.daily ?? base.daily,
     lastBackup: saved.lastBackup ?? 0,
     hints: saved.hints ?? {},
@@ -86,6 +90,7 @@ function parseHash(): View {
   if (p[0] === 'placement' && p[1]) return { name: 'placement', subjectId: p[1] }
   if (p[0] === 'review') return { name: 'review' }
   if (p[0] === 'notes') return { name: 'notes' }
+  if (p[0] === 'mistakes') return { name: 'mistakes' }
   if (p[0] === 'library' && p[1] === 'doc' && p[2]) return { name: 'doc', id: p[2] }
   if (p[0] === 'library' && p[1] === 'set' && p[2]) return { name: 'set', id: p[2] }
   if (p[0] === 'library') return { name: 'library' }
@@ -107,6 +112,8 @@ function toHash(v: View): string {
       return '#/review'
     case 'notes':
       return '#/notes'
+    case 'mistakes':
+      return '#/mistakes'
     case 'search':
       return '#/search'
     case 'library':

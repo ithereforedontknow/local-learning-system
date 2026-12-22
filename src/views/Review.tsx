@@ -70,9 +70,14 @@ export function Review() {
                 ? `Your next card is due on ${upcoming}.`
                 : 'Come back tomorrow for more.'}
           </p>
-          <Button className="mt-5" onClick={() => go({ name: 'home' })}>
-            Back home
-          </Button>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            {Object.keys(state.mistakes).length > 0 && (
+              <Button variant="primary" onClick={() => go({ name: 'mistakes' })}>
+                Practice {Object.keys(state.mistakes).length} mistakes
+              </Button>
+            )}
+            <Button onClick={() => go({ name: 'home' })}>Back home</Button>
+          </div>
         </div>
       </>
     )

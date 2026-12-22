@@ -16,7 +16,6 @@ export function Home() {
   const { state, go, update } = useApp()
   const enrolled = SUBJECTS.filter((s) => state.subjects[s.id])
   const available = SUBJECTS.filter((s) => !state.subjects[s.id] && hasContent(s.id))
-  const soon = SUBJECTS.filter((s) => !hasContent(s.id))
   const streak = currentStreak(state.streak)
   const daily = getDaily(state)
   const goal = state.prefs.dailyGoal
@@ -122,6 +121,9 @@ export function Home() {
                 ? `${due} card${due === 1 ? '' : 's'} due today`
                 : 'Nothing due. You are caught up.'}
           </div>
+          {Object.keys(state.mistakes).length > 0 && (
+            <div className="mt-1 text-sm text-muted">{Object.keys(state.mistakes).length} mistakes to revisit</div>
+          )}
         </button>
       </section>
 
@@ -132,7 +134,7 @@ export function Home() {
             {enrolled.map((s, i) => {
               const sp = state.subjects[s.id]
               const Icon = subjectIcon(s.icon)
-              const { level, into, size } = levelInfo(subjectXp(sp))
+              const { level, into, size } = levelInfo(subjectXp(sp), state.prefs.xpPerLevel)
               const next = nextTopic(s.id, sp)
               return (
                 <button
@@ -201,18 +203,6 @@ export function Home() {
         </button>
       </section>
 
-      {soon.length > 0 && (
-        <section>
-          <h2 className="mb-3 font-head text-sm font-bold uppercase tracking-wide text-muted">Coming soon</h2>
-          <div className="flex flex-wrap gap-2">
-            {soon.map((s) => (
-              <span key={s.id} className="rounded-md border border-line px-2.5 py-1 text-sm text-muted">
-                {s.name}
-              </span>
-            ))}
-          </div>
-        </section>
-      )}
     </>
   )
 }
