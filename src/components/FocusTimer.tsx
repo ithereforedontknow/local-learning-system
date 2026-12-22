@@ -60,6 +60,16 @@ export function FocusTimer() {
             </button>
           </div>
         </div>
+      ) : f.focusMode ? (
+        <button
+          onClick={() => f.setFocusMode(false)}
+          className="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-2 text-sm shadow-md transition-transform duration-150 hover:-translate-y-0.5"
+          aria-label="Leave focus mode"
+        >
+          <Minimize2 className="h-4 w-4" />
+          <span>Leave focus mode</span>
+          {f.mode !== 'idle' && <span className="tabular-nums text-muted">{formatTime(f.msLeft)}</span>}
+        </button>
       ) : (
         <button
           onClick={() => setOpen(true)}

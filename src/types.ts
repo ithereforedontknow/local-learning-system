@@ -148,4 +148,5 @@ export type View =
   | { name: 'library' }
   | { name: 'doc'; id: string }
   | { name: 'set'; id: string }
+  | { name: 'search' }
   | { name: 'settings' }

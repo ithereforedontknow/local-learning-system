@@ -53,7 +53,7 @@ export function Home() {
         >
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-bold uppercase tracking-wide text-muted">{resume.next ? 'Continue' : 'Get started'}</span>
-            <span className="mt-1 block truncate font-head text-2xl font-bold">{resume.next ? resume.next.title : `Choose where to start in ${resume.subject.name}`}</span>
+            <span className="mt-1 block font-head text-xl leading-snug sm:text-2xl font-bold">{resume.next ? resume.next.title : `Choose where to start in ${resume.subject.name}`}</span>
             <span className="mt-0.5 block text-sm text-muted">
               {resume.subject.name}
               {resume.next ? ` · ${stageLabel(resume.next.stage)}` : ''}

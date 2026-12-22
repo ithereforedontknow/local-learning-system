@@ -89,6 +89,7 @@ function parseHash(): View {
   if (p[0] === 'library' && p[1] === 'doc' && p[2]) return { name: 'doc', id: p[2] }
   if (p[0] === 'library' && p[1] === 'set' && p[2]) return { name: 'set', id: p[2] }
   if (p[0] === 'library') return { name: 'library' }
+  if (p[0] === 'search') return { name: 'search' }
   if (p[0] === 'settings') return { name: 'settings' }
   return { name: 'home' }
 }
@@ -106,6 +107,8 @@ function toHash(v: View): string {
       return '#/review'
     case 'notes':
       return '#/notes'
+    case 'search':
+      return '#/search'
     case 'library':
       return '#/library'
     case 'doc':
