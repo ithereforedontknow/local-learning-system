@@ -97,6 +97,8 @@ export interface Daily {
   day: string
   topics: number
   minutes: number
+  /** Set once the learner has practiced their mistakes today. */
+  mistakes?: boolean
 }
 
 export interface Profile {
@@ -161,6 +163,7 @@ export type View =
   | { name: 'review' }
   | { name: 'notes' }
   | { name: 'mistakes' }
+  | { name: 'today' }
   | { name: 'library' }
   | { name: 'doc'; id: string }
   | { name: 'set'; id: string }

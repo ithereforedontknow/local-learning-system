@@ -1,10 +1,11 @@
-import { ArrowRight, Download, Flame, Layers, Library, Plus } from 'lucide-react'
+import { ArrowRight, Check, Download, Flame, Layers, Library, Plus } from 'lucide-react'
 import { subjectIcon } from '../components/icons'
 import { Button, Notice, PageTitle, ProgressBar } from '../components/ui'
 import { SUBJECTS, stageLabel } from '../data/curriculum'
 import { accentFor } from '../lib/accent'
 import { hasContent } from '../lib/content'
 import { currentStreak, dueCardIds, enroll, getDaily, levelInfo, nextTopic, subjectXp } from '../lib/progress'
+import { startPlan, todayPlan } from '../lib/today'
 import { useApp } from '../store/AppContext'
 
 function greeting(): string {
@@ -20,6 +21,7 @@ export function Home() {
   const daily = getDaily(state)
   const goal = state.prefs.dailyGoal
   const due = dueCardIds(state).length
+  const plan = todayPlan(state)
 
   // the lesson to carry on with: the first subject that has a next topic, or one that still needs a starting level
   const resume = (() => {
@@ -44,24 +46,35 @@ export function Home() {
         {greeting()}, {state.profile?.name}
       </PageTitle>
 
-      {resume && (
-        <button
-          onClick={() => (resume.next ? go({ name: 'topic', subjectId: resume.subject.id, topicId: resume.next.id }) : go({ name: 'subject', id: resume.subject.id }))}
-          className="group mb-6 flex w-full cursor-pointer items-center gap-4 rounded-xl border border-line p-5 text-left transition-all duration-200 hover:-translate-y-0.5"
-          style={{ background: `color-mix(in oklab, ${accentFor(resume.subject.id)} 10%, transparent)` }}
-        >
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs font-bold uppercase tracking-wide text-muted">{resume.next ? 'Continue' : 'Get started'}</span>
-            <span className="mt-1 block font-head text-xl leading-snug sm:text-2xl font-bold">{resume.next ? resume.next.title : `Choose where to start in ${resume.subject.name}`}</span>
-            <span className="mt-0.5 block text-sm text-muted">
-              {resume.subject.name}
-              {resume.next ? ` · ${stageLabel(resume.next.stage)}` : ''}
-            </span>
-          </span>
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-0.5" style={{ background: accentFor(resume.subject.id), color: 'var(--paper)' }}>
-            <ArrowRight className="h-5 w-5" />
-          </span>
-        </button>
+      {plan.steps.length > 0 && (
+        <section className="mb-6 rounded-xl border border-line p-5" style={resume ? { background: `color-mix(in oklab, ${accentFor(resume.subject.id)} 8%, transparent)` } : undefined}>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="font-head text-xl font-bold">Today</h2>
+            <span className="text-sm text-muted">{plan.next ? `About ${plan.minutesLeft} min` : 'All done'}</span>
+          </div>
+          <ul className="mt-3 space-y-1.5">
+            {plan.steps.map((s) => (
+              <li key={s.id} className="flex items-center gap-2.5 text-sm">
+                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${s.done ? 'border-good bg-good text-paper' : 'border-line'}`}>
+                  {s.done && <Check className="h-3 w-3" />}
+                </span>
+                <span className={`min-w-0 truncate ${s.done ? 'text-muted line-through' : ''}`}>{s.title}</span>
+              </li>
+            ))}
+          </ul>
+          <Button
+            variant="primary"
+            className="mt-4"
+            onClick={() => {
+              if (plan.next) {
+                startPlan()
+                go(plan.next.to)
+              } else go({ name: 'today' })
+            }}
+          >
+            {plan.next ? (plan.steps.some((s) => s.done) ? 'Continue today' : 'Start today') : 'See today'} <ArrowRight className="h-4 w-4" />
+          </Button>
+        </section>
       )}
 
       {needsBackup && (
@@ -86,7 +99,7 @@ export function Home() {
       <section className="mb-8 grid gap-3 sm:grid-cols-2">
         <div className="rounded-md border border-line p-4">
           <div className="flex items-center justify-between text-sm">
-            <span className="font-head font-bold">Today</span>
+            <span className="font-head font-bold">Daily goal</span>
             {streak > 0 && (
               <span className="inline-flex items-center gap-1 text-muted">
                 <Flame className="h-4 w-4" /> {streak} day streak

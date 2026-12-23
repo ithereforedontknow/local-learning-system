@@ -4,6 +4,8 @@ import { Quiz } from '../components/Quiz'
 import { Button, PageTitle } from '../components/ui'
 import { shuffle, shuffleMcq } from '../lib/content'
 import { mistakeList, recordAnswer } from '../lib/mistakes'
+import { getDaily } from '../lib/progress'
+import { inPlan } from '../lib/today'
 import { useApp } from '../store/AppContext'
 import type { Mistake, QuizMcq } from '../types'
 
@@ -35,7 +37,10 @@ export function Mistakes() {
             const m = session.from[q.question]
             if (m) update((s) => recordAnswer(s, m.source, m.label, m.q, ok))
           }}
-          onDone={() => setPhase('done')}
+          onDone={() => {
+            update((s) => ({ ...s, daily: { ...getDaily(s), mistakes: true } }))
+            setPhase('done')
+          }}
         />
       </>
     )
@@ -55,7 +60,11 @@ export function Mistakes() {
                 Practice more
               </Button>
             )}
-            <Button onClick={() => setPhase('list')}>Back to the list</Button>
+            {inPlan() ? (
+              <Button onClick={() => go({ name: 'today' })}>Back to today's plan</Button>
+            ) : (
+              <Button onClick={() => setPhase('list')}>Back to the list</Button>
+            )}
           </div>
         </div>
       </>

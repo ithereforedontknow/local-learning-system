@@ -14,6 +14,7 @@ import { Markdown } from '../lib/markdown'
 import { hasProblems } from '../lib/problems'
 import { appendNote } from '../lib/notes'
 import { recordAnswer } from '../lib/mistakes'
+import { inPlan } from '../lib/today'
 import { isUnlocked, levelInfo, nextTopic, recordResult, subjectXp } from '../lib/progress'
 import { useApp } from '../store/AppContext'
 import { useFocus } from '../store/FocusContext'
@@ -260,6 +261,11 @@ export function TopicView({ subjectId, topicId }: { subjectId: string; topicId: 
             </p>
           )}
           <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {result.passed && inPlan() && (
+              <Button variant="primary" onClick={() => go({ name: 'today' })}>
+                Back to today's plan <ArrowRight className="h-4 w-4" />
+              </Button>
+            )}
             {result.passed && result.next && (
               <Button variant="primary" onClick={() => go({ name: 'topic', subjectId, topicId: result.next!.id })}>
                 Next: {result.next.title} <ArrowRight className="h-4 w-4" />

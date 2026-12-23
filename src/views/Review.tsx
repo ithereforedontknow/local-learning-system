@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, Layers, RotateCw } from 'lucide-react'
 import { Button, PageTitle, ProgressBar, Spinner } from '../components/ui'
 import { loadCard, type LoadedCard } from '../lib/content'
+import { inPlan } from '../lib/today'
 import { dayKey, dueCardIds, gradeCard, nextDue } from '../lib/progress'
 import { useApp } from '../store/AppContext'
 
@@ -76,7 +77,7 @@ export function Review() {
                 Practice {Object.keys(state.mistakes).length} mistakes
               </Button>
             )}
-            <Button onClick={() => go({ name: 'home' })}>Back home</Button>
+            {inPlan() ? <Button variant="primary" onClick={() => go({ name: 'today' })}>Back to today's plan</Button> : <Button onClick={() => go({ name: 'home' })}>Back home</Button>}
           </div>
         </div>
       </>

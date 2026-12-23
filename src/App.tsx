@@ -8,6 +8,7 @@ import { FocusProvider, useFocus } from './store/FocusContext'
 import { TutorProvider } from './store/TutorContext'
 import { Home } from './views/Home'
 import { Mistakes } from './views/Mistakes'
+import { Today } from './views/Today'
 import { NotesView } from './views/NotesView'
 import { Library } from './views/Library'
 import { DocView } from './views/DocView'
@@ -59,6 +60,7 @@ function Shell() {
           {view.name === 'review' && <Review />}
           {view.name === 'notes' && <NotesView />}
           {view.name === 'mistakes' && <Mistakes />}
+          {view.name === 'today' && <Today />}
           {view.name === 'library' && <Library />}
           {view.name === 'doc' && <DocView key={view.id} id={view.id} />}
           {view.name === 'set' && <SetView key={view.id} id={view.id} />}

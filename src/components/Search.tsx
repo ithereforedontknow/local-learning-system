@@ -50,6 +50,7 @@ interface Action {
 
 /** Things you can do in the app, found by describing them in your own words. */
 const ACTIONS: Action[] = [
+  { title: "Today's plan", detail: 'Cards, mistakes and your next lesson in about 10 minutes', keys: 'today plan session study daily what should i study start next routine', Icon: Target, to: { name: 'today' } },
   { title: 'Review flashcards', detail: 'Cards that are due today', keys: 'review flashcards cards due spaced repeat practice memory remember', Icon: Layers, to: { name: 'review' } },
   { title: 'Practice my mistakes', detail: 'Questions you got wrong', keys: 'mistakes wrong errors incorrect missed fix practice weak', Icon: Target, to: { name: 'mistakes' } },
   { title: 'Your notes', detail: 'Everything you wrote on topics', keys: 'notes write notebook jot', Icon: StickyNote, to: { name: 'notes' } },
